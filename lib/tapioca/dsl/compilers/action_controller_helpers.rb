@@ -106,7 +106,7 @@ module Tapioca
             controller.create_method("helpers", return_type: helper_proxy_name)
 
             # Create helper method module
-            create_helper_methods_module(controller, constant, base: ::ActionController::Base)
+            create_helper_methods_module(for: constant, in: controller, framework_base_class: ::ActionController::Base)
 
             # Create helper proxy class
             controller.create_class(helper_proxy_name, superclass_name: "::ActionView::Base") do |proxy|

@@ -13,27 +13,31 @@ module Tapioca
 
         private
 
-        # Creates `klass`'s `HelperMethods` module in `scope`. `base` is the framework class whose own module has a
-        # gem RBI: `ActionController::Base` or `ActionMailer::Base`.
-        #: (RBI::Scope scope, Class[top] klass, base: Class[top]) -> void
-        def create_helper_methods_module(scope, klass, base:)
+        # Creates the `HelperMethods` module of the class `for` in the RBI scope `in`. `framework_base_class` is the
+        # framework class whose own module has a gem RBI: `ActionController::Base` or `ActionMailer::Base`.
+        #: (for: Class[top], in: RBI::Scope, framework_base_class: Class[top]) -> void
+        def create_helper_methods_module(for:, in:, framework_base_class:)
           # For `create_method_from_def` (Sorbet can't require a generic ancestor)
           #: self as HelperMethodsHelper & Compiler[untyped]
+
+          # Hash-punning trick to read local variables with reserved names
+          klass = { for: }.fetch(:for)
+          scope = { in: }.fetch(:in)
 
           helpers_module = helpers_module_of(klass)
           proxied_helper_methods = T.unsafe(klass)._helper_methods.map(&:to_s).map(&:to_sym) #: Array[Symbol]
 
           scope.create_module("HelperMethods") do |helper_methods|
             # If the class has no helper defined, then it just inherits the
-            # base helper methods module, so we should just add that as an
+            # framework base class's helper methods module, so we should just add that as an
             # include and stop doing more processing.
-            if helpers_module == helpers_module_of(base)
+            if helpers_module == helpers_module_of(framework_base_class)
               next helper_methods.create_include(T.must(qualified_name_of(helpers_module)))
             end
 
             # Generate an include for the parent class's helper module and
             # each helper module this class adds to it
-            included_helper_modules(klass, base).each do |ancestor|
+            included_helper_modules(klass, framework_base_class).each do |ancestor|
               helper_methods.create_include(ancestor)
             end
 

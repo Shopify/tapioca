@@ -64,7 +64,7 @@ module Tapioca
         #: -> void
         def decorate
           root.create_path(constant) do |mailer|
-            create_helper_methods_module(mailer, constant, base: ::ActionMailer::Base)
+            create_helper_methods_module(for: constant, in: mailer, framework_base_class: ::ActionMailer::Base)
           end
         end
 
