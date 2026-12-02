@@ -208,11 +208,20 @@ module Tapioca
       # so the caller falls back to the Rake task.
       #: -> bool
       def check_pending_migrations_directly!
-        return false unless defined?(::ActiveRecord::Migration) &&
-          ::ActiveRecord::Migration.respond_to?(:check_all_pending!) &&
-          defined?(::ActiveRecord::Tasks::DatabaseTasks) &&
-          defined?(::Rails.application) && ::Rails.application.respond_to?(:paths)
+        return false unless defined?(::ActiveRecord::Migration)
+        # Not a full Rails application (e.g. a stub), so there's no `paths` to read migration directories from.
+        return false unless defined?(::Rails.application) && ::Rails.application.respond_to?(:paths)
         return false if ::ActiveRecord::Base.configurations.empty?
+
+        if ENV["CI"]
+          # Notify maintainers that Rails' internals changed from what this code expects. Every Rails version Tapioca
+          # supports has these, so outside of CI we don't pay for checking them on every run.
+          raise "`ActiveRecord::Migration.check_all_pending!` is missing" unless
+            ::ActiveRecord::Migration.respond_to?(:check_all_pending!)
+          raise "`ActiveRecord::Tasks::DatabaseTasks.migrations_paths` is missing" unless
+            defined?(::ActiveRecord::Tasks::DatabaseTasks) &&
+              ::ActiveRecord::Tasks::DatabaseTasks.respond_to?(:migrations_paths)
+        end
 
         # `db:load_config` does this before the Rake task runs, so migration paths added through
         # `paths["db/migrate"]` (for example by engines) are checked too.
