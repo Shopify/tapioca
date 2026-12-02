@@ -131,7 +131,7 @@ module Tapioca
           is_cache_index = field.instance_variable_defined?(:@attribute_proc)
 
           # Both `cache_index` and `cache_attribute` generate aliased methods
-          create_aliased_fetch_by_methods(field, klass, is_cache_index: is_cache_index)
+          create_aliased_fetch_by_methods(field, klass, is_cache_index:)
 
           # If the method used was `cache_index` a few extra methods are created
           create_index_fetch_by_methods(field, klass) if is_cache_index
@@ -195,14 +195,11 @@ module Tapioca
             create_param(arg.to_s, type: "T.untyped")
           end
 
-          multi_value_type =
-            if field.unique
-              type
-            elsif is_cache_index
-              COLLECTION_TYPE.call(multi_type)
-            else
-              COLLECTION_TYPE.call(type)
-            end
+          multi_value_type = if field.unique
+            type
+          else
+            COLLECTION_TYPE.call(is_cache_index ? multi_type : type)
+          end
 
           klass.create_method(
             "fetch_#{suffix}",
