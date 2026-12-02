@@ -54,7 +54,7 @@ module Tapioca
     end
 
     # libpq tries GSSAPI encryption on each new connection by default, and on macOS the system's Kerberos library
-    # crashes when it's used in a process forked after it was loaded.
+    # crashes when it's used in a process forked after it was loaded: https://github.com/ged/ruby-pg/issues/663
     #: -> bool
     def pg_gssapi_crash_possible?
       !!defined?(::PG) && RUBY_PLATFORM.include?("darwin") && ENV["PGGSSENCMODE"].nil?
