@@ -94,11 +94,10 @@ module Tapioca
 
       # Runs the pipeline and returns the path in `outpath` of every RBI file it generated.
       #
-      # With `unchanged_in`, a generated RBI identical to the file with the same name in that directory isn't
-      # written to `outpath`, but its path is still returned. The comparison happens in the worker that
-      # generated the RBI, so it runs in parallel.
-      #: (Pathname outpath, quiet: bool, ?unchanged_in: Pathname?) -> Array[Pathname]
-      def compile_dsl_rbi_files(outpath, quiet:, unchanged_in: nil)
+      # With `previous_rbi_dir`, a generated RBI identical to the file with the same name in that directory isn't
+      # written to `outpath`, but its path is still returned.
+      #: (Pathname outpath, quiet: bool, ?previous_rbi_dir: Pathname?) -> Array[Pathname]
+      def compile_dsl_rbi_files(outpath, quiet:, previous_rbi_dir: nil)
         if @lsp_addon
           pipeline.active_compilers.each(&:reset_state)
         end
@@ -115,7 +114,7 @@ module Tapioca
             contents,
             outpath: outpath,
             quiet: quiet,
-            unchanged_in: unchanged_in,
+            previous_rbi_dir: previous_rbi_dir,
           )
         end.compact
       end
@@ -240,8 +239,8 @@ module Tapioca
         potentials.compact.first
       end
 
-      #: (String constant_name, RBI::File rbi, ?outpath: Pathname, ?quiet: bool, ?unchanged_in: Pathname?) -> Pathname?
-      def compile_dsl_rbi(constant_name, rbi, outpath: @outpath, quiet: false, unchanged_in: nil)
+      #: (String constant_name, RBI::File rbi, ?outpath: Pathname, ?quiet: bool, ?previous_rbi_dir: Pathname?) -> Pathname?
+      def compile_dsl_rbi(constant_name, rbi, outpath: @outpath, quiet: false, previous_rbi_dir: nil)
         return if rbi.empty?
 
         rbi_filename = rbi_filename_for(constant_name)
@@ -254,16 +253,21 @@ module Tapioca
         ) if @file_header
 
         rbi_string = @rbi_formatter.print_file(rbi)
-        return filename if unchanged_in && same_file_contents?(unchanged_in / rbi_filename, rbi_string)
+        if previous_rbi_dir && same_file_contents?(previous_content_path: previous_rbi_dir / rbi_filename, new_content: rbi_string)
+          # Optimization: the file is already identical, no need to write anything new.
+          return filename
+        end
 
         create_file(filename, rbi_string, verbose: !quiet)
 
         filename
       end
 
-      #: (Pathname path, String contents) -> bool
-      def same_file_contents?(path, contents)
-        File.file?(path) && File.size(path) == contents.bytesize && File.binread(path) == contents.b
+      #: (previous_content_path: Pathname, new_content: String) -> bool
+      def same_file_contents?(previous_content_path:, new_content:)
+        File.file?(previous_content_path) &&
+          File.size(previous_content_path) == new_content.bytesize &&
+          File.binread(previous_content_path) == new_content.b
       end
 
       #: (Pathname dir, ?generated_files: Array[Pathname]?) -> void
