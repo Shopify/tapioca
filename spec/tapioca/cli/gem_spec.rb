@@ -465,12 +465,12 @@ module Tapioca
           assert_success_status(result)
           assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", expected_with_private_methods)
 
-          @project.write!("sorbet/tapioca/config.yml", <<~YAML)
-            gem:
-              private_methods: false
-          YAML
+          result = @project.tapioca("gem foo --private-methods all")
 
-          result = @project.tapioca("gem foo")
+          assert_success_status(result)
+          assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", expected_with_private_methods)
+
+          result = @project.tapioca("gem foo --private-methods none")
 
           assert_success_status(result)
           assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", <<~RBI)
@@ -492,11 +492,19 @@ module Tapioca
             end
           RBI
 
+          result = @project.tapioca("gem foo --private-methods foo")
+
+          assert_success_status(result)
+          assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", expected_with_private_methods)
+
+          result = @project.tapioca("gem foo --no-private-methods --private-methods-for foo")
+
+          assert_success_status(result)
+          assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", expected_with_private_methods)
+
           @project.write!("sorbet/tapioca/config.yml", <<~YAML)
             gem:
-              private_methods: false
-              private_methods_for:
-              - foo
+              private_methods: [foo]
           YAML
 
           result = @project.tapioca("gem foo")

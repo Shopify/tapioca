@@ -15,8 +15,7 @@ module Tapioca
       #|   prerequire: String?,
       #|   postrequire: String,
       #|   typed_overrides: Hash[String, String],
-      #|   private_methods: bool,
-      #|   private_methods_for: Array[String],
+      #|   private_methods: Array[String],
       #|   outpath: Pathname,
       #|   file_header: bool,
       #|   include_doc: bool,
@@ -38,7 +37,6 @@ module Tapioca
         postrequire:,
         typed_overrides:,
         private_methods:,
-        private_methods_for:,
         outpath:,
         file_header:,
         include_doc:,
@@ -59,7 +57,6 @@ module Tapioca
         @postrequire = postrequire
         @typed_overrides = typed_overrides
         @private_methods = private_methods
-        @private_methods_for = private_methods_for
         @outpath = outpath
         @file_header = file_header
         @number_of_workers = number_of_workers
@@ -298,7 +295,10 @@ module Tapioca
 
       #: (Gemfile::GemSpec gem) -> bool
       def omit_private_methods?(gem)
-        !@private_methods && !@private_methods_for.include?(gem.name)
+        return false if @private_methods == ["all"]
+        return true if @private_methods == ["none"]
+
+        !@private_methods.include?(gem.name)
       end
 
       #: (RBI::Tree tree) -> void

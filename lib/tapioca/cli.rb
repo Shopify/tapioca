@@ -229,14 +229,13 @@ module Tapioca
       desc: "Override for typed sigils for generated gem RBIs",
       default: DEFAULT_OVERRIDES
     option :private_methods,
-      type: :boolean,
-      desc: "Include private methods in generated gem RBIs",
-      default: true
-    option :private_methods_for,
       type: :array,
-      banner: "gem [gem ...]",
-      desc: "Always include private methods for the given gems",
-      default: []
+      banner: "all|none|gem [gem ...]",
+      desc: "Include private methods in generated gem RBIs (all, none, or selected gems)",
+      default: ["all"]
+    # Keep accepting the draft boolean form while the new selector is introduced.
+    option :no_private_methods, type: :boolean, default: false, hide: true
+    option :private_methods_for, type: :array, default: [], hide: true
     option :verify,
       type: :boolean,
       desc: "Verify RBIs are up-to-date",
@@ -290,6 +289,15 @@ module Tapioca
       all = options[:all]
       verify = options[:verify]
       include_dependencies = options[:include_dependencies]
+      private_methods = options[:private_methods]
+
+      if options[:no_private_methods]
+        unless private_methods == ["all"]
+          raise MalformattedArgumentError,
+            "Option '--no-private-methods' cannot be combined with '--private-methods'"
+        end
+        private_methods = options[:private_methods_for]
+      end
 
       raise MalformattedArgumentError, "Options '--all' and '--verify' are mutually exclusive" if all && verify
 
@@ -308,8 +316,7 @@ module Tapioca
         prerequire: options[:prerequire],
         postrequire: options[:postrequire],
         typed_overrides: options[:typed_overrides],
-        private_methods: options[:private_methods],
-        private_methods_for: options[:private_methods_for],
+        private_methods: private_methods,
         outpath: Pathname.new(options[:outdir]),
         file_header: options[:file_header],
         include_doc: options[:doc],
