@@ -57,6 +57,8 @@ module Tapioca
 
       #: -> void
       def load_rails_engines
+        # Railtie-only gems may register load hooks without defining a Rails::Engine.
+        # Keep the no-op fast path only when there is no Rails application to run them in.
         return if engines.empty? && !defined?(Rails::Application)
 
         with_rails_application do
