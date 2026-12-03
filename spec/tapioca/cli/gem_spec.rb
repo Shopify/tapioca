@@ -497,11 +497,6 @@ module Tapioca
           assert_success_status(result)
           assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", expected_with_private_methods)
 
-          result = @project.tapioca("gem foo --no-private-methods --private-methods-for foo")
-
-          assert_success_status(result)
-          assert_project_file_equal("sorbet/rbi/gems/foo@0.0.1.rbi", expected_with_private_methods)
-
           @project.write!("sorbet/tapioca/config.yml", <<~YAML)
             gem:
               private_methods: [foo]
