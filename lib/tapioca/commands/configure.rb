@@ -52,6 +52,7 @@ module Tapioca
             # - gem_name
             # doc: true
             # workers: 5
+            # private_methods: [gem_name]
           dsl:
             # Add your `dsl` command parameters here:
             #
