@@ -3712,6 +3712,8 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
             G = type_member(:in) { { fixed: Integer } }
             H = type_member(:in) { { fixed: Integer, upper: Numeric } }
             I = type_member(:in) { { fixed: Integer, lower: Complex, upper: Numeric } }
+            J = type_member { { fixed: { name: Symbol, path: T.untyped, value: T.nilable(Integer) } } }
+            K = type_member { { fixed: [Symbol, T.nilable(Integer)] } }
 
             class << self
               extend(T::Generic)
@@ -3855,6 +3857,8 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
           G = type_member(:in) { { fixed: Integer } }
           H = type_member(:in) { { fixed: Integer, upper: Numeric } }
           I = type_member(:in) { { fixed: Integer, lower: Complex, upper: Numeric } }
+          J = type_member { { fixed: {name: ::Symbol, path: T.untyped, value: T.nilable(::Integer)} } }
+          K = type_member { { fixed: [::Symbol, T.nilable(::Integer)] } }
 
           class << self
             extend T::Generic
