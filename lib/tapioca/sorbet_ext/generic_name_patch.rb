@@ -136,9 +136,9 @@ module Tapioca
 
     #: -> String
     def serialize
-      fixed = bounds[:fixed].to_s if fixed?
-      lower = bounds[:lower].to_s if bounds.key?(:lower)
-      upper = bounds[:upper].to_s if bounds.key?(:upper)
+      fixed = serialize_bound(bounds[:fixed]) if fixed?
+      lower = serialize_bound(bounds[:lower]) if bounds.key?(:lower)
+      upper = serialize_bound(bounds[:upper]) if bounds.key?(:upper)
 
       RBIHelper.serialize_type_variable(
         @type.serialize,
@@ -159,6 +159,16 @@ module Tapioca
     #: -> Hash[Symbol, untyped]
     def bounds
       @bounds ||= @bounds_proc.call
+    end
+
+    # A bound is either a module or a type. Shapes (`{ key: Type }`) and tuples (`[Type, Type]`) are given as a plain
+    # `Hash` or `Array`, whose `to_s` would `inspect` the type objects they contain, so they are coerced to a type first.
+    # Modules are kept as they are, to print them unqualified as before.
+    #: (untyped bound) -> String
+    def serialize_bound(bound)
+      return bound.to_s if Module === bound
+
+      T::Utils.coerce(bound).to_s
     end
   end
 end
