@@ -113,7 +113,13 @@ module Tapioca
         # Since we deleted the original constant from the list of keys, all
         # the keys that remain are the ones that are dynamically included modules
         # during the include of the original constant.
-        @dynamic_includes = mixins_from_modules.keys #: Array[Module[top]]
+        #
+        # We leave out any concern that depends on the original constant, since
+        # that concern already includes the constant and Sorbet rejects two
+        # modules that include each other as a circular dependency.
+        @dynamic_includes = mixins_from_modules.keys.reject do |mod|
+          concern_depends_on?(mod, constant)
+        end #: Array[Module[top]]
 
         @class_attribute_readers = class_attribute_readers #: Array[Symbol]
         @class_attribute_writers = class_attribute_writers #: Array[Symbol]
@@ -211,6 +217,18 @@ module Tapioca
       def module_included_by_another_dynamic_extend?(mod, dynamic_extends)
         dynamic_extends.any? do |dynamic_extend|
           mod != dynamic_extend && ancestors_of(dynamic_extend).include?(mod)
+        end
+      end
+
+      #: (Module[top] concern, Module[top] dependency, ?Set[Module[top]] visited) -> bool
+      def concern_depends_on?(concern, dependency, visited = Set.new.compare_by_identity)
+        return false unless visited.add?(concern)
+
+        direct_dependencies = concern.instance_variable_get(:@_dependencies)
+        return false unless direct_dependencies.is_a?(Array)
+
+        direct_dependencies.any? do |direct_dependency|
+          direct_dependency.equal?(dependency) || concern_depends_on?(direct_dependency, dependency, visited)
         end
       end
 
