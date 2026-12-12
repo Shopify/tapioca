@@ -113,6 +113,10 @@ module Tapioca
         # directly on the model rather than on the `InstanceMethodsOnActivation` module.
         #: (RBI::Scope klass, Symbol method) -> void
         def create_reset_token_finders(klass, method)
+          # Matches the check `has_secure_password` makes before it defines the finders:
+          # https://github.com/rails/rails/blob/72fd525/activemodel/lib/active_model/secure_password.rb#L260
+          return unless constant.respond_to?(:generates_token_for)
+
           method_name = method.to_s
           return unless method_name.end_with?("_reset_token")
 
