@@ -228,6 +228,11 @@ module Tapioca
       banner: "gem:level [gem:level ...]",
       desc: "Override for typed sigils for generated gem RBIs",
       default: DEFAULT_OVERRIDES
+    option :private_methods,
+      type: :array,
+      banner: "all|none|gem [gem ...]",
+      desc: "Include private methods in generated gem RBIs (all, none, or selected gems)",
+      default: ["all"]
     option :verify,
       type: :boolean,
       desc: "Verify RBIs are up-to-date",
@@ -281,6 +286,7 @@ module Tapioca
       all = options[:all]
       verify = options[:verify]
       include_dependencies = options[:include_dependencies]
+      private_methods = options[:private_methods]
 
       raise MalformattedArgumentError, "Options '--all' and '--verify' are mutually exclusive" if all && verify
 
@@ -299,6 +305,7 @@ module Tapioca
         prerequire: options[:prerequire],
         postrequire: options[:postrequire],
         typed_overrides: options[:typed_overrides],
+        private_methods: private_methods,
         outpath: Pathname.new(options[:outdir]),
         file_header: options[:file_header],
         include_doc: options[:doc],

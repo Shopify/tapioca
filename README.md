@@ -188,6 +188,8 @@ Options:
                                                                                                      # Default: false
   --typed, -t, [--typed-overrides=gem:level [gem:level ...]]                                         # Override for typed sigils for generated gem RBIs
                                                                                                      # Default: {"activesupport" => "false"}
+               [--private-methods=all|none|gem [gem ...]]                                            # Include private methods in generated gem RBIs (all, none, or selected gems)
+                                                                                                     # Default: "all"
                [--verify], [--no-verify], [--skip-verify]                                            # Verify RBIs are up-to-date
                                                                                                      # Default: false
                [--doc], [--no-doc], [--skip-doc]                                                     # Include documentation from sources when generating RBIs
@@ -1014,6 +1016,21 @@ gem:
   doc: true
 ```
 
+Private methods are included by default. Use one `--private-methods` selector to include them for all gems, omit them, or keep them for selected gems:
+
+```sh
+bin/tapioca gem --private-methods all
+bin/tapioca gem --private-methods none
+bin/tapioca gem --private-methods rake activerecord
+```
+
+The same selector can be set in the configuration file as an array:
+
+```yaml
+gem:
+  private_methods: [rake, activerecord]
+```
+
 Additionally, if you always want to exclude the `AASM` and `ActiveRecordFixtures` DSL compilers in your DSL RBI generation runs, your config file would then look like this:
 
 ```yaml
@@ -1060,6 +1077,7 @@ gem:
   include_dependencies: false
   typed_overrides:
     activesupport: 'false'
+  private_methods: [all]
   verify: false
   doc: true
   loc: true
