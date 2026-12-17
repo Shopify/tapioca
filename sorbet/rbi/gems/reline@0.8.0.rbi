@@ -10,184 +10,184 @@ module Reline
   extend ::Forwardable
   extend ::SingleForwardable
 
-  # pkg:gem/reline#lib/reline.rb:467
+  # pkg:gem/reline#lib/reline.rb:479
   def eof?(*, **, &); end
 
   private
 
-  # pkg:gem/reline#lib/reline.rb:456
+  # pkg:gem/reline#lib/reline.rb:468
   def readline(*, **, &); end
 
-  # pkg:gem/reline#lib/reline.rb:488
+  # pkg:gem/reline#lib/reline.rb:500
   def readmultiline(*, **, &); end
 
   class << self
-    # pkg:gem/reline#lib/reline.rb:484
+    # pkg:gem/reline#lib/reline.rb:496
     def add_dialog_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:481
+    # pkg:gem/reline#lib/reline.rb:493
     def ambiguous_width(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def auto_indent_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def auto_indent_proc=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:486
+    # pkg:gem/reline#lib/reline.rb:498
     def autocompletion(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:486
+    # pkg:gem/reline#lib/reline.rb:498
     def autocompletion=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def basic_quote_characters(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def basic_quote_characters=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def basic_word_break_characters(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def basic_word_break_characters=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completer_quote_characters(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completer_quote_characters=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completer_word_break_characters(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completer_word_break_characters=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completion_append_character(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completion_append_character=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:454
+    # pkg:gem/reline#lib/reline.rb:466
     def completion_case_fold(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:454
+    # pkg:gem/reline#lib/reline.rb:466
     def completion_case_fold=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completion_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def completion_proc=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:455
+    # pkg:gem/reline#lib/reline.rb:467
     def completion_quote_character(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:495
+    # pkg:gem/reline#lib/reline.rb:507
     def core; end
 
-    # pkg:gem/reline#lib/reline.rb:468
+    # pkg:gem/reline#lib/reline.rb:480
     def delete_text(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:485
+    # pkg:gem/reline#lib/reline.rb:497
     def dialog_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def dig_perfect_match_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def dig_perfect_match_proc=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:441
+    # pkg:gem/reline#lib/reline.rb:453
     def emacs_editing_mode(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:480
+    # pkg:gem/reline#lib/reline.rb:492
     def emacs_editing_mode?(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:491
+    # pkg:gem/reline#lib/reline.rb:503
     def encoding_system_needs; end
 
-    # pkg:gem/reline#lib/reline.rb:466
+    # pkg:gem/reline#lib/reline.rb:478
     def eof?(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def filename_quote_characters(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def filename_quote_characters=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:465
+    # pkg:gem/reline#lib/reline.rb:477
     def get_screen_size(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:440
+    # pkg:gem/reline#lib/reline.rb:452
     def input=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:473
+    # pkg:gem/reline#lib/reline.rb:485
     def insert_text(text); end
 
-    # pkg:gem/reline#lib/reline.rb:482
+    # pkg:gem/reline#lib/reline.rb:494
     def last_incremental_search(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:483
+    # pkg:gem/reline#lib/reline.rb:495
     def last_incremental_search=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:469
+    # pkg:gem/reline#lib/reline.rb:481
     def line_buffer(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:515
+    # pkg:gem/reline#lib/reline.rb:527
     def line_editor; end
 
-    # pkg:gem/reline#lib/reline.rb:440
+    # pkg:gem/reline#lib/reline.rb:452
     def output=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def output_modifier_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def output_modifier_proc=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:470
+    # pkg:gem/reline#lib/reline.rb:482
     def point(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:471
+    # pkg:gem/reline#lib/reline.rb:483
     def point=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def pre_input_hook(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def pre_input_hook=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def prompt_proc(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def prompt_proc=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:453
+    # pkg:gem/reline#lib/reline.rb:465
     def readline(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:447
+    # pkg:gem/reline#lib/reline.rb:459
     def readmultiline(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:479
+    # pkg:gem/reline#lib/reline.rb:491
     def redisplay(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def special_prefixes(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:438
+    # pkg:gem/reline#lib/reline.rb:450
     def special_prefixes=(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:511
+    # pkg:gem/reline#lib/reline.rb:523
     def ungetc(c); end
 
-    # pkg:gem/reline#lib/reline.rb:441
+    # pkg:gem/reline#lib/reline.rb:453
     def vi_editing_mode(*, **, &); end
 
-    # pkg:gem/reline#lib/reline.rb:480
+    # pkg:gem/reline#lib/reline.rb:492
     def vi_editing_mode?(*, **, &); end
   end
 end
@@ -387,16 +387,16 @@ class Reline::Core
   # pkg:gem/reline#lib/reline.rb:68
   def initialize; end
 
-  # pkg:gem/reline#lib/reline.rb:162
+  # pkg:gem/reline#lib/reline.rb:166
   def add_dialog_proc(name_sym, p, context = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline.rb:408
+  # pkg:gem/reline#lib/reline.rb:420
   def ambiguous_width; end
 
   # pkg:gem/reline#lib/reline.rb:55
   def auto_indent_proc; end
 
-  # pkg:gem/reline#lib/reline.rb:147
+  # pkg:gem/reline#lib/reline.rb:151
   def auto_indent_proc=(p); end
 
   # pkg:gem/reline#lib/reline.rb:64
@@ -408,25 +408,25 @@ class Reline::Core
   # pkg:gem/reline#lib/reline.rb:55
   def basic_quote_characters; end
 
-  # pkg:gem/reline#lib/reline.rb:104
+  # pkg:gem/reline#lib/reline.rb:108
   def basic_quote_characters=(v); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def basic_word_break_characters; end
 
-  # pkg:gem/reline#lib/reline.rb:96
+  # pkg:gem/reline#lib/reline.rb:100
   def basic_word_break_characters=(v); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def completer_quote_characters; end
 
-  # pkg:gem/reline#lib/reline.rb:108
+  # pkg:gem/reline#lib/reline.rb:112
   def completer_quote_characters=(v); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def completer_word_break_characters; end
 
-  # pkg:gem/reline#lib/reline.rb:100
+  # pkg:gem/reline#lib/reline.rb:104
   def completer_word_break_characters=(v); end
 
   # pkg:gem/reline#lib/reline.rb:55
@@ -435,19 +435,19 @@ class Reline::Core
   # pkg:gem/reline#lib/reline.rb:84
   def completion_append_character=(val); end
 
-  # pkg:gem/reline#lib/reline.rb:124
+  # pkg:gem/reline#lib/reline.rb:128
   def completion_case_fold; end
 
-  # pkg:gem/reline#lib/reline.rb:120
+  # pkg:gem/reline#lib/reline.rb:124
   def completion_case_fold=(v); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def completion_proc; end
 
-  # pkg:gem/reline#lib/reline.rb:132
+  # pkg:gem/reline#lib/reline.rb:136
   def completion_proc=(p); end
 
-  # pkg:gem/reline#lib/reline.rb:128
+  # pkg:gem/reline#lib/reline.rb:132
   def completion_quote_character; end
 
   # pkg:gem/reline#lib/reline.rb:57
@@ -456,19 +456,19 @@ class Reline::Core
   # pkg:gem/reline#lib/reline.rb:57
   def config=(_arg0); end
 
-  # pkg:gem/reline#lib/reline.rb:172
+  # pkg:gem/reline#lib/reline.rb:176
   def dialog_proc(name_sym); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def dig_perfect_match_proc; end
 
-  # pkg:gem/reline#lib/reline.rb:156
+  # pkg:gem/reline#lib/reline.rb:160
   def dig_perfect_match_proc=(p); end
 
-  # pkg:gem/reline#lib/reline.rb:194
+  # pkg:gem/reline#lib/reline.rb:198
   def emacs_editing_mode; end
 
-  # pkg:gem/reline#lib/reline.rb:203
+  # pkg:gem/reline#lib/reline.rb:207
   def emacs_editing_mode?; end
 
   # pkg:gem/reline#lib/reline.rb:80
@@ -477,13 +477,13 @@ class Reline::Core
   # pkg:gem/reline#lib/reline.rb:55
   def filename_quote_characters; end
 
-  # pkg:gem/reline#lib/reline.rb:112
+  # pkg:gem/reline#lib/reline.rb:116
   def filename_quote_characters=(v); end
 
-  # pkg:gem/reline#lib/reline.rb:207
+  # pkg:gem/reline#lib/reline.rb:211
   def get_screen_size; end
 
-  # pkg:gem/reline#lib/reline.rb:176
+  # pkg:gem/reline#lib/reline.rb:180
   def input=(val); end
 
   # pkg:gem/reline#lib/reline.rb:76
@@ -510,51 +510,51 @@ class Reline::Core
   # pkg:gem/reline#lib/reline.rb:61
   def output; end
 
-  # pkg:gem/reline#lib/reline.rb:183
+  # pkg:gem/reline#lib/reline.rb:187
   def output=(val); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def output_modifier_proc; end
 
-  # pkg:gem/reline#lib/reline.rb:137
+  # pkg:gem/reline#lib/reline.rb:141
   def output_modifier_proc=(p); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def pre_input_hook; end
 
-  # pkg:gem/reline#lib/reline.rb:152
+  # pkg:gem/reline#lib/reline.rb:156
   def pre_input_hook=(p); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def prompt_proc; end
 
-  # pkg:gem/reline#lib/reline.rb:142
+  # pkg:gem/reline#lib/reline.rb:146
   def prompt_proc=(p); end
 
-  # pkg:gem/reline#lib/reline.rb:276
+  # pkg:gem/reline#lib/reline.rb:280
   def readline(_prompt = T.unsafe(nil), _add_history = T.unsafe(nil), prompt: T.unsafe(nil), add_history: T.unsafe(nil), rprompt: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline.rb:250
+  # pkg:gem/reline#lib/reline.rb:254
   def readmultiline(_prompt = T.unsafe(nil), _add_history = T.unsafe(nil), prompt: T.unsafe(nil), add_history: T.unsafe(nil), rprompt: T.unsafe(nil), &confirm_multiline_termination); end
 
   # pkg:gem/reline#lib/reline.rb:55
   def special_prefixes; end
 
-  # pkg:gem/reline#lib/reline.rb:116
+  # pkg:gem/reline#lib/reline.rb:120
   def special_prefixes=(v); end
 
-  # pkg:gem/reline#lib/reline.rb:189
+  # pkg:gem/reline#lib/reline.rb:193
   def vi_editing_mode; end
 
-  # pkg:gem/reline#lib/reline.rb:199
+  # pkg:gem/reline#lib/reline.rb:203
   def vi_editing_mode?; end
 
   private
 
-  # pkg:gem/reline#lib/reline.rb:293
+  # pkg:gem/reline#lib/reline.rb:305
   def inner_readline(prompt, add_history, multiline, rprompt: T.unsafe(nil), &confirm_multiline_termination); end
 
-  # pkg:gem/reline#lib/reline.rb:413
+  # pkg:gem/reline#lib/reline.rb:425
   def may_req_ambiguous_char_width; end
 
   # GNU Readline watis for "keyseq-timeout" milliseconds when the input is
@@ -564,41 +564,41 @@ class Reline::Core
   # `ESC` is ambiguous because it can be a standalone ESC (matched) or part of
   # `ESC char` or part of CSI sequence (matching).
   #
-  # pkg:gem/reline#lib/reline.rb:378
+  # pkg:gem/reline#lib/reline.rb:390
   def read_io(keyseq_timeout, &block); end
 end
 
 # pkg:gem/reline#lib/reline.rb:41
 Reline::Core::ATTR_READER_NAMES = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/reline#lib/reline.rb:161
+# pkg:gem/reline#lib/reline.rb:165
 class Reline::Core::DialogProc < ::Struct
-  # pkg:gem/reline#lib/reline.rb:161
+  # pkg:gem/reline#lib/reline.rb:165
   def context; end
 
-  # pkg:gem/reline#lib/reline.rb:161
+  # pkg:gem/reline#lib/reline.rb:165
   def context=(_); end
 
-  # pkg:gem/reline#lib/reline.rb:161
+  # pkg:gem/reline#lib/reline.rb:165
   def dialog_proc; end
 
-  # pkg:gem/reline#lib/reline.rb:161
+  # pkg:gem/reline#lib/reline.rb:165
   def dialog_proc=(_); end
 
   class << self
-    # pkg:gem/reline#lib/reline.rb:161
+    # pkg:gem/reline#lib/reline.rb:165
     def [](*_arg0); end
 
-    # pkg:gem/reline#lib/reline.rb:161
+    # pkg:gem/reline#lib/reline.rb:165
     def inspect; end
 
-    # pkg:gem/reline#lib/reline.rb:161
+    # pkg:gem/reline#lib/reline.rb:165
     def keyword_init?; end
 
-    # pkg:gem/reline#lib/reline.rb:161
+    # pkg:gem/reline#lib/reline.rb:165
     def members; end
 
-    # pkg:gem/reline#lib/reline.rb:161
+    # pkg:gem/reline#lib/reline.rb:165
     def new(*_arg0); end
   end
 end
@@ -635,10 +635,10 @@ class Reline::CursorPos < ::Struct
   end
 end
 
-# pkg:gem/reline#lib/reline.rb:248
+# pkg:gem/reline#lib/reline.rb:252
 Reline::DEFAULT_DIALOG_CONTEXT = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/reline#lib/reline.rb:211
+# pkg:gem/reline#lib/reline.rb:215
 Reline::DEFAULT_DIALOG_PROC_AUTOCOMPLETE = T.let(T.unsafe(nil), Proc)
 
 # pkg:gem/reline#lib/reline.rb:29
@@ -864,7 +864,7 @@ Reline::Face::Config::RESET_SGR = T.let(T.unsafe(nil), String)
 # pkg:gem/reline#lib/reline/face.rb:4
 Reline::Face::SGR_PARAMETERS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/reline#lib/reline.rb:528
+# pkg:gem/reline#lib/reline.rb:540
 Reline::HISTORY = T.let(T.unsafe(nil), Reline::History)
 
 # pkg:gem/reline#lib/reline/history.rb:1
@@ -921,7 +921,7 @@ class Reline::IO
   end
 end
 
-# pkg:gem/reline#lib/reline.rb:521
+# pkg:gem/reline#lib/reline.rb:533
 Reline::IOGate = T.let(T.unsafe(nil), Reline::Dumb)
 
 # EOF key: { char: nil, method_symbol: nil }
@@ -1169,7 +1169,7 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:73
   def initialize(config); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:699
+  # pkg:gem/reline#lib/reline/line_editor.rb:701
   def add_dialog_proc(name, p, context = T.unsafe(nil)); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:14
@@ -1183,16 +1183,16 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:8
   def byte_pointer; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1248
+  # pkg:gem/reline#lib/reline/line_editor.rb:1253
   def byte_pointer=(val); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:398
   def calculate_overlay_levels(overlay_levels); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1088
+  # pkg:gem/reline#lib/reline/line_editor.rb:1093
   def call_completion_proc(pre, target, post, quote); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1095
+  # pkg:gem/reline#lib/reline/line_editor.rb:1100
   def call_completion_proc_with_checking_args(pre, target, post); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:446
@@ -1210,7 +1210,7 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:10
   def completion_proc=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1189
+  # pkg:gem/reline#lib/reline/line_editor.rb:1194
   def confirm_multiline_termination; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:9
@@ -1222,13 +1222,13 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:304
   def current_byte_pointer_cursor; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1138
+  # pkg:gem/reline#lib/reline/line_editor.rb:1143
   def current_line; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1214
+  # pkg:gem/reline#lib/reline/line_editor.rb:1219
   def delete_text(start = T.unsafe(nil), length = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:881
+  # pkg:gem/reline#lib/reline/line_editor.rb:884
   def dialog_proc_scope_completion_journey_data; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:15
@@ -1237,7 +1237,7 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:15
   def dig_perfect_match_proc=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:808
+  # pkg:gem/reline#lib/reline/line_editor.rb:810
   def editing_mode; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:84
@@ -1249,28 +1249,28 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:216
   def finalize; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1268
+  # pkg:gem/reline#lib/reline/line_editor.rb:1273
   def finish; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1264
+  # pkg:gem/reline#lib/reline/line_editor.rb:1269
   def finished?; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:168
   def handle_signal; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1020
+  # pkg:gem/reline#lib/reline/line_editor.rb:1025
   def input_key(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1194
+  # pkg:gem/reline#lib/reline/line_editor.rb:1199
   def insert_multiline_text(text); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1204
+  # pkg:gem/reline#lib/reline/line_editor.rb:1209
   def insert_text(text); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:80
   def io_gate; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1134
+  # pkg:gem/reline#lib/reline/line_editor.rb:1139
   def line; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:351
@@ -1297,7 +1297,7 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:13
   def prompt_proc=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1065
+  # pkg:gem/reline#lib/reline/line_editor.rb:1070
   def push_undo_redo(modified); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:473
@@ -1309,7 +1309,7 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:406
   def render_line_differential(old_items, new_items); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:571
+  # pkg:gem/reline#lib/reline/line_editor.rb:573
   def rerender; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:141
@@ -1321,10 +1321,10 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:224
   def reset_variables(prompt = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:567
+  # pkg:gem/reline#lib/reline/line_editor.rb:569
   def rest_height(wrapped_cursor_y); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1153
+  # pkg:gem/reline#lib/reline/line_editor.rb:1158
   def retrieve_completion_block; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:16
@@ -1342,10 +1342,10 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:367
   def screen_width; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1078
+  # pkg:gem/reline#lib/reline/line_editor.rb:1083
   def scroll_into_view; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1142
+  # pkg:gem/reline#lib/reline/line_editor.rb:1147
   def set_current_line(line, byte_pointer = T.unsafe(nil)); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:88
@@ -1354,25 +1354,25 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:207
   def set_signal_handlers; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1010
+  # pkg:gem/reline#lib/reline/line_editor.rb:1015
   def update(key); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:453
   def update_dialogs(key = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:563
+  # pkg:gem/reline#lib/reline/line_editor.rb:565
   def upper_space_height(wrapped_cursor_y); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1256
+  # pkg:gem/reline#lib/reline/line_editor.rb:1261
   def whole_buffer; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1252
+  # pkg:gem/reline#lib/reline/line_editor.rb:1257
   def whole_lines; end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:343
   def with_cache(key, *deps); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:963
+  # pkg:gem/reline#lib/reline/line_editor.rb:966
   def wrap_method_call(method_symbol, key, with_operator); end
 
   # Calculate cursor position in word wrapped content.
@@ -1385,43 +1385,43 @@ class Reline::LineEditor
 
   private
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:953
+  # pkg:gem/reline#lib/reline/line_editor.rb:956
   def argumentable?(method_obj); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1427
+  # pkg:gem/reline#lib/reline/line_editor.rb:1432
   def backward_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1714
+  # pkg:gem/reline#lib/reline/line_editor.rb:1719
   def backward_delete_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1859
+  # pkg:gem/reline#lib/reline/line_editor.rb:1864
   def backward_kill_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1839
+  # pkg:gem/reline#lib/reline/line_editor.rb:1844
   def backward_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1666
+  # pkg:gem/reline#lib/reline/line_editor.rb:1671
   def beginning_of_history(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1436
+  # pkg:gem/reline#lib/reline/line_editor.rb:1441
   def beginning_of_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1260
+  # pkg:gem/reline#lib/reline/line_editor.rb:1265
   def buffer_empty?; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1279
+  # pkg:gem/reline#lib/reline/line_editor.rb:1284
   def byteinsert(str, byte_pointer, other); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1273
+  # pkg:gem/reline#lib/reline/line_editor.rb:1278
   def byteslice!(str, byte_pointer, size); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:308
   def calculate_nearest_cursor(cursor); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1286
+  # pkg:gem/reline#lib/reline/line_editor.rb:1291
   def calculate_width(str, allow_escape_code = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1899
+  # pkg:gem/reline#lib/reline/line_editor.rb:1904
   def capitalize_word(key); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:95
@@ -1430,64 +1430,64 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:109
   def check_multiline_prompt(buffer, mode_string); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:986
+  # pkg:gem/reline#lib/reline/line_editor.rb:991
   def cleanup_waiting; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:558
+  # pkg:gem/reline#lib/reline/line_editor.rb:560
   def clear_rendered_screen_cache; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1823
+  # pkg:gem/reline#lib/reline/line_editor.rb:1828
   def clear_screen(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1306
+  # pkg:gem/reline#lib/reline/line_editor.rb:1311
   def complete(_key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1324
+  # pkg:gem/reline#lib/reline/line_editor.rb:1329
   def completion_journey_move(direction); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1340
+  # pkg:gem/reline#lib/reline/line_editor.rb:1345
   def completion_journey_up(_key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1937
+  # pkg:gem/reline#lib/reline/line_editor.rb:1942
   def copy_for_vi(text); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1778
+  # pkg:gem/reline#lib/reline/line_editor.rb:1783
   def delete_char(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1792
+  # pkg:gem/reline#lib/reline/line_editor.rb:1797
   def delete_char_or_list(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:710
+  # pkg:gem/reline#lib/reline/line_editor.rb:712
   def dialog_range(dialog, dialog_y); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1912
+  # pkg:gem/reline#lib/reline/line_editor.rb:1917
   def downcase_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2190
+  # pkg:gem/reline#lib/reline/line_editor.rb:2195
   def ed_argument_digit(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1663
+  # pkg:gem/reline#lib/reline/line_editor.rb:1668
   def ed_beginning_of_history(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1817
+  # pkg:gem/reline#lib/reline/line_editor.rb:1822
   def ed_clear_screen(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2136
+  # pkg:gem/reline#lib/reline/line_editor.rb:2141
   def ed_delete_next_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2048
+  # pkg:gem/reline#lib/reline/line_editor.rb:2053
   def ed_delete_prev_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1851
+  # pkg:gem/reline#lib/reline/line_editor.rb:1856
   def ed_delete_prev_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1384
+  # pkg:gem/reline#lib/reline/line_editor.rb:1389
   def ed_digit(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1668
+  # pkg:gem/reline#lib/reline/line_editor.rb:1673
   def ed_end_of_history(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1695
+  # pkg:gem/reline#lib/reline/line_editor.rb:1700
   def ed_force_submit(_key); end
 
   # Editline:: +ed-insert+ (vi input: almost all; emacs: printable characters)
@@ -1504,7 +1504,7 @@ class Reline::LineEditor
   #            million.
   # GNU Readline:: +self-insert+ (a, b, A, 1, !, …) Insert yourself.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1367
+  # pkg:gem/reline#lib/reline/line_editor.rb:1372
   def ed_insert(str); end
 
   # Editline:: +ed-kill-line+ (vi command: +D+, +Ctrl-K+; emacs: +Ctrl-K+,
@@ -1513,67 +1513,67 @@ class Reline::LineEditor
   #                the line. With a negative numeric argument, kill backward
   #                from the cursor to the beginning of the current line.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1721
+  # pkg:gem/reline#lib/reline/line_editor.rb:1726
   def ed_kill_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1433
+  # pkg:gem/reline#lib/reline/line_editor.rb:1438
   def ed_move_to_beg(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1446
+  # pkg:gem/reline#lib/reline/line_editor.rb:1451
   def ed_move_to_end(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1673
+  # pkg:gem/reline#lib/reline/line_editor.rb:1678
   def ed_newline(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1403
+  # pkg:gem/reline#lib/reline/line_editor.rb:1408
   def ed_next_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1646
+  # pkg:gem/reline#lib/reline/line_editor.rb:1651
   def ed_next_history(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1416
+  # pkg:gem/reline#lib/reline/line_editor.rb:1421
   def ed_prev_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1629
+  # pkg:gem/reline#lib/reline/line_editor.rb:1634
   def ed_prev_history(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1833
+  # pkg:gem/reline#lib/reline/line_editor.rb:1838
   def ed_prev_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1592
+  # pkg:gem/reline#lib/reline/line_editor.rb:1597
   def ed_search_next_history(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1577
+  # pkg:gem/reline#lib/reline/line_editor.rb:1582
   def ed_search_prev_history(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1861
+  # pkg:gem/reline#lib/reline/line_editor.rb:1866
   def ed_transpose_chars(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1878
+  # pkg:gem/reline#lib/reline/line_editor.rb:1883
   def ed_transpose_words(key); end
 
   # Editline:: +ed-unassigned+ This  editor command always results in an error.
   # GNU Readline:: There is no corresponding macro.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1346
+  # pkg:gem/reline#lib/reline/line_editor.rb:1351
   def ed_unassigned(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1891
+  # pkg:gem/reline#lib/reline/line_editor.rb:1896
   def em_capitol_case(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1765
+  # pkg:gem/reline#lib/reline/line_editor.rb:1770
   def em_delete(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1841
+  # pkg:gem/reline#lib/reline/line_editor.rb:1846
   def em_delete_next_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1780
+  # pkg:gem/reline#lib/reline/line_editor.rb:1785
   def em_delete_or_list(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1700
+  # pkg:gem/reline#lib/reline/line_editor.rb:1705
   def em_delete_prev_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2332
+  # pkg:gem/reline#lib/reline/line_editor.rb:2337
   def em_exchange_mark(key); end
 
   # Editline:: +em-kill-line+ (not bound) Delete the entire contents of the
@@ -1581,55 +1581,52 @@ class Reline::LineEditor
   # GNU Readline:: +kill-whole-line+ (not bound) Kill all characters on the
   #                current line, no matter where point is.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1757
+  # pkg:gem/reline#lib/reline/line_editor.rb:1762
   def em_kill_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1927
+  # pkg:gem/reline#lib/reline/line_editor.rb:1932
   def em_kill_region(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1901
+  # pkg:gem/reline#lib/reline/line_editor.rb:1906
   def em_lower_case(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1825
+  # pkg:gem/reline#lib/reline/line_editor.rb:1830
   def em_next_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2326
+  # pkg:gem/reline#lib/reline/line_editor.rb:2331
   def em_set_mark(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1914
+  # pkg:gem/reline#lib/reline/line_editor.rb:1919
   def em_upper_case(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1794
+  # pkg:gem/reline#lib/reline/line_editor.rb:1799
   def em_yank(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1805
+  # pkg:gem/reline#lib/reline/line_editor.rb:1810
   def em_yank_pop(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2346
+  # pkg:gem/reline#lib/reline/line_editor.rb:2351
   def emacs_editing_mode(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1671
+  # pkg:gem/reline#lib/reline/line_editor.rb:1676
   def end_of_history(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1449
+  # pkg:gem/reline#lib/reline/line_editor.rb:1454
   def end_of_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2344
+  # pkg:gem/reline#lib/reline/line_editor.rb:2349
   def exchange_point_and_mark(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:816
-  def filter_normalize_candidates(target, list); end
-
-  # pkg:gem/reline#lib/reline/line_editor.rb:1414
+  # pkg:gem/reline#lib/reline/line_editor.rb:1419
   def forward_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1565
+  # pkg:gem/reline#lib/reline/line_editor.rb:1570
   def forward_search_history(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1831
+  # pkg:gem/reline#lib/reline/line_editor.rb:1836
   def forward_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1451
+  # pkg:gem/reline#lib/reline/line_editor.rb:1456
   def generate_searcher(direction); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:185
@@ -1638,203 +1635,210 @@ class Reline::LineEditor
   # pkg:gem/reline#lib/reline/line_editor.rb:173
   def handle_resized; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1590
+  # pkg:gem/reline#lib/reline/line_editor.rb:1595
   def history_search_backward(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1605
+  # pkg:gem/reline#lib/reline/line_editor.rb:1610
   def history_search_forward(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:957
+  # pkg:gem/reline#lib/reline/line_editor.rb:960
   def inclusive?(method_obj); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1528
+  # pkg:gem/reline#lib/reline/line_editor.rb:1533
   def incremental_search_history(direction); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:277
   def insert_new_line(cursor_line, next_line); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1392
+  # pkg:gem/reline#lib/reline/line_editor.rb:1397
   def insert_raw_char(str, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1290
+  # pkg:gem/reline#lib/reline/line_editor.rb:1295
   def key_delete(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1298
+  # pkg:gem/reline#lib/reline/line_editor.rb:1303
   def key_newline(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1730
+  # pkg:gem/reline#lib/reline/line_editor.rb:1735
   def kill_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1763
+  # pkg:gem/reline#lib/reline/line_editor.rb:1768
   def kill_whole_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1849
+  # pkg:gem/reline#lib/reline/line_editor.rb:1854
   def kill_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:812
+  # pkg:gem/reline#lib/reline/line_editor.rb:814
   def menu(list); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1332
+  # pkg:gem/reline#lib/reline/line_editor.rb:1337
   def menu_complete(_key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1336
+  # pkg:gem/reline#lib/reline/line_editor.rb:1341
   def menu_complete_backward(_key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:800
+  # pkg:gem/reline#lib/reline/line_editor.rb:802
   def modify_lines(before, complete); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:894
+  # pkg:gem/reline#lib/reline/line_editor.rb:897
   def move_completed_list(direction); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1607
+  # pkg:gem/reline#lib/reline/line_editor.rb:1612
   def move_history(history_pointer, line:, cursor:); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2354
+  # pkg:gem/reline#lib/reline/line_editor.rb:2359
   def move_undo_redo(direction); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1661
+  # pkg:gem/reline#lib/reline/line_editor.rb:1666
   def next_history(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:839
+  # Candidates are not filtered by target. Readline (and readline-ext) treats
+  # filtering as completion_proc's responsibility and uses the returned
+  # candidates as-is.
+  #
+  # pkg:gem/reline#lib/reline/line_editor.rb:821
+  def normalize_candidates(target, list); end
+
+  # pkg:gem/reline#lib/reline/line_editor.rb:838
   def perform_completion(preposing, target, postposing, quote, list); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2373
+  # pkg:gem/reline#lib/reline/line_editor.rb:2378
   def prev_action_state_value(type); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1644
+  # pkg:gem/reline#lib/reline/line_editor.rb:1649
   def previous_history(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1117
+  # pkg:gem/reline#lib/reline/line_editor.rb:1122
   def process_auto_indent(line_index = T.unsafe(nil), cursor_dependent: T.unsafe(nil), add_newline: T.unsafe(nil)); end
 
   # do nothing
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1348
+  # pkg:gem/reline#lib/reline/line_editor.rb:1353
   def process_insert(force: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:997
+  # pkg:gem/reline#lib/reline/line_editor.rb:1002
   def process_key(key, method_symbol); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2381
+  # pkg:gem/reline#lib/reline/line_editor.rb:2386
   def re_read_init_file(_key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2369
+  # pkg:gem/reline#lib/reline/line_editor.rb:2374
   def redo(_key); end
 
   # Reflects lines to be rendered and new cursor position to the screen
   # by calculating the difference from the previous render.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:521
+  # pkg:gem/reline#lib/reline/line_editor.rb:523
   def render_differential(new_lines, new_cursor_x, new_cursor_y); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:906
+  # pkg:gem/reline#lib/reline/line_editor.rb:909
   def retrieve_completion_journey_state; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1560
+  # pkg:gem/reline#lib/reline/line_editor.rb:1565
   def reverse_search_history(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:921
+  # pkg:gem/reline#lib/reline/line_editor.rb:924
   def run_for_operators(key, method_symbol); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1567
+  # pkg:gem/reline#lib/reline/line_editor.rb:1572
   def search_history(prefix, pointer_range); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2237
+  # pkg:gem/reline#lib/reline/line_editor.rb:2242
   def search_next_char(key, arg, need_prev_char: T.unsafe(nil), inclusive: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2284
+  # pkg:gem/reline#lib/reline/line_editor.rb:2289
   def search_prev_char(key, arg, need_next_char = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1382
+  # pkg:gem/reline#lib/reline/line_editor.rb:1387
   def self_insert(str); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2330
+  # pkg:gem/reline#lib/reline/line_editor.rb:2335
   def set_mark(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2377
+  # pkg:gem/reline#lib/reline/line_editor.rb:2382
   def set_next_action_state(type, value); end
 
   # pkg:gem/reline#lib/reline/line_editor.rb:300
   def split_line_by_width(str, max_width, offset: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1876
+  # pkg:gem/reline#lib/reline/line_editor.rb:1881
   def transpose_chars(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1889
+  # pkg:gem/reline#lib/reline/line_editor.rb:1894
   def transpose_words(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2365
+  # pkg:gem/reline#lib/reline/line_editor.rb:2370
   def undo(_key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1751
+  # pkg:gem/reline#lib/reline/line_editor.rb:1756
   def unix_line_discard(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1935
+  # pkg:gem/reline#lib/reline/line_editor.rb:1940
   def unix_word_rubout(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1925
+  # pkg:gem/reline#lib/reline/line_editor.rb:1930
   def upcase_word(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:716
+  # pkg:gem/reline#lib/reline/line_editor.rb:718
   def update_each_dialog(dialog, cursor_column, cursor_row, key = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1947
+  # pkg:gem/reline#lib/reline/line_editor.rb:1952
   def vi_add(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2043
+  # pkg:gem/reline#lib/reline/line_editor.rb:2048
   def vi_add_at_eol(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2062
+  # pkg:gem/reline#lib/reline/line_editor.rb:2067
   def vi_change_meta(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2074
+  # pkg:gem/reline#lib/reline/line_editor.rb:2079
   def vi_change_meta_confirm(byte_pointer_diff); end
 
   # Editline:: +vi_change_to_eol+ (vi command: +C+) + Kill and change from the cursor to the end of the line.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1733
+  # pkg:gem/reline#lib/reline/line_editor.rb:1738
   def vi_change_to_eol(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1952
+  # pkg:gem/reline#lib/reline/line_editor.rb:1957
   def vi_command_mode(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2080
+  # pkg:gem/reline#lib/reline/line_editor.rb:2085
   def vi_delete_meta(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2091
+  # pkg:gem/reline#lib/reline/line_editor.rb:2096
   def vi_delete_meta_confirm(byte_pointer_diff); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2024
+  # pkg:gem/reline#lib/reline/line_editor.rb:2029
   def vi_delete_prev_char(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2350
+  # pkg:gem/reline#lib/reline/line_editor.rb:2355
   def vi_editing_mode(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2009
+  # pkg:gem/reline#lib/reline/line_editor.rb:2014
   def vi_end_big_word(key, arg: T.unsafe(nil), inclusive: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2133
+  # pkg:gem/reline#lib/reline/line_editor.rb:2138
   def vi_end_of_transmission(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1976
+  # pkg:gem/reline#lib/reline/line_editor.rb:1981
   def vi_end_word(key, arg: T.unsafe(nil), inclusive: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2134
+  # pkg:gem/reline#lib/reline/line_editor.rb:2139
   def vi_eof_maybe(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1429
+  # pkg:gem/reline#lib/reline/line_editor.rb:1434
   def vi_first_print(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2159
+  # pkg:gem/reline#lib/reline/line_editor.rb:2164
   def vi_histedit(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1943
+  # pkg:gem/reline#lib/reline/line_editor.rb:1948
   def vi_insert(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2038
+  # pkg:gem/reline#lib/reline/line_editor.rb:2043
   def vi_insert_at_bol(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2317
+  # pkg:gem/reline#lib/reline/line_editor.rb:2322
   def vi_join_lines(key, arg: T.unsafe(nil)); end
 
   # Editline:: +vi-kill-line-prev+ (vi: +Ctrl-U+) Delete the string from the
@@ -1843,77 +1847,77 @@ class Reline::LineEditor
   # GNU Readline:: +unix-line-discard+ (+C-u+) Kill backward from the cursor
   #                to the beginning of the current line.
   #
-  # pkg:gem/reline#lib/reline/line_editor.rb:1744
+  # pkg:gem/reline#lib/reline/line_editor.rb:1749
   def vi_kill_line_prev(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2125
+  # pkg:gem/reline#lib/reline/line_editor.rb:2130
   def vi_list_or_eof(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1956
+  # pkg:gem/reline#lib/reline/line_editor.rb:1961
   def vi_movement_mode(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1991
+  # pkg:gem/reline#lib/reline/line_editor.rb:1996
   def vi_next_big_word(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2229
+  # pkg:gem/reline#lib/reline/line_editor.rb:2234
   def vi_next_char(key, arg: T.unsafe(nil), inclusive: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1958
+  # pkg:gem/reline#lib/reline/line_editor.rb:1963
   def vi_next_word(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2180
+  # pkg:gem/reline#lib/reline/line_editor.rb:2185
   def vi_paste_next(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2171
+  # pkg:gem/reline#lib/reline/line_editor.rb:2176
   def vi_paste_prev(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2000
+  # pkg:gem/reline#lib/reline/line_editor.rb:2005
   def vi_prev_big_word(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2276
+  # pkg:gem/reline#lib/reline/line_editor.rb:2281
   def vi_prev_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1967
+  # pkg:gem/reline#lib/reline/line_editor.rb:1972
   def vi_prev_word(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2205
+  # pkg:gem/reline#lib/reline/line_editor.rb:2210
   def vi_replace_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1562
+  # pkg:gem/reline#lib/reline/line_editor.rb:1567
   def vi_search_next(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1557
+  # pkg:gem/reline#lib/reline/line_editor.rb:1562
   def vi_search_prev(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2196
+  # pkg:gem/reline#lib/reline/line_editor.rb:2201
   def vi_to_column(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2152
+  # pkg:gem/reline#lib/reline/line_editor.rb:2157
   def vi_to_history_line(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2233
+  # pkg:gem/reline#lib/reline/line_editor.rb:2238
   def vi_to_next_char(key, arg: T.unsafe(nil), inclusive: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2280
+  # pkg:gem/reline#lib/reline/line_editor.rb:2285
   def vi_to_prev_char(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2103
+  # pkg:gem/reline#lib/reline/line_editor.rb:2108
   def vi_yank(key, arg: T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:2114
+  # pkg:gem/reline#lib/reline/line_editor.rb:2119
   def vi_yank_confirm(byte_pointer_diff); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1438
+  # pkg:gem/reline#lib/reline/line_editor.rb:1443
   def vi_zero(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1803
+  # pkg:gem/reline#lib/reline/line_editor.rb:1808
   def yank(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:1815
+  # pkg:gem/reline#lib/reline/line_editor.rb:1820
   def yank_pop(key); end
 end
 
-# pkg:gem/reline#lib/reline/line_editor.rb:994
+# pkg:gem/reline#lib/reline/line_editor.rb:999
 Reline::LineEditor::ARGUMENT_DIGIT_METHODS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/reline#lib/reline/line_editor.rb:46
@@ -1984,165 +1988,165 @@ Reline::LineEditor::CompletionState::NORMAL = T.let(T.unsafe(nil), Symbol)
 # pkg:gem/reline#lib/reline/line_editor.rb:41
 Reline::LineEditor::CompletionState::PERFECT_MATCH = T.let(T.unsafe(nil), Symbol)
 
-# pkg:gem/reline#lib/reline/line_editor.rb:708
+# pkg:gem/reline#lib/reline/line_editor.rb:710
 Reline::LineEditor::DIALOG_DEFAULT_HEIGHT = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/reline#lib/reline/line_editor.rb:654
+# pkg:gem/reline#lib/reline/line_editor.rb:656
 class Reline::LineEditor::Dialog
-  # pkg:gem/reline#lib/reline/line_editor.rb:658
+  # pkg:gem/reline#lib/reline/line_editor.rb:660
   def initialize(name, config, proc_scope); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:682
+  # pkg:gem/reline#lib/reline/line_editor.rb:684
   def call(key); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def column; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def column=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:655
+  # pkg:gem/reline#lib/reline/line_editor.rb:657
   def contents; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:675
+  # pkg:gem/reline#lib/reline/line_editor.rb:677
   def contents=(contents); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:655
+  # pkg:gem/reline#lib/reline/line_editor.rb:657
   def name; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def pointer; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def pointer=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def scroll_top; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def scroll_top=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:667
+  # pkg:gem/reline#lib/reline/line_editor.rb:669
   def set_cursor_pos(col, row); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def trap_key; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def trap_key=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def vertical_offset; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:656
+  # pkg:gem/reline#lib/reline/line_editor.rb:658
   def vertical_offset=(_arg0); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:655
+  # pkg:gem/reline#lib/reline/line_editor.rb:657
   def width; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:671
+  # pkg:gem/reline#lib/reline/line_editor.rb:673
   def width=(v); end
 end
 
-# pkg:gem/reline#lib/reline/line_editor.rb:575
+# pkg:gem/reline#lib/reline/line_editor.rb:577
 class Reline::LineEditor::DialogProcScope
-  # pkg:gem/reline#lib/reline/line_editor.rb:578
+  # pkg:gem/reline#lib/reline/line_editor.rb:580
   def initialize(line_editor, config, proc_to_exec, context); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:649
+  # pkg:gem/reline#lib/reline/line_editor.rb:651
   def call; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:595
+  # pkg:gem/reline#lib/reline/line_editor.rb:597
   def call_completion_proc_with_checking_args(pre, target, post); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:641
+  # pkg:gem/reline#lib/reline/line_editor.rb:643
   def completion_journey_data; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:645
+  # pkg:gem/reline#lib/reline/line_editor.rb:647
   def config; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:586
+  # pkg:gem/reline#lib/reline/line_editor.rb:588
   def context; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:620
+  # pkg:gem/reline#lib/reline/line_editor.rb:622
   def cursor_pos; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:603
+  # pkg:gem/reline#lib/reline/line_editor.rb:605
   def dialog; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:624
+  # pkg:gem/reline#lib/reline/line_editor.rb:626
   def just_cursor_moving; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:616
+  # pkg:gem/reline#lib/reline/line_editor.rb:618
   def key; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:636
+  # pkg:gem/reline#lib/reline/line_editor.rb:638
   def preferred_dialog_height; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:590
+  # pkg:gem/reline#lib/reline/line_editor.rb:592
   def retrieve_completion_block(_unused = T.unsafe(nil)); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:632
+  # pkg:gem/reline#lib/reline/line_editor.rb:634
   def screen_height; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:628
+  # pkg:gem/reline#lib/reline/line_editor.rb:630
   def screen_width; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:607
+  # pkg:gem/reline#lib/reline/line_editor.rb:609
   def set_cursor_pos(col, row); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:599
+  # pkg:gem/reline#lib/reline/line_editor.rb:601
   def set_dialog(dialog); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:612
+  # pkg:gem/reline#lib/reline/line_editor.rb:614
   def set_key(key); end
 end
 
-# pkg:gem/reline#lib/reline/line_editor.rb:576
+# pkg:gem/reline#lib/reline/line_editor.rb:578
 class Reline::LineEditor::DialogProcScope::CompletionJourneyData < ::Struct
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def list; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def list=(_); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def pointer; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def pointer=(_); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def postposing; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def postposing=(_); end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def preposing; end
 
-  # pkg:gem/reline#lib/reline/line_editor.rb:576
+  # pkg:gem/reline#lib/reline/line_editor.rb:578
   def preposing=(_); end
 
   class << self
-    # pkg:gem/reline#lib/reline/line_editor.rb:576
+    # pkg:gem/reline#lib/reline/line_editor.rb:578
     def [](*_arg0); end
 
-    # pkg:gem/reline#lib/reline/line_editor.rb:576
+    # pkg:gem/reline#lib/reline/line_editor.rb:578
     def inspect; end
 
-    # pkg:gem/reline#lib/reline/line_editor.rb:576
+    # pkg:gem/reline#lib/reline/line_editor.rb:578
     def keyword_init?; end
 
-    # pkg:gem/reline#lib/reline/line_editor.rb:576
+    # pkg:gem/reline#lib/reline/line_editor.rb:578
     def members; end
 
-    # pkg:gem/reline#lib/reline/line_editor.rb:576
+    # pkg:gem/reline#lib/reline/line_editor.rb:578
     def new(*_arg0); end
   end
 end
 
-# pkg:gem/reline#lib/reline/line_editor.rb:1064
+# pkg:gem/reline#lib/reline/line_editor.rb:1069
 Reline::LineEditor::MAX_UNDO_REDO_HISTORY_SIZE = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/reline#lib/reline/line_editor.rb:71
@@ -2201,7 +2205,7 @@ end
 # pkg:gem/reline#lib/reline/line_editor.rb:18
 Reline::LineEditor::VI_MOTIONS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/reline#lib/reline/line_editor.rb:995
+# pkg:gem/reline#lib/reline/line_editor.rb:1000
 Reline::LineEditor::VI_WAITING_ACCEPT_METHODS = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/reline#lib/reline.rb:16

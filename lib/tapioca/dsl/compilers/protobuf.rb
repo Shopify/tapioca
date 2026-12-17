@@ -224,7 +224,7 @@ module Tapioca
 
         #: (Google::Protobuf::FieldDescriptor descriptor) -> bool
         def nilable_descriptor?(descriptor)
-          descriptor.label == :optional && descriptor.type == :message
+          !!(descriptor.label == :optional && descriptor.type == :message)
         end
 
         #: (Google::Protobuf::FieldDescriptor descriptor) -> bool

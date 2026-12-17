@@ -166,21 +166,21 @@ class Dalli::Client
   # Conditionally add a key/value pair, if the key does not already exist
   # on the server.  Returns truthy if the operation succeeded.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:582
+  # pkg:gem/dalli#lib/dalli/client.rb:587
   def add(key, value, ttl = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # Make sure memcache servers are alive, or raise an Dalli::RingError
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:808
+  # pkg:gem/dalli#lib/dalli/client.rb:815
   def alive!; end
 
   # Append value to the value already stored on the server for 'key'.
   # Appending only works for values stored with :raw => true.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:690
+  # pkg:gem/dalli#lib/dalli/client.rb:697
   def append(key, value, req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:828
+  # pkg:gem/dalli#lib/dalli/client.rb:835
   def cache_nils; end
 
   # compare and swap values using optimistic locking.
@@ -212,7 +212,7 @@ class Dalli::Client
   # Close our connection to each server.
   # If you perform another operation after this, the connections will be re-established.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:815
+  # pkg:gem/dalli#lib/dalli/client.rb:822
   def close; end
 
   # Decr subtracts the given amount from the counter on the memcached server.
@@ -232,7 +232,7 @@ class Dalli::Client
   #
   # If the value already exists, it must have been set with raw: true
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:742
+  # pkg:gem/dalli#lib/dalli/client.rb:749
   def decr(key, amt = T.unsafe(nil), ttl = T.unsafe(nil), default = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # Delete a key.
@@ -261,7 +261,7 @@ class Dalli::Client
   # @param key [String] the key to delete
   # @param req_options [Hash, nil] meta-delete options
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:644
+  # pkg:gem/dalli#lib/dalli/client.rb:649
   def delete(key, req_options = T.unsafe(nil)); end
 
   # Delete a key/value pair, verifying existing CAS.
@@ -271,7 +271,7 @@ class Dalli::Client
   #
   # `req_options` accepts the same meta-delete options as #delete.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:611
+  # pkg:gem/dalli#lib/dalli/client.rb:616
   def delete_cas(key, cas = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # Delete multiple keys efficiently using pipelining.
@@ -289,16 +289,18 @@ class Dalli::Client
   #   is whichever one the caller asked for. This is best-effort: a transient
   #   network error is retried automatically, and keys handled before the
   #   error are not recounted, so the result may under-report when a retry
-  #   occurs. A server that stops during the call is handled as in
-  #   #set_multi.
+  #   occurs. A server that stops during the call, and keys with no server
+  #   available, are handled as in #set_multi.
   # @raise [Dalli::NetworkError] if a server stops during the call and is
   #   still unreachable after retrying, without failover
+  # @raise [Dalli::RingError] if some keys had no server available, after
+  #   deleting the others
   #
   # Example:
   #   client.delete_multi(['key1', 'key2', 'key3'])
   #   client.delete_multi(%w[key1 key2], invalidate: true, tombstone_ttl: 30)
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:672
+  # pkg:gem/dalli#lib/dalli/client.rb:679
   def delete_multi(keys, req_options = T.unsafe(nil)); end
 
   # Reads and discards the replies still pending from quiet requests, on the
@@ -364,10 +366,10 @@ class Dalli::Client
   # Every server is attempted. If any of them fails, the first error is
   # raised once all the others have been flushed.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:758
+  # pkg:gem/dalli#lib/dalli/client.rb:765
   def flush(delay = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:771
+  # pkg:gem/dalli#lib/dalli/client.rb:778
   def flush_all(delay = T.unsafe(nil)); end
 
   # Gat (get and touch) fetch an item and simultaneously update its expiration time.
@@ -550,19 +552,19 @@ class Dalli::Client
   #
   # If the value already exists, it must have been set with raw: true
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:717
+  # pkg:gem/dalli#lib/dalli/client.rb:724
   def incr(key, amt = T.unsafe(nil), ttl = T.unsafe(nil), default = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # pkg:gem/dalli#lib/dalli/client.rb:477
   def multi; end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:824
+  # pkg:gem/dalli#lib/dalli/client.rb:831
   def not_found?(val); end
 
   # Prepend value to the value already stored on the server for 'key'.
   # Prepending only works for values stored with :raw => true.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:698
+  # pkg:gem/dalli#lib/dalli/client.rb:705
   def prepend(key, value, req_options = T.unsafe(nil)); end
 
   # Turn on quiet aka noreply support for a number of
@@ -594,7 +596,7 @@ class Dalli::Client
   # Conditionally add a key/value pair, only if the key already exists
   # on the server.  Returns truthy if the operation succeeded.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:590
+  # pkg:gem/dalli#lib/dalli/client.rb:595
   def replace(key, value, ttl = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # Conditionally add a key/value pair, verifying existing CAS, only if the
@@ -602,15 +604,15 @@ class Dalli::Client
   # operation succeeded, or falsy otherwise.  The CAS is validated as in
   # #set_cas.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:599
+  # pkg:gem/dalli#lib/dalli/client.rb:604
   def replace_cas(key, value, cas, ttl = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:819
+  # pkg:gem/dalli#lib/dalli/client.rb:826
   def reset; end
 
   # Reset stats for each server.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:790
+  # pkg:gem/dalli#lib/dalli/client.rb:797
   def reset_stats; end
 
   # set_cas without its CAS check: the CAS here is always 0
@@ -624,7 +626,7 @@ class Dalli::Client
   # 2**64 - 1, or nil; anything else raises ArgumentError. A CAS of 0 or nil
   # means an unconditional set.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:573
+  # pkg:gem/dalli#lib/dalli/client.rb:578
   def set_cas(key, value, cas, ttl = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # Set multiple keys and values efficiently using pipelining.
@@ -634,9 +636,12 @@ class Dalli::Client
   # A transient network error is retried automatically. If a server stops
   # during the call and is still unreachable after retrying, raises
   # Dalli::NetworkError only with `failover: false`; with failover (the
-  # default) its keys go to another server, or are left out when no server
-  # is left. See "Network Errors and Retries" in the README. Keys already
-  # written to other servers before an error are not rolled back.
+  # default) its keys go to another server. Keys with no server available
+  # (a server down when the call starts, without failover, or no server
+  # left with it) aren't written: the other keys are, then
+  # Dalli::RingError is raised, as #set raises for a key with no server.
+  # See "Network Errors and Retries" in the README. Keys already written to
+  # other servers before an error are not rolled back.
   #
   # @param hash [Hash] key-value pairs to set
   # @param ttl [Integer] time-to-live in seconds (optional, uses default if not provided)
@@ -645,18 +650,20 @@ class Dalli::Client
   # @return [void]
   # @raise [Dalli::NetworkError] if a server stops during the call and is
   #   still unreachable after retrying, without failover
+  # @raise [Dalli::RingError] if some keys had no server available, after
+  #   writing the others
   #
   # Example:
   #   client.set_multi({ 'key1' => 'value1', 'key2' => 'value2' }, 300)
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:553
+  # pkg:gem/dalli#lib/dalli/client.rb:558
   def set_multi(hash, ttl = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # Collect the stats for each server.
   # You can optionally pass a type including :items, :slabs or :settings to get specific stats
   # Returns a hash like { 'hostname:port' => { 'stat1' => 'value1', ... }, 'hostname2:port' => { ... } }
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:779
+  # pkg:gem/dalli#lib/dalli/client.rb:786
   def stats(type = T.unsafe(nil)); end
 
   # Touch updates expiration time for a given key.
@@ -668,12 +675,12 @@ class Dalli::Client
 
   # Version of the memcache servers.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:798
+  # pkg:gem/dalli#lib/dalli/client.rb:805
   def version; end
 
   # Stub method so a bare Dalli client can pretend to be a connection pool.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:833
+  # pkg:gem/dalli#lib/dalli/client.rb:840
   def with(*, **, &); end
 
   # Runs the block with a deadline: the calls this client makes in it must
@@ -700,41 +707,41 @@ class Dalli::Client
 
   private
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1004
+  # pkg:gem/dalli#lib/dalli/client.rb:1012
   def add_query_text(attrs, operation, key_or_keys); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1073
+  # pkg:gem/dalli#lib/dalli/client.rb:1081
   def cas_core(key, always_set, ttl = T.unsafe(nil), req_options = T.unsafe(nil)); end
 
   # The CAS lookup returns [nil, 0] on a miss rather than NOT_FOUND, and a
   # stored item always has a non-zero CAS. So under cache_nils a zero CAS
   # marks the miss, and a stored nil is a hit, as in #not_found?.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1090
+  # pkg:gem/dalli#lib/dalli/client.rb:1098
   def cas_miss?(value, cas); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1094
+  # pkg:gem/dalli#lib/dalli/client.rb:1102
   def fetch_with_lock_request(key, ttl, lock_ttl, recache_threshold, req_options); end
 
   # Only built when tracing is on, since the Hash is thrown away otherwise
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:987
+  # pkg:gem/dalli#lib/dalli/client.rb:995
   def get_multi_attributes(keys); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:874
+  # pkg:gem/dalli#lib/dalli/client.rb:881
   def get_multi_hash(keys, req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:862
+  # pkg:gem/dalli#lib/dalli/client.rb:869
   def get_multi_yielding(keys, req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:998
+  # pkg:gem/dalli#lib/dalli/client.rb:1006
   def multi_trace_attrs(operation, key_count, keys); end
 
   # Works on a copy so the caller's hash is neither modified here nor able
   # to change this client's configuration later. Credentials are dropped:
   # Dalli 5 doesn't use them, and kept they could show up in #inspect.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1202
+  # pkg:gem/dalli#lib/dalli/client.rb:1210
   def normalize_options(options); end
 
   # Chokepoint method for memcached methods with a key argument.
@@ -749,28 +756,28 @@ class Dalli::Client
   # (incr, decr, append, prepend, add, replace and CAS writes)
   # Protocol::Base#request raises a NetworkError, which isn't retried.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1174
+  # pkg:gem/dalli#lib/dalli/client.rb:1182
   def perform(op, key, *, **, &); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1231
+  # pkg:gem/dalli#lib/dalli/client.rb:1256
   def pipelined_deleter; end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1223
+  # pkg:gem/dalli#lib/dalli/client.rb:1248
   def pipelined_getter; end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1227
+  # pkg:gem/dalli#lib/dalli/client.rb:1252
   def pipelined_setter; end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:855
+  # pkg:gem/dalli#lib/dalli/client.rb:862
   def record_hit_miss_metrics(span, key_count, hit_count); end
 
   # Replies name the key as sent; returns them under the caller's keys,
   # skipping any key that wasn't requested
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:953
+  # pkg:gem/dalli#lib/dalli/client.rb:961
   def results_for_caller_keys(results, caller_keys); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1156
+  # pkg:gem/dalli#lib/dalli/client.rb:1164
   def ring; end
 
   # retried is true once a request to the server has failed with a
@@ -780,10 +787,10 @@ class Dalli::Client
   # returns nil either way, as the multi-server path leaves keys out when
   # no server is left.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:894
+  # pkg:gem/dalli#lib/dalli/client.rb:901
   def single_server(retried: T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:973
+  # pkg:gem/dalli#lib/dalli/client.rb:981
   def single_server_delete_multi(keys, req_options = T.unsafe(nil)); end
 
   # The three single_server_* fast-path methods below share one contract,
@@ -794,30 +801,31 @@ class Dalli::Client
   # propagates to the caller rather than being swallowed into a silently
   # wrong result, including (without failover) the server going down before
   # the retry, which single_server raises for. Otherwise finding no live
-  # server is still silent, matching Ring#keys_grouped_by_server dropping a
-  # key it can't route on both the single- and multi-server paths. Each
+  # server returns no results for the reads, as Ring#keys_grouped_by_server
+  # drops a key it can't route, and raises Dalli::RingError for the writes,
+  # as the pipelined writes do (see KeyGrouping#raise_for_unrouted!). Each
   # method sets retried before it retries; a local keeps its value across
   # a retry.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:916
+  # pkg:gem/dalli#lib/dalli/client.rb:924
   def single_server_get_multi(keys, req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:934
+  # pkg:gem/dalli#lib/dalli/client.rb:942
   def single_server_get_multi_with_metadata(keys, req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:960
+  # pkg:gem/dalli#lib/dalli/client.rb:968
   def single_server_set_multi(hash, ttl, req_options); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:991
+  # pkg:gem/dalli#lib/dalli/client.rb:999
   def trace_attrs(operation, key, server); end
 
   # Uses the argument TTL or the client-wide default.  Ensures
   # that the value is an integer memcached accepts as an expiration
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1115
+  # pkg:gem/dalli#lib/dalli/client.rb:1123
   def ttl_or_default(ttl); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1150
+  # pkg:gem/dalli#lib/dalli/client.rb:1158
   def ttl_to_i(name, value); end
 
   # Raised before the request reaches a server: RequestFormatter enforces the
@@ -826,7 +834,7 @@ class Dalli::Client
   # passing the wrong options should get a clean ArgumentError and keep its
   # connection.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:844
+  # pkg:gem/dalli#lib/dalli/client.rb:851
   def validate_delete_options!(req_options); end
 
   # Numeric arguments that become meta protocol flags (GHSA-6wmv-xq9m-fmp7).
@@ -834,13 +842,16 @@ class Dalli::Client
   # checking here too gives the caller a clean ArgumentError for the same
   # reason as routing tokens, described below.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1018
+  # pkg:gem/dalli#lib/dalli/client.rb:1026
   def validate_integer!(name, value); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1062
+  # pkg:gem/dalli#lib/dalli/client.rb:1223
+  def validate_keepalive_options!(opts); end
+
+  # pkg:gem/dalli#lib/dalli/client.rb:1070
   def validate_routing_token!(name, value); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1055
+  # pkg:gem/dalli#lib/dalli/client.rb:1063
   def validate_routing_tokens!(req_options); end
 
   # Returns the TTL as an Integer, sanitized (see TtlSanitizer), raising
@@ -854,7 +865,7 @@ class Dalli::Client
   # block or set_multi silently discards, so it is checked here, before the
   # request is written.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1134
+  # pkg:gem/dalli#lib/dalli/client.rb:1142
   def validate_ttl!(name, value); end
 
   # CAS values, incr/decr amounts and initial values, and the flush delay
@@ -864,26 +875,33 @@ class Dalli::Client
   # below. Accepts an Integer or a String of decimal digits, and returns it
   # as an Integer.
   #
-  # pkg:gem/dalli#lib/dalli/client.rb:1035
+  # pkg:gem/dalli#lib/dalli/client.rb:1043
   def validate_uint64!(name, value); end
 
-  # pkg:gem/dalli#lib/dalli/client.rb:1215
+  # pkg:gem/dalli#lib/dalli/client.rb:1240
   def warn_removed_options(opts); end
 end
 
-# pkg:gem/dalli#lib/dalli/client.rb:773
+# pkg:gem/dalli#lib/dalli/client.rb:780
 Dalli::Client::ALLOWED_STAT_KEYS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/dalli#lib/dalli/client.rb:821
+# pkg:gem/dalli#lib/dalli/client.rb:828
 Dalli::Client::CACHE_NILS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/dalli#lib/dalli/client.rb:822
+# pkg:gem/dalli#lib/dalli/client.rb:829
 Dalli::Client::EMPTY_ATTRIBUTES = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/dalli#lib/dalli/client.rb:1026
+# The largest values Linux accepts (MAX_TCP_KEEPIDLE, MAX_TCP_KEEPINTVL,
+# MAX_TCP_KEEPCNT). A value it rejects would fail every connect, so it's
+# checked when the client is created.
+#
+# pkg:gem/dalli#lib/dalli/client.rb:1220
+Dalli::Client::KEEPALIVE_OPTION_MAXIMUMS = T.let(T.unsafe(nil), Hash)
+
+# pkg:gem/dalli#lib/dalli/client.rb:1034
 Dalli::Client::MAX_UINT64 = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/dalli#lib/dalli/client.rb:1208
+# pkg:gem/dalli#lib/dalli/client.rb:1233
 Dalli::Client::REMOVED_OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # Validated here, before the request reaches Protocol::Base#request, rather
@@ -892,7 +910,7 @@ Dalli::Client::REMOVED_OPTIONS = T.let(T.unsafe(nil), Hash)
 # failure as unexpected and closes the connection -- a caller passing a
 # bad token should get a clean ArgumentError and keep its connection.
 #
-# pkg:gem/dalli#lib/dalli/client.rb:1052
+# pkg:gem/dalli#lib/dalli/client.rb:1060
 Dalli::Client::ROUTING_TOKEN_FORBIDDEN = T.let(T.unsafe(nil), Regexp)
 
 # Default compressor used by Dalli, that uses
@@ -1218,32 +1236,40 @@ end
 # PipelinedSetter and PipelinedDeleter. Each of them is created for one
 # operation, and retries the whole operation after a RetryableNetworkError.
 #
-# A key with no server to go to is left out, as it always has been: a
-# server that was down before the operation started is skipped, and with
-# failover its keys go to another server. Without failover a retry is
-# different. The server was there for the first attempt and failed while
+# A key with no server to go to is left out: a server that was down before
+# the operation started is skipped, and with failover its keys go to
+# another server. get_multi reports such keys as misses. set_multi and
+# delete_multi write the other keys, then raise Dalli::RingError (see
+# #raise_for_unrouted!), as set and delete do for a key with no server.
+# Without failover a retry is different. The server was there for the first attempt and failed while
 # serving it, so if the retry finds it unreachable, the operation raises
 # Dalli::NetworkError rather than returning that server's keys as misses or
 # leaving them unwritten. With failover the keys go to another server, or
 # are left out when none is left, as for a server down from the start.
 #
-# pkg:gem/dalli#lib/dalli/key_grouping.rb:18
+# pkg:gem/dalli#lib/dalli/key_grouping.rb:20
 module Dalli::KeyGrouping
   private
 
   # The first attempt records the keys that already had no server; a retry
   # raises for any other key that has none now
   #
-  # pkg:gem/dalli#lib/dalli/key_grouping.rb:39
+  # pkg:gem/dalli#lib/dalli/key_grouping.rb:49
   def check_unrouted!(unrouted); end
 
   # action names the operation in the debug log ('get', 'set', 'delete')
   #
-  # pkg:gem/dalli#lib/dalli/key_grouping.rb:25
+  # pkg:gem/dalli#lib/dalli/key_grouping.rb:27
   def groups_for_keys(keys, action); end
+
+  # For the writes: once the keys that had a server are done, raises if any
+  # had none. verb says what didn't happen to them ('written', 'deleted').
+  #
+  # pkg:gem/dalli#lib/dalli/key_grouping.rb:41
+  def raise_for_unrouted!(verb); end
 end
 
-# pkg:gem/dalli#lib/dalli/key_grouping.rb:19
+# pkg:gem/dalli#lib/dalli/key_grouping.rb:21
 Dalli::KeyGrouping::NO_KEYS = T.let(T.unsafe(nil), Array)
 
 # This class manages and validates keys sent to Memcached, ensuring
@@ -1421,9 +1447,10 @@ class Dalli::PipelinedDeleter
   #   error are not recounted, so the result may under-report when a retry
   #   occurs. If a server stops during the call and is still unreachable
   #   after retrying, raises Dalli::NetworkError without failover (see
-  #   KeyGrouping).
+  #   KeyGrouping). Keys with no server available are not deleted; the
+  #   others are, then Dalli::RingError is raised.
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:34
+  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:35
   def process(keys, req_options = T.unsafe(nil)); end
 
   private
@@ -1431,7 +1458,7 @@ class Dalli::PipelinedDeleter
   # Sends noop to each server to flush responses and ensure all deletes complete.
   # Returns the total successful deletes across servers.
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:86
+  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:89
   def finish_requests(groups); end
 
   # Loop through the server-grouped sets of keys, writing
@@ -1445,10 +1472,10 @@ class Dalli::PipelinedDeleter
   # non-network DalliError should be swallowed here; an exceeded deadline
   # ends the call.
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:67
+  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:70
   def make_delete_requests(groups, req_options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:49
+  # pkg:gem/dalli#lib/dalli/pipelined_deleter.rb:52
   def setup_requests(keys, req_options = T.unsafe(nil)); end
 end
 
@@ -1591,7 +1618,9 @@ class Dalli::PipelinedSetter
   #
   # A transient network error is retried automatically. If a server stops
   # during the call and is still unreachable after retrying, raises
-  # Dalli::NetworkError without failover (see KeyGrouping).
+  # Dalli::NetworkError without failover (see KeyGrouping). Keys with no
+  # server available are not written; the others are, then
+  # Dalli::RingError is raised.
   #
   # A value that can't be marshalled or is over value_max_bytes is skipped;
   # the other keys are still stored, then the first such error is raised.
@@ -1601,14 +1630,14 @@ class Dalli::PipelinedSetter
   # @param req_options [Hash] options passed to each set operation
   # @return [void]
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:32
+  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:34
   def process(hash, ttl, req_options); end
 
   private
 
   # Sends noop to each server to flush responses and ensure all writes complete.
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:89
+  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:92
   def finish_requests(servers); end
 
   # Loop through the server-grouped sets of keys, writing
@@ -1622,13 +1651,13 @@ class Dalli::PipelinedSetter
   # non-network DalliError should be swallowed here; an exceeded deadline
   # ends the call.
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:69
+  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:72
   def make_set_requests(groups, pairs, ttl, req_options); end
 
   # Values are looked up by each key as sent. The caller's key can't be
   # rebuilt from it: a long key is digested, and a Symbol becomes a String.
   #
-  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:51
+  # pkg:gem/dalli#lib/dalli/pipelined_setter.rb:54
   def setup_requests(hash, ttl, req_options); end
 end
 
@@ -2031,7 +2060,7 @@ class Dalli::Protocol::ConnectionManager
 
   # plus the value's trailing "\r\n"
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:358
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:360
   def check_read_size!(count); end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:233
@@ -2085,7 +2114,7 @@ class Dalli::Protocol::ConnectionManager
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:116
   def down!; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:451
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:471
   def error_on_request!(err_or_string); end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:80
@@ -2101,19 +2130,19 @@ class Dalli::Protocol::ConnectionManager
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:301
   def finish_unanswered_request!; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:418
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:420
   def flush; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:424
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:426
   def flushed_write(bytes); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:506
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:526
   def fork_detected?; end
 
   # Whether replies that arrived during a send are waiting to be read.
   # IO.select can't see them, so a caller waiting for replies checks first.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:443
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:463
   def held_replies?; end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:30
@@ -2122,19 +2151,19 @@ class Dalli::Protocol::ConnectionManager
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:30
   def hostname=(_arg0); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:510
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:530
   def log_down_detected; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:522
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:542
   def log_up_detected; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:490
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:510
   def log_warn_message(err_or_string); end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:229
   def mark_quiet_responses_pending!; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:447
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:467
   def max_allowed_failures; end
 
   # The largest value a reply held during a send may declare: the
@@ -2144,7 +2173,7 @@ class Dalli::Protocol::ConnectionManager
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:39
   def max_reply_value_bytes=(bytes); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:482
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:502
   def memcached_socket; end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:72
@@ -2172,31 +2201,31 @@ class Dalli::Protocol::ConnectionManager
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:127
   def raise_down_error; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:375
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:377
   def read(count); end
 
   # Non-blocking read.  Here to support the operation
   # of the get_multi operation. Held replies come first.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:434
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:454
   def read_available(*, **, &); end
 
   # Alias for callers that want to make the exact-length contract explicit
   # at the call site.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:388
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:390
   def read_exact(count); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:337
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:339
   def read_line; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:465
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:485
   def reconnect!(message); end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:95
   def reconnect_down_server?; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:497
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:517
   def reconnect_on_fork; end
 
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:237
@@ -2212,7 +2241,7 @@ class Dalli::Protocol::ConnectionManager
   # Called on connect. Deliberately leaves @fail_count alone; see
   # finish_request!.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:475
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:495
   def reset_down_info; end
 
   # The buffer replies are read into (see Base#response_buffer). It's
@@ -2247,22 +2276,32 @@ class Dalli::Protocol::ConnectionManager
   # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:264
   def within_connect_deadline(&); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:409
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:411
   def write(bytes); end
 
+  # Writes a storage request: the request line, then value and its
+  # terminator. Only for a value of LARGE_VALUE_BYTES or more; a smaller
+  # one costs less copied into the request.
+  #
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:444
+  def write_request_with_value(request, value); end
+
   private
+
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:676
+  def count_lines_sent(chunks); end
 
   # A wait cut short by a deadline ended the call. The connection is closed,
   # as the reply may be half read, but the timeout says nothing about the
   # server, so it isn't counted against it and the call isn't retried.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:567
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:587
   def deadline_exceeded!(err); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:703
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:750
   def discard_held; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:728
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:801
   def discard_write_buffer; end
 
   # One write per flush. A TLS socket sends each argument of
@@ -2277,40 +2316,46 @@ class Dalli::Protocol::ConnectionManager
   # is doing; past that, #send_while_reading takes the replies off the
   # socket while it sends.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:585
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:605
   def flush_write_buffer; end
 
   # A held reply line. One that continues on the socket is finished from
   # there. A CR that ends the held bytes may be the first half of its CRLF,
   # which gets wouldn't find across the two.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:675
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:722
   def held_line; end
 
   # count bytes, the held ones first
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:688
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:735
   def held_read(count); end
 
   # Returns what read_nonblock did when nothing was held
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:664
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:711
   def hold_arrived_replies; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:715
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:766
+  def joined_parts(parts, bytes); end
+
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:797
+  def joined_small_parts(parts); end
+
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:759
   def joined_write_buffer; end
 
   # Cuts this request's waits to the time its deadline leaves, when that's
   # less than socket_timeout. CRuby enforces it through IO#timeout=; the
   # TLS and enforce_read_timeout waits read @request_timeout.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:544
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:564
   def limit_to_deadline; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:708
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:755
   def line_too_long!; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:659
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:706
   def max_reply_value_bytes; end
 
   # Reads exactly `count` bytes. IO#read(count) on a blocking socket blocks
@@ -2321,11 +2366,23 @@ class Dalli::Protocol::ConnectionManager
   # error_on_request!, which closes the dirty socket for a retry on a fresh
   # connection (and preserves the $ERROR_INFO context down! relies on).
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:740
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:813
   def read_bytes(count); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:554
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:574
   def restore_timeout; end
+
+  # Sends data, one of chunks when that's given. Returns whether the
+  # lines sent in this flush have been counted.
+  #
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:656
+  def send_chunk_while_reading(data, chunks, counted); end
+
+  # As #send_while_reading, for the buffer in several Strings (see
+  # #write_buffer_chunks), sent in order
+  #
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:649
+  def send_chunks_while_reading(chunks); end
 
   # Sends without blocking, holding the replies that arrive meanwhile (see
   # HeldReplies). Fails after socket_timeout (or the time a with_deadline
@@ -2333,10 +2390,10 @@ class Dalli::Protocol::ConnectionManager
   # blocking write does, or when a held reply isn't one the requests sent
   # could get.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:613
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:641
   def send_while_reading(data); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:697
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:744
   def take_held(count); end
 
   # Ruby 3.3's default OpenSSL can block past IO#timeout= on the TCP
@@ -2344,10 +2401,10 @@ class Dalli::Protocol::ConnectionManager
   # the connection after the Timeout::Error, so a partial reply or write
   # is never reused.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:535
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:555
   def timed_tls_operation(&); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:560
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:580
   def timeout_error?(err_or_string); end
 
   # Waits until the socket takes more, holding any replies that arrive.
@@ -2356,19 +2413,25 @@ class Dalli::Protocol::ConnectionManager
   # once: a write can need to read (:wait_readable), and a read can need
   # to write (:wait_writable).
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:640
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:687
   def wait_to_send(wait_for, deadline); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:647
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:694
   def wait_until(deadline, readers, writers); end
 
   # The write every request makes, kept free of a block outside TLS: a
   # block here measurably slowed each request
   #
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:602
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:630
   def write_blocking(data); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:654
+  # The buffer as Strings to send in order: each large value as it is, and
+  # the parts between them joined, so small requests still go out together
+  #
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:781
+  def write_buffer_chunks; end
+
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:701
   def write_deadline; end
 end
 
@@ -2376,7 +2439,7 @@ end
 # (Unix sockets on macOS), and Linux doubles a requested SO_SNDBUF from
 # a minimum of 2,304 bytes
 #
-# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:402
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:404
 Dalli::Protocol::ConnectionManager::BLOCKING_WRITE_BYTES = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:14
@@ -2386,7 +2449,7 @@ Dalli::Protocol::ConnectionManager::DEFAULTS = T.let(T.unsafe(nil), Hash)
 # and they can't go until the server reads, which it won't while its
 # replies go unread. On JRuby a TLS request is sent as before.
 #
-# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:407
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:409
 Dalli::Protocol::ConnectionManager::HALF_DUPLEX_TLS = T.let(T.unsafe(nil), FalseClass)
 
 # How long, in milliseconds, a connection goes without a request before
@@ -2396,12 +2459,22 @@ Dalli::Protocol::ConnectionManager::HALF_DUPLEX_TLS = T.let(T.unsafe(nil), False
 # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:160
 Dalli::Protocol::ConnectionManager::IDLE_CHECK_MS = T.let(T.unsafe(nil), Integer)
 
+# A value at least this large is buffered as it is, between its request
+# line and terminator, rather than copied into one String with them.
+# It's past WRITE_BUFFER_FLUSH_BYTES, so it's sent before the call
+# returns and the buffer never keeps the caller's String.
+#
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:438
+Dalli::Protocol::ConnectionManager::LARGE_VALUE_BYTES = T.let(T.unsafe(nil), Integer)
+
 # TruffleRuby's gets with a limit doesn't find a two-byte separator whose
 # bytes arrive in separate reads: it waits for more, or returns the line
 # without them. Every reply line ends in CRLF, checked after the read,
-# so reading to the LF finds the same lines.
+# so reading to the LF finds the same lines. Fixed upstream after 40.0.0
+# (truffleruby/truffleruby#4583); keep this while 40.0.0 and earlier are
+# supported.
 #
-# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:335
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:337
 Dalli::Protocol::ConnectionManager::LINE_SEPARATOR = T.let(T.unsafe(nil), String)
 
 # The longest reply line Dalli reads, in bytes, CRLF included. A meta
@@ -2421,7 +2494,7 @@ Dalli::Protocol::ConnectionManager::MAX_LINE_BYTES = T.let(T.unsafe(nil), Intege
 # reply claiming more (or a negative size) is malformed or hostile.
 # IO#read allocates the full count up front, so check before reading.
 #
-# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:356
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:358
 Dalli::Protocol::ConnectionManager::MAX_READ_BYTES = T.let(T.unsafe(nil), Integer)
 
 # CRuby enforces socket_timeout on reads through IO#timeout=. TruffleRuby
@@ -2438,19 +2511,22 @@ Dalli::Protocol::ConnectionManager::MAX_READ_BYTES = T.let(T.unsafe(nil), Intege
 # TLS connections are left as they were: OpenSSL buffers decrypted
 # bytes that wait_readable can't see.
 #
-# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:760
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:833
 module Dalli::Protocol::ConnectionManager::ReadTimeout
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:761
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:834
   def read_line; end
 
   private
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:775
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:848
   def flush_write_buffer; end
 
-  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:780
+  # pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:853
   def wait_readable!; end
 end
+
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:439
+Dalli::Protocol::ConnectionManager::VALUE_TERMINATOR = T.let(T.unsafe(nil), String)
 
 # Requests are buffered here rather than in the socket's own IO buffer
 # (the socket is sync). Ruby flushes an IO's write buffer when any process
@@ -2460,7 +2536,7 @@ end
 # A forked child discards this buffer instead. Like IO's own buffer, it
 # is sent once it grows past this size, or when a reply is read.
 #
-# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:397
+# pkg:gem/dalli#lib/dalli/protocol/connection_manager.rb:399
 Dalli::Protocol::ConnectionManager::WRITE_BUFFER_FLUSH_BYTES = T.let(T.unsafe(nil), Integer)
 
 # Replies that arrived while a request was being sent (see
@@ -2577,10 +2653,10 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
 
   # Arithmetic Commands
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:245
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:255
   def decr(key, count, ttl, initial, options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:254
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:264
   def decr_incr(incr, key, delta, ttl, initial, options = T.unsafe(nil)); end
 
   # Like decr_incr with an initial value, without memcached's auto-create:
@@ -2589,7 +2665,7 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # client means the counter now exists, so the incr is tried again. In a
   # quiet block both requests are sent and whichever applies takes effect.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:273
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:285
   def decr_incr_with_add(incr, key, delta, ttl, initial, options); end
 
   # Delete Commands
@@ -2597,13 +2673,13 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # `options` supports the meta-delete keys :invalidate, :tombstone_ttl and
   # :drop_value, plus :p_token/:l_token; see Dalli::Client#delete.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:218
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:228
   def delete(key, cas, options = T.unsafe(nil)); end
 
   # Single-server fast path for delete_multi. Writes all quiet delete requests
   # terminated by a noop, then consumes all responses.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:487
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:499
   def delete_multi_req(keys, req_options = T.unsafe(nil)); end
 
   # Delete with stale invalidation instead of actual deletion.
@@ -2617,7 +2693,7 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:135
   def delete_stale(key, cas = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:239
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:249
   def finish_pipelined_delete(sent); end
 
   # Noop is a keepalive operation but also used to demarcate the end of a set of pipelined commands.
@@ -2630,12 +2706,12 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # quiet: true outside a quiet block; its caller flushes with a
   # terminating noop.)
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:311
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:323
   def finish_write(quiet); end
 
   # Other Commands
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:296
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:308
   def flush(delay = T.unsafe(nil)); end
 
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:57
@@ -2646,7 +2722,7 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:26
   def get(key, options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:249
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:259
   def incr(key, count, ttl, initial, options = T.unsafe(nil)); end
 
   # Comprehensive meta get with support for all metadata flags.
@@ -2677,19 +2753,19 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:105
   def meta_get(key, options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:315
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:327
   def noop; end
 
   # Reads the "VA <size> [f<flags>] k<key> ..." line in place rather than
   # splitting it into tokens
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:447
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:459
   def parse_multi_get_value(line, is_raw); end
 
   # Pipelined delete - writes a quiet delete request without reading response.
   # Used by PipelinedDeleter for bulk operations.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:233
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:243
   def pipelined_delete(key, req_options = T.unsafe(nil)); end
 
   # Pipelined set - writes a quiet set request without reading response.
@@ -2701,7 +2777,7 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:189
   def prepend(key, value, options = T.unsafe(nil)); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:288
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:300
   def quiet_decr_incr_with_add(incr, key, delta, ttl, initial, add_options); end
 
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:44
@@ -2717,27 +2793,27 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # Base#expect_reply_keys). Raising ends the request, which closes the
   # connection; the caller treats this server's keys as missing.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:441
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:453
   def raise_unexpected_reply_key(key); end
 
   # A value that can't be deserialized raises Dalli::UnmarshalError, as
   # get does, but only after the rest of the replies are read, so the
   # connection is left in step. The first such error is raised.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:412
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:424
   def read_multi_get_responses(is_raw, keys); end
 
   # Unlike read_multi_get_responses this locates tokens by flag rather than
   # by position, because the c flag shifts the key's index.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:372
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:384
   def read_multi_metadata_responses(is_raw, keys); end
 
   # Single-server fast path for get_multi. Inlines request formatting and
   # response parsing to minimize per-key overhead. Avoids the PipelinedGetter
   # machinery (IO.select, response buffering, server grouping).
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:345
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:357
   def read_multi_req(keys, options = T.unsafe(nil)); end
 
   # Stale-aware bulk get.  Returns { key => { value:, cas:, stale:, miss: } }
@@ -2749,21 +2825,16 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # Shared by both the single-server fast path and PipelinedGetter's
   # per-server-group request, so this one change covers both routes.
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:361
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:373
   def read_multi_with_metadata_req(keys, options = T.unsafe(nil)); end
 
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:158
   def replace(key, value, ttl, cas, options); end
 
-  # Ruby refuses to join Strings whose encodings clash, such as a raw
-  # UTF-16 value, or a routing token with non-ASCII characters next to a
-  # binary value. memcached stores bytes, so join the bytes then. Joining
-  # the Strings first keeps the common case free of extra checks.
-  #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:208
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:218
   def request_with_value(req, value); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:328
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:340
   def reset_stats; end
 
   # Storage Commands
@@ -2771,13 +2842,13 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:142
   def set(key, value, ttl, cas, options); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:323
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:335
   def stats(info = T.unsafe(nil)); end
 
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:65
   def touch(key, ttl); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:333
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:345
   def version; end
 
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:195
@@ -2790,11 +2861,21 @@ class Dalli::Protocol::Meta < ::Dalli::Protocol::Base
   # the other keys are still stored, then the first such error is raised
   # (as PipelinedSetter does on the multi-server path).
   #
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:466
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:478
   def write_multi_req(pairs, ttl, req_options); end
 
-  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:338
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:350
   def write_noop; end
+
+  # Ruby refuses to join Strings whose encodings clash, such as a raw
+  # UTF-16 value, or a routing token with non-ASCII characters next to a
+  # binary value. memcached stores bytes, so join the bytes then. Joining
+  # the Strings first keeps the common case free of extra checks.
+  # A large value is buffered as it is rather than copied into the
+  # request (see ConnectionManager#write_request_with_value)
+  #
+  # pkg:gem/dalli#lib/dalli/protocol/meta.rb:210
+  def write_request_with_value(req, value); end
 
   # pkg:gem/dalli#lib/dalli/protocol/meta.rb:163
   def write_storage_req(mode, key, raw_value, ttl = T.unsafe(nil), cas = T.unsafe(nil), options = T.unsafe(nil), quiet: T.unsafe(nil)); end
@@ -4061,13 +4142,20 @@ class Dalli::Socket::TCP < ::TCPSocket
   def options=(_arg0); end
 
   class << self
-    # pkg:gem/dalli#lib/dalli/socket.rb:224
+    # keepalive_idle unset lowers the idle time to DEFAULT_KEEPALIVE_IDLE
+    # without raising one the host has set lower; false leaves the kernel's.
+    # keepalive_interval and keepalive_count are left to the kernel unless set.
+    #
+    # pkg:gem/dalli#lib/dalli/socket.rb:249
+    def configure_keepalive_timing(sock, options); end
+
+    # pkg:gem/dalli#lib/dalli/socket.rb:279
     def configure_socket_buffers(sock, options); end
 
     # pkg:gem/dalli#lib/dalli/socket.rb:219
     def configure_tcp_options(sock, options); end
 
-    # pkg:gem/dalli#lib/dalli/socket.rb:229
+    # pkg:gem/dalli#lib/dalli/socket.rb:284
     def configure_timeout(sock, options); end
 
     # pkg:gem/dalli#lib/dalli/socket.rb:196
@@ -4076,11 +4164,17 @@ class Dalli::Socket::TCP < ::TCPSocket
     # pkg:gem/dalli#lib/dalli/socket.rb:210
     def init_socket_options(sock, options); end
 
+    # pkg:gem/dalli#lib/dalli/socket.rb:270
+    def lower_keepalive_option(sock, optname, value); end
+
     # pkg:gem/dalli#lib/dalli/socket.rb:166
     def open(host, port, options = T.unsafe(nil)); end
 
-    # pkg:gem/dalli#lib/dalli/socket.rb:264
+    # pkg:gem/dalli#lib/dalli/socket.rb:319
     def pack_timeval(sock, seconds, microseconds); end
+
+    # pkg:gem/dalli#lib/dalli/socket.rb:260
+    def set_keepalive_option(sock, optname, value); end
 
     # Detect and cache whether TCPSocket supports the connect_timeout: keyword argument.
     # Returns true for an unmodified TCPSocket on Ruby 3.0+, or for resolv-replace >= 0.2.0
@@ -4093,23 +4187,45 @@ class Dalli::Socket::TCP < ::TCPSocket
     # Detect and cache the correct pack format for struct timeval on this platform.
     # Different architectures have different sizes for time_t and suseconds_t.
     #
-    # pkg:gem/dalli#lib/dalli/socket.rb:257
+    # pkg:gem/dalli#lib/dalli/socket.rb:312
     def timeval_pack_format(sock); end
 
     # Verification comes entirely from the caller's ssl_context, and a bare
     # SSLContext.new verifies nothing, so warn (once per process) when the
     # certificate or the hostname won't be checked.
     #
-    # pkg:gem/dalli#lib/dalli/socket.rb:291
+    # pkg:gem/dalli#lib/dalli/socket.rb:346
     def warn_if_unverified(ssl_context); end
 
     # Closes the TCP socket if the handshake fails or times out, so a failed
     # attempt doesn't hold a file descriptor until GC.
     #
-    # pkg:gem/dalli#lib/dalli/socket.rb:270
+    # pkg:gem/dalli#lib/dalli/socket.rb:325
     def wrapping_ssl_socket(tcp_socket, host, ssl_context, timeout = T.unsafe(nil)); end
   end
 end
+
+# Seconds a connection may sit idle before the first keepalive probe,
+# unless keepalive_idle says otherwise. Linux and macOS wait 7200, longer
+# than many firewalls, NAT gateways and EC2 connection tracking (350 on
+# Nitro v6) keep an idle connection, so they forget it and the next
+# request on it waits out socket_timeout.
+#
+# pkg:gem/dalli#lib/dalli/socket.rb:244
+Dalli::Socket::TCP::DEFAULT_KEEPALIVE_IDLE = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/dalli#lib/dalli/socket.rb:236
+Dalli::Socket::TCP::KEEPALIVE_COUNT = T.let(T.unsafe(nil), Integer)
+
+# The idle time before the first keepalive probe is TCP_KEEPIDLE on
+# Linux and TCP_KEEPALIVE on macOS. Each is nil where the engine doesn't
+# define it (JRuby on macOS defines only TCP_KEEPALIVE, and rejects it).
+#
+# pkg:gem/dalli#lib/dalli/socket.rb:230
+Dalli::Socket::TCP::KEEPALIVE_IDLE = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/dalli#lib/dalli/socket.rb:235
+Dalli::Socket::TCP::KEEPALIVE_INTERVAL = T.let(T.unsafe(nil), Integer)
 
 # Expected parameter signature for unmodified TCPSocket#initialize.
 # Used to detect when gems like socksify or resolv-replace have monkey-patched
@@ -4123,10 +4239,10 @@ Dalli::Socket::TCP::TCPSOCKET_NATIVE_PARAMETERS = T.let(T.unsafe(nil), Array)
 # - ll: 8 bytes (32-bit time_t, 32-bit suseconds_t)
 # - qq: 16 bytes (64-bit time_t, 64-bit suseconds_t or padded 32-bit)
 #
-# pkg:gem/dalli#lib/dalli/socket.rb:251
+# pkg:gem/dalli#lib/dalli/socket.rb:306
 Dalli::Socket::TCP::TIMEVAL_PACK_FORMATS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/dalli#lib/dalli/socket.rb:252
+# pkg:gem/dalli#lib/dalli/socket.rb:307
 Dalli::Socket::TCP::TIMEVAL_TEST_VALUES = T.let(T.unsafe(nil), Array)
 
 # UNIX domain sockets are not supported on Windows platforms.
@@ -4136,27 +4252,27 @@ Dalli::Socket::TCP::TIMEVAL_TEST_VALUES = T.let(T.unsafe(nil), Array)
 # mechanism between processes on the same host.  Used when the Memcached server
 # is running on the same machine as the Dalli client.
 #
-# pkg:gem/dalli#lib/dalli/socket.rb:324
+# pkg:gem/dalli#lib/dalli/socket.rb:379
 class Dalli::Socket::UNIX < ::UNIXSocket
   include ::Dalli::Socket::InstanceMethods
 
   # options - supports enhanced logging in the case of a timeout
   # server  - used to support IO.select in the pipelined getter
   #
-  # pkg:gem/dalli#lib/dalli/socket.rb:329
+  # pkg:gem/dalli#lib/dalli/socket.rb:384
   def options; end
 
   # options - supports enhanced logging in the case of a timeout
   # server  - used to support IO.select in the pipelined getter
   #
-  # pkg:gem/dalli#lib/dalli/socket.rb:329
+  # pkg:gem/dalli#lib/dalli/socket.rb:384
   def options=(_arg0); end
 
   class << self
-    # pkg:gem/dalli#lib/dalli/socket.rb:340
+    # pkg:gem/dalli#lib/dalli/socket.rb:395
     def init_socket_options(sock, options); end
 
-    # pkg:gem/dalli#lib/dalli/socket.rb:331
+    # pkg:gem/dalli#lib/dalli/socket.rb:386
     def open(path, options = T.unsafe(nil)); end
   end
 end

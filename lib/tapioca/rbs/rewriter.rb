@@ -88,7 +88,7 @@ else
       module CompileCache
         module ISeq
           module InstructionSequenceMixin
-            #: (String) -> RubyVM::InstructionSequence
+            #: (String) -> RubyVM::InstructionSequence?
             def load_iseq(path)
               super if defined?(super) # Disable Bootsnap's hook, but trigger any others.
             end

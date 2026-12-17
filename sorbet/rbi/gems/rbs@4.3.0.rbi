@@ -12,22 +12,22 @@
 # pkg:gem/rbs#lib/rbs/version.rb:3
 module RBS
   class << self
-    # pkg:gem/rbs#lib/rbs.rb:92
+    # pkg:gem/rbs#lib/rbs.rb:94
     def logger; end
 
-    # pkg:gem/rbs#lib/rbs.rb:89
+    # pkg:gem/rbs#lib/rbs.rb:91
     def logger_level; end
 
-    # pkg:gem/rbs#lib/rbs.rb:101
+    # pkg:gem/rbs#lib/rbs.rb:103
     def logger_level=(level); end
 
-    # pkg:gem/rbs#lib/rbs.rb:90
+    # pkg:gem/rbs#lib/rbs.rb:92
     def logger_output; end
 
-    # pkg:gem/rbs#lib/rbs.rb:96
+    # pkg:gem/rbs#lib/rbs.rb:98
     def logger_output=(val); end
 
-    # pkg:gem/rbs#lib/rbs.rb:106
+    # pkg:gem/rbs#lib/rbs.rb:108
     def print_warning; end
   end
 end
@@ -61,59 +61,67 @@ end
 
 # pkg:gem/rbs#lib/rbs/ast/comment.rb:5
 class RBS::AST::Comment
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:9
-  def initialize(string:, location:); end
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:8
+  def initialize(location:, string: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:14
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:17
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:18
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:21
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:20
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:23
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:7
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:6
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:6
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:13
   def string; end
 
-  # pkg:gem/rbs#lib/rbs/ast/comment.rb:24
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:27
   def to_json(state = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rbs#lib/rbs/ast/comment.rb:33
+  def string_from_location; end
 end
 
 # pkg:gem/rbs#lib/rbs/ast/declarations.rb:5
 module RBS::AST::Declarations; end
 
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:423
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:463
 class RBS::AST::Declarations::AliasDecl < ::RBS::AST::Declarations::Base
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:426
-  def initialize(new_name:, old_name:, location:, comment:, annotations: T.unsafe(nil)); end
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:466
+  def initialize(new_name:, old_name:, location:, comment:, annotations: T.unsafe(nil), unresolved_old_name: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:434
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:475
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:424
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:464
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:424
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:464
   def comment; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:440
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:481
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:442
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:483
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:424
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:464
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:424
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:464
   def new_name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:424
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:464
   def old_name; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:464
+  def unresolved_old_name; end
 end
 
 # pkg:gem/rbs#lib/rbs/ast/declarations.rb:6
@@ -191,116 +199,116 @@ class RBS::AST::Declarations::Class::Super
   def to_json(state = T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:447
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:488
 class RBS::AST::Declarations::ClassAlias < ::RBS::AST::Declarations::AliasDecl
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:448
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:489
   def to_json(state = T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:347
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:387
 class RBS::AST::Declarations::Constant < ::RBS::AST::Declarations::Base
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:354
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:394
   def initialize(name:, type:, location:, comment:, annotations: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:362
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:402
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:352
-  def annotations; end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:351
-  def comment; end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:368
-  def eql?(other); end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:370
-  def hash; end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:350
-  def location; end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:348
-  def name; end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:374
-  def to_json(state = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:349
-  def type; end
-end
-
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:385
-class RBS::AST::Declarations::Global < ::RBS::AST::Declarations::Base
   # pkg:gem/rbs#lib/rbs/ast/declarations.rb:392
-  def initialize(name:, type:, location:, comment:, annotations: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:400
-  def ==(other); end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:390
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:389
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:391
   def comment; end
-
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:406
-  def eql?(other); end
 
   # pkg:gem/rbs#lib/rbs/ast/declarations.rb:408
+  def eql?(other); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:410
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:388
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:390
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:386
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:388
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:412
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:414
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:387
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:389
   def type; end
 end
 
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:248
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:425
+class RBS::AST::Declarations::Global < ::RBS::AST::Declarations::Base
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:432
+  def initialize(name:, type:, location:, comment:, annotations: T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:440
+  def ==(other); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:430
+  def annotations; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:429
+  def comment; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:446
+  def eql?(other); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:448
+  def hash; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:428
+  def location; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:426
+  def name; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:452
+  def to_json(state = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:427
+  def type; end
+end
+
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:288
 class RBS::AST::Declarations::Interface < ::RBS::AST::Declarations::Base
   include ::RBS::AST::Declarations::MixinHelper
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:258
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:298
   def initialize(name:, type_params:, members:, annotations:, location:, comment:); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:278
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:318
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:252
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:292
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:254
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:294
   def comment; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:285
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:325
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:287
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:327
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:253
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:293
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:251
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:291
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:249
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:289
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:291
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:331
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:250
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:290
   def type_params; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:267
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:307
   def update(name: T.unsafe(nil), type_params: T.unsafe(nil), members: T.unsafe(nil), annotations: T.unsafe(nil), location: T.unsafe(nil), comment: T.unsafe(nil)); end
 end
 
@@ -315,43 +323,43 @@ class RBS::AST::Declarations::Module < ::RBS::AST::Declarations::Base
   include ::RBS::AST::Declarations::NestedDeclarationHelper
   include ::RBS::AST::Declarations::MixinHelper
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:197
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:237
   def initialize(name:, type_params:, members:, self_types:, annotations:, location:, comment:); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:220
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:260
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:193
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:233
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:195
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:235
   def comment; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:228
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:268
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:230
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:270
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:192
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:232
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:191
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:231
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:189
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:229
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:194
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:234
   def self_types; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:234
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:274
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:190
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:230
   def type_params; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:207
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:247
   def update(name: T.unsafe(nil), type_params: T.unsafe(nil), members: T.unsafe(nil), self_types: T.unsafe(nil), annotations: T.unsafe(nil), location: T.unsafe(nil), comment: T.unsafe(nil)); end
 end
 
@@ -360,16 +368,16 @@ class RBS::AST::Declarations::Module::Self
   # pkg:gem/rbs#lib/rbs/ast/declarations.rb:153
   def initialize(name:, args:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:159
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:163
   def ==(other); end
 
   # pkg:gem/rbs#lib/rbs/ast/declarations.rb:150
   def args; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:163
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:167
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:165
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:169
   def hash; end
 
   # pkg:gem/rbs#lib/rbs/ast/declarations.rb:151
@@ -378,16 +386,49 @@ class RBS::AST::Declarations::Module::Self
   # pkg:gem/rbs#lib/rbs/ast/declarations.rb:149
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:169
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:173
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:177
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:181
   def to_s; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:159
+  def update(name: T.unsafe(nil), args: T.unsafe(nil), location: T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:459
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:190
+class RBS::AST::Declarations::Module::SingletonSelf
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:194
+  def initialize(name:, location:); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:203
+  def ==(other); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:207
+  def eql?(other); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:209
+  def hash; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:192
+  def location; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:191
+  def name; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:213
+  def to_json(state = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:221
+  def to_s; end
+
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:199
+  def update(name: T.unsafe(nil), location: T.unsafe(nil)); end
+end
+
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:500
 class RBS::AST::Declarations::ModuleAlias < ::RBS::AST::Declarations::AliasDecl
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:460
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:501
   def to_json(state = T.unsafe(nil)); end
 end
 
@@ -400,39 +441,39 @@ module RBS::AST::Declarations::NestedDeclarationHelper
   def each_member; end
 end
 
-# pkg:gem/rbs#lib/rbs/ast/declarations.rb:304
+# pkg:gem/rbs#lib/rbs/ast/declarations.rb:344
 class RBS::AST::Declarations::TypeAlias < ::RBS::AST::Declarations::Base
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:312
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:352
   def initialize(name:, type_params:, type:, annotations:, location:, comment:); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:321
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:361
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:308
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:348
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:310
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:350
   def comment; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:328
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:368
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:330
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:370
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:309
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:349
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:305
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:345
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:334
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:374
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:307
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:347
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:306
+  # pkg:gem/rbs#lib/rbs/ast/declarations.rb:346
   def type_params; end
 end
 
@@ -1364,13 +1405,13 @@ end
 
 # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:233
 class RBS::AST::Ruby::Declarations::ClassModuleAliasDecl < ::RBS::AST::Ruby::Declarations::Base
-  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:240
-  def initialize(buffer, node, new_name, infered_old_name, leading_comment, annotation); end
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:241
+  def initialize(buffer, node, new_name, infered_old_name, leading_comment, annotation, unresolved_old_name: T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:238
   def annotation; end
 
-  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:274
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:276
   def comment; end
 
   # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:237
@@ -1379,10 +1420,10 @@ class RBS::AST::Ruby::Declarations::ClassModuleAliasDecl < ::RBS::AST::Ruby::Dec
   # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:235
   def leading_comment; end
 
-  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:249
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:251
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:253
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:255
   def name_location; end
 
   # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:236
@@ -1391,11 +1432,14 @@ class RBS::AST::Ruby::Declarations::ClassModuleAliasDecl < ::RBS::AST::Ruby::Dec
   # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:234
   def node; end
 
-  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:262
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:264
   def old_name; end
 
-  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:278
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:280
   def type_fingerprint; end
+
+  # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:239
+  def unresolved_old_name; end
 end
 
 # pkg:gem/rbs#lib/rbs/ast/ruby/declarations.rb:171
@@ -2176,7 +2220,7 @@ class RBS::CLI::ColoredIO
   def initialize(stdout:); end
 
   # pkg:gem/rbs#lib/rbs/cli/colored_io.rb:28
-  def puts(*_arg0, **_arg1, &_arg2); end
+  def puts(*, **, &); end
 
   # pkg:gem/rbs#lib/rbs/cli/colored_io.rb:20
   def puts_green(string); end
@@ -2201,9 +2245,9 @@ class RBS::CLI::ColoredIO
   def can_display_colors?; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:345
+# pkg:gem/rbs#lib/rbs/errors.rb:347
 class RBS::ClassInstanceVariableDuplicationError < ::RBS::VariableDuplicationError
-  # pkg:gem/rbs#lib/rbs/errors.rb:346
+  # pkg:gem/rbs#lib/rbs/errors.rb:348
   def kind; end
 end
 
@@ -2221,7 +2265,7 @@ class RBS::Collection::Cleaner
   # pkg:gem/rbs#lib/rbs/collection/cleaner.rb:6
   def lock; end
 
-  # pkg:gem/rbs#lib/rbs/collection/cleaner.rb:30
+  # pkg:gem/rbs#lib/rbs/collection/cleaner.rb:29
   def needed?(gem_name, version); end
 end
 
@@ -2323,66 +2367,77 @@ end
 
 # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:6
 class RBS::Collection::Config::LockfileGenerator
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:59
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:68
   def initialize(config:, definition:, with_lockfile:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:51
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
   def config; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:51
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
   def definition; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:51
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
   def existing_lockfile; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:51
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
   def gem_entries; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:51
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
   def gem_hash; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:87
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:96
   def generate; end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:51
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:60
   def lockfile; end
 
   private
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:120
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:129
   def assign_gem(name:, version:, skip: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:188
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:197
   def assign_stdlib(name:, from_gem: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:259
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:272
   def find_best_version(version:, versions:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:253
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:266
   def find_source(name:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:112
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:121
   def validate_gemfile_lock_path!(lock:, gemfile_lock_path:); end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:53
+    # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:62
     def generate(config:, definition:, with_lockfile: T.unsafe(nil)); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:7
+# Stdlibs in `ALUMNI_STDLIBS` whose gem name differs from the library name.
+#
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:29
+RBS::Collection::Config::LockfileGenerator::ALUMNI_GEM_NAMES = T.let(T.unsafe(nil), Hash)
+
+# Stdlibs that used to be bundled in rbs-gem but are now maintained in their own gems.
+#
+# The key is the library name under `stdlib/` (not necessarily the gem name, see `ALUMNI_GEM_NAMES`).
+# The value is the version requirement of the gem that ships the type definitions in its `sig/` directory,
+# or `nil` if no released version of the gem ships them yet.
+#
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:12
 RBS::Collection::Config::LockfileGenerator::ALUMNI_STDLIBS = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:35
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:44
 class RBS::Collection::Config::LockfileGenerator::GemfileLockMismatchError < ::StandardError
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:36
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:45
   def initialize(expected:, actual:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:41
+  # pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:50
   def message; end
 end
 
-# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:24
+# pkg:gem/rbs#lib/rbs/collection/config/lockfile_generator.rb:33
 RBS::Collection::Config::LockfileGenerator::NONGEM_STDLIBS = T.let(T.unsafe(nil), Set)
 
 # pkg:gem/rbs#lib/rbs/collection/config.rb:17
@@ -2518,31 +2573,31 @@ class RBS::Collection::Sources::Local
   # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:9
   def full_path; end
 
-  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:17
+  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:16
   def has?(name, version); end
 
   # Create a symlink instead of copying file to refer files in @path.
   # By avoiding copying RBS files, the users do not need re-run `rbs collection install`
   # when the RBS files are updated.
   #
-  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:32
+  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:31
   def install(dest:, name:, version:, stdout:); end
 
-  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:64
+  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:63
   def manifest_of(name, version); end
 
   # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:9
   def path; end
 
-  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:72
+  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:71
   def to_lockfile; end
 
-  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:25
+  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:24
   def versions(name); end
 
   private
 
-  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:59
+  # pkg:gem/rbs#lib/rbs/collection/sources/local.rb:58
   def _install(src, dst); end
 end
 
@@ -2653,292 +2708,464 @@ class RBS::Constant
   def type; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:598
+# pkg:gem/rbs#lib/rbs/errors.rb:600
 class RBS::CyclicClassAliasDefinitionError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:603
+  # pkg:gem/rbs#lib/rbs/errors.rb:605
   def initialize(entry); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:601
+  # pkg:gem/rbs#lib/rbs/errors.rb:603
   def alias_entry; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:609
+  # pkg:gem/rbs#lib/rbs/errors.rb:611
   def location; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:559
+# pkg:gem/rbs#lib/rbs/errors.rb:561
 class RBS::CyclicTypeParameterBound < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:564
+  # pkg:gem/rbs#lib/rbs/errors.rb:566
   def initialize(type_name:, method_name:, params:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:562
+  # pkg:gem/rbs#lib/rbs/errors.rb:564
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:562
+  # pkg:gem/rbs#lib/rbs/errors.rb:564
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:562
+  # pkg:gem/rbs#lib/rbs/errors.rb:564
   def params; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:562
+  # pkg:gem/rbs#lib/rbs/errors.rb:564
   def type_name; end
 end
 
 # pkg:gem/rbs#lib/rbs/definition.rb:4
 class RBS::Definition
-  # pkg:gem/rbs#lib/rbs/definition.rb:302
-  def initialize(type_name:, entry:, self_type:, ancestors:); end
+  # pkg:gem/rbs#lib/rbs/definition.rb:679
+  def initialize(type_name:, entry:, self_type:, ancestors:, methods: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:296
+  # pkg:gem/rbs#lib/rbs/definition.rb:673
   def ancestors; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:325
+  # pkg:gem/rbs#lib/rbs/definition.rb:702
   def class?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:342
+  # pkg:gem/rbs#lib/rbs/definition.rb:719
   def class_type?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:300
+  # pkg:gem/rbs#lib/rbs/definition.rb:677
   def class_variables; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:389
+  # pkg:gem/rbs#lib/rbs/definition.rb:776
   def each_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:295
+  # pkg:gem/rbs#lib/rbs/definition.rb:672
   def entry; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:346
+  # pkg:gem/rbs#lib/rbs/definition.rb:723
   def instance_type?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:299
+  # pkg:gem/rbs#lib/rbs/definition.rb:676
   def instance_variables; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:333
+  # pkg:gem/rbs#lib/rbs/definition.rb:710
   def interface?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:350
+  # pkg:gem/rbs#lib/rbs/definition.rb:727
   def interface_type?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:379
+  # pkg:gem/rbs#lib/rbs/definition.rb:761
   def map_method_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:298
+  # pkg:gem/rbs#lib/rbs/definition.rb:675
   def methods; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:329
+  # pkg:gem/rbs#lib/rbs/definition.rb:706
   def module?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:297
+  # pkg:gem/rbs#lib/rbs/definition.rb:674
   def self_type; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:367
+  # pkg:gem/rbs#lib/rbs/definition.rb:744
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:294
+  # pkg:gem/rbs#lib/rbs/definition.rb:671
   def type_name; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:354
+  # pkg:gem/rbs#lib/rbs/definition.rb:731
   def type_params; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:358
+  # pkg:gem/rbs#lib/rbs/definition.rb:735
   def type_params_decl; end
 end
 
-# pkg:gem/rbs#lib/rbs/definition.rb:209
+# pkg:gem/rbs#lib/rbs/definition.rb:585
 module RBS::Definition::Ancestor; end
 
-# pkg:gem/rbs#lib/rbs/definition.rb:210
+# pkg:gem/rbs#lib/rbs/definition.rb:586
 class RBS::Definition::Ancestor::Instance
-  # pkg:gem/rbs#lib/rbs/definition.rb:213
+  # pkg:gem/rbs#lib/rbs/definition.rb:589
   def initialize(name:, args:, source:); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:219
+  # pkg:gem/rbs#lib/rbs/definition.rb:595
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:211
+  # pkg:gem/rbs#lib/rbs/definition.rb:587
   def args; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:223
+  # pkg:gem/rbs#lib/rbs/definition.rb:599
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:225
+  # pkg:gem/rbs#lib/rbs/definition.rb:601
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:211
+  # pkg:gem/rbs#lib/rbs/definition.rb:587
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:211
+  # pkg:gem/rbs#lib/rbs/definition.rb:587
   def source; end
 end
 
-# pkg:gem/rbs#lib/rbs/definition.rb:230
+# pkg:gem/rbs#lib/rbs/definition.rb:606
 class RBS::Definition::Ancestor::Singleton
-  # pkg:gem/rbs#lib/rbs/definition.rb:233
-  def initialize(name:); end
+  # pkg:gem/rbs#lib/rbs/definition.rb:609
+  def initialize(name:, source: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:237
+  # pkg:gem/rbs#lib/rbs/definition.rb:614
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:241
+  # pkg:gem/rbs#lib/rbs/definition.rb:618
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:243
+  # pkg:gem/rbs#lib/rbs/definition.rb:620
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:231
+  # pkg:gem/rbs#lib/rbs/definition.rb:607
   def name; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:607
+  def source; end
 end
 
-# pkg:gem/rbs#lib/rbs/definition.rb:249
+# pkg:gem/rbs#lib/rbs/definition.rb:626
 class RBS::Definition::InstanceAncestors
-  # pkg:gem/rbs#lib/rbs/definition.rb:254
+  # pkg:gem/rbs#lib/rbs/definition.rb:631
   def initialize(type_name:, params:, ancestors:); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:252
+  # pkg:gem/rbs#lib/rbs/definition.rb:629
   def ancestors; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:260
+  # pkg:gem/rbs#lib/rbs/definition.rb:637
   def apply(args, env:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:251
+  # pkg:gem/rbs#lib/rbs/definition.rb:628
   def params; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:250
+  # pkg:gem/rbs#lib/rbs/definition.rb:627
   def type_name; end
 end
 
 # pkg:gem/rbs#lib/rbs/definition.rb:30
 class RBS::Definition::Method
-  # pkg:gem/rbs#lib/rbs/definition.rb:107
+  # pkg:gem/rbs#lib/rbs/definition.rb:146
   def initialize(super_method:, defs:, accessibility:, alias_of:, annotations: T.unsafe(nil), alias_member: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:117
+  # pkg:gem/rbs#lib/rbs/definition.rb:170
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:101
+  # pkg:gem/rbs#lib/rbs/definition.rb:142
   def accessibility; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:105
+  # pkg:gem/rbs#lib/rbs/definition.rb:144
   def alias_member; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:104
+  # pkg:gem/rbs#lib/rbs/definition.rb:143
   def alias_of; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:103
+  # pkg:gem/rbs#lib/rbs/definition.rb:162
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:151
+  # pkg:gem/rbs#lib/rbs/definition.rb:166
+  def annotations=(annotations); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:204
   def comments; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:133
+  # pkg:gem/rbs#lib/rbs/definition.rb:186
   def defined_in; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:100
+  # pkg:gem/rbs#lib/rbs/definition.rb:141
   def defs; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:127
+  # pkg:gem/rbs#lib/rbs/definition.rb:180
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:102
+  # pkg:gem/rbs#lib/rbs/definition.rb:158
   def extra_annotations; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:129
+  # pkg:gem/rbs#lib/rbs/definition.rb:182
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:140
+  # pkg:gem/rbs#lib/rbs/definition.rb:193
   def implemented_in; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:190
+  # pkg:gem/rbs#lib/rbs/definition.rb:243
   def map_method_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:176
+  # pkg:gem/rbs#lib/rbs/definition.rb:229
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:183
+  # pkg:gem/rbs#lib/rbs/definition.rb:236
   def map_type_bound(&block); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:155
+  # pkg:gem/rbs#lib/rbs/definition.rb:208
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:147
+  # pkg:gem/rbs#lib/rbs/definition.rb:200
   def method_types; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:163
+  # pkg:gem/rbs#lib/rbs/definition.rb:216
   def private?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:159
+  # pkg:gem/rbs#lib/rbs/definition.rb:212
   def public?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:167
+  # pkg:gem/rbs#lib/rbs/definition.rb:220
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:99
+  # pkg:gem/rbs#lib/rbs/definition.rb:140
   def super_method; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:196
+  # pkg:gem/rbs#lib/rbs/definition.rb:249
   def update(super_method: T.unsafe(nil), defs: T.unsafe(nil), accessibility: T.unsafe(nil), alias_of: T.unsafe(nil), annotations: T.unsafe(nil), alias_member: T.unsafe(nil)); end
 end
 
 # pkg:gem/rbs#lib/rbs/definition.rb:31
 class RBS::Definition::Method::TypeDef
-  # pkg:gem/rbs#lib/rbs/definition.rb:40
-  def initialize(type:, member:, defined_in:, implemented_in:, overload_annotations: T.unsafe(nil)); end
+  # pkg:gem/rbs#lib/rbs/definition.rb:36
+  def initialize(type:, member:, defined_in:, implemented_in:, overload_annotations: T.unsafe(nil), subst: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:50
+  # pkg:gem/rbs#lib/rbs/definition.rb:87
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:38
+  # pkg:gem/rbs#lib/rbs/definition.rb:71
   def annotations; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:64
+  # pkg:gem/rbs#lib/rbs/definition.rb:101
   def comment; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:34
+  # pkg:gem/rbs#lib/rbs/definition.rb:33
   def defined_in; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:89
+  # pkg:gem/rbs#lib/rbs/definition.rb:130
   def each_annotation(&block); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:58
+  # pkg:gem/rbs#lib/rbs/definition.rb:95
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:60
+  # pkg:gem/rbs#lib/rbs/definition.rb:97
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:35
+  # pkg:gem/rbs#lib/rbs/definition.rb:34
   def implemented_in; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:33
+  # pkg:gem/rbs#lib/rbs/definition.rb:32
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:36
+  # pkg:gem/rbs#lib/rbs/definition.rb:55
   def member_annotations; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:80
+  # pkg:gem/rbs#lib/rbs/definition.rb:59
+  def member_annotations=(annotations); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:121
   def overload?; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:37
+  # pkg:gem/rbs#lib/rbs/definition.rb:63
   def overload_annotations; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:32
+  # pkg:gem/rbs#lib/rbs/definition.rb:67
+  def overload_annotations=(annotations); end
+
+  # Returns the method type
+  #
+  # The substitution given to `#initialize` is applied when the type is requested for the first time.
+  #
+  # pkg:gem/rbs#lib/rbs/definition.rb:79
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:73
+  # pkg:gem/rbs#lib/rbs/definition.rb:110
   def update(type: T.unsafe(nil), member: T.unsafe(nil), defined_in: T.unsafe(nil), implemented_in: T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/definition.rb:284
+# A table of the methods of a definition
+#
+# It works like a read-only `Hash[Symbol, Method]`, but resolves each method when it is requested.
+# Looking a method up, or testing if the definition has a method, doesn't resolve the other methods of the definition.
+#
+# ```ruby
+# definition.methods[:to_s]           # Resolves `#to_s`
+# definition.methods.key?(:inspect)   # Resolves nothing
+# definition.methods.each_key {}      # Resolves nothing
+# definition.methods.each {}          # Resolves all of the methods
+# ```
+#
+# The methods are yielded in the order they are defined, from the ancestors to the type itself.
+#
+# pkg:gem/rbs#lib/rbs/definition.rb:278
+class RBS::Definition::MethodTable
+  include ::Enumerable
+
+  # A source gives the methods of the table
+  #
+  # * `method_names` returns the names of the methods in the order of their definition
+  # * `method?(name)` tests if the method is defined, without resolving it
+  # * `resolve_method(name)` returns the method, or `nil` if it is not defined
+  # * `resolve_methods(hash)` stores all of the methods in the hash
+  #
+  # The table memoizes the methods given by the source.
+  #
+  # pkg:gem/rbs#lib/rbs/definition.rb:290
+  def initialize(source = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:482
+  def ==(other); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:298
+  def [](name); end
+
+  # Defines a method in the table, replacing the method the source gives
+  #
+  # pkg:gem/rbs#lib/rbs/definition.rb:334
+  def []=(name, method); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:427
+  def count(*args, &block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:379
+  def each(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:370
+  def each_key(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:400
+  def each_pair(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:402
+  def each_value; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:435
+  def empty?; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:302
+  def fetch(name, *default, &block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:472
+  def filter(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:328
+  def has_key?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:329
+  def include?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:535
+  def inspect; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:318
+  def key?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:357
+  def keys; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:425
+  def length; end
+
+  # Returns a table of the methods converted by the block
+  #
+  # A method is converted when it is requested through the returned table.
+  #
+  # pkg:gem/rbs#lib/rbs/definition.rb:497
+  def map_method(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:330
+  def member?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:349
+  def merge!(other); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:474
+  def reject(&block); end
+
+  # Stores all of the methods in the given hash
+  #
+  # Unlike `#resolved_methods`, the table doesn't keep the methods it resolves for the hash.
+  #
+  # pkg:gem/rbs#lib/rbs/definition.rb:527
+  def resolve_methods_into(methods); end
+
+  # Resolves all of the methods, and returns the hash the table keeps them in
+  #
+  # The order of the hash is not defined, and the hash must not be modified. Resolving all of the methods of a
+  # table at once is faster than looking them up one by one.
+  #
+  # pkg:gem/rbs#lib/rbs/definition.rb:506
+  def resolved_methods; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:464
+  def select(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:421
+  def size; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:439
+  def to_h(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:454
+  def to_hash(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:456
+  def transform_values(&block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:416
+  def values; end
+
+  private
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:541
+  def lookup(name); end
+end
+
+# pkg:gem/rbs#lib/rbs/definition.rb:557
+class RBS::Definition::MethodTable::Mapped
+  # pkg:gem/rbs#lib/rbs/definition.rb:558
+  def initialize(table, block); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:567
+  def method?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:563
+  def method_names; end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:571
+  def resolve_method(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition.rb:577
+  def resolve_methods(methods); end
+end
+
+# pkg:gem/rbs#lib/rbs/definition.rb:661
 class RBS::Definition::SingletonAncestors
-  # pkg:gem/rbs#lib/rbs/definition.rb:288
+  # pkg:gem/rbs#lib/rbs/definition.rb:665
   def initialize(type_name:, ancestors:); end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:286
+  # pkg:gem/rbs#lib/rbs/definition.rb:663
   def ancestors; end
 
-  # pkg:gem/rbs#lib/rbs/definition.rb:285
+  # pkg:gem/rbs#lib/rbs/definition.rb:662
   def type_name; end
 end
 
@@ -2965,67 +3192,118 @@ end
 
 # pkg:gem/rbs#lib/rbs/definition_builder.rb:4
 class RBS::DefinitionBuilder
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:14
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:37
   def initialize(env:, ancestor_builder: T.unsafe(nil), method_builder: T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:6
   def ancestor_builder; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:198
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:130
   def build_instance(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:43
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:72
   def build_interface(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:330
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:299
   def build_singleton(type_name); end
 
   # Builds a definition for singleton without .new method.
   #
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:260
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:235
   def build_singleton0(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:85
-  def define_instance(definition, type_name, subst, define_class_vars:); end
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:118
+  def class_subst(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:33
-  def define_interface(definition, type_name, subst); end
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:543
+  def default_self_types?(self_types); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:698
-  def define_method(methods, definition, method, subst, self_type_methods, defined_in:, implemented_in: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:25
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:59
   def ensure_namespace!(namespace, location:); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:5
   def env; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:986
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:770
   def expand_alias(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:990
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:774
   def expand_alias1(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:997
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:781
   def expand_alias2(type_name, args); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:637
-  def import_methods(definition, module_name, module_methods, interfaces_methods, subst, self_type_methods); end
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:19
+  def generic_layers; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:586
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:715
   def insert_variable(type_name, variables, name:, type:, source:); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:9
   def instance_cache; end
 
+  # Adds the layers of a class or a module to `layers`, and the variables to `definition`
+  #
+  # It processes includes and prepends recursively.
+  # If `define_class_vars:` is falsy, it skips inserting class variables.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:447
+  def instance_layers(definition, layers, type_name, subst, define_class_vars:); end
+
+  # Returns the template of the instance methods of a class or a module
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:335
+  def instance_template(type_name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:14
+  def instance_templates; end
+
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:12
   def interface_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:456
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:570
   def interface_methods(interface_ancestors); end
+
+  # Returns the interfaces mixed in a module, with the interfaces they include
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:533
+  def interface_mixins(interfaces); end
+
+  # Returns the template of the methods of an interface
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:429
+  def interface_template(type_name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:16
+  def interface_templates; end
+
+  # Returns the layer of the template with the substitution
+  #
+  # The layers of a template with the same substitution are the same object, to share the methods between definitions.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:418
+  def layer(template, subst); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:7
   def method_builder; end
+
+  # Returns the pairs of the names of the modules and the substitutions of the type applications
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:521
+  def mixin_substs(mixins); end
+
+  # Returns the methods and variables of `Object`, that are given to the modules without self type constraints
+  #
+  # They don't include the ones of the super class of `Object`.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:556
+  def object_self_type_prefix(definition); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:18
+  def plain_layers; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:21
+  def self_type_prefix_cache; end
 
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:11
   def singleton0_cache; end
@@ -3033,34 +3311,39 @@ class RBS::DefinitionBuilder
   # pkg:gem/rbs#lib/rbs/definition_builder.rb:10
   def singleton_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:486
+  # Returns the template of the singleton methods of a class or a module
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:402
+  def singleton_template(type_name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:15
+  def singleton_templates; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:610
   def source_location(source, decl); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:976
-  def special_accessibility(is_instance, method_name); end
-
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:66
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:99
   def tapp_subst(name, args); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:982
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:766
   def try_cache(type_name, cache:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:1021
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:805
   def update(env:, except:, ancestor_builder:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:476
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:600
   def validate_params_with(type_params, result:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:1050
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:846
   def validate_type_name(name, location); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:504
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:628
   def validate_type_params(definition, ancestors:, methods:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:1039
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:835
   def validate_type_presence(type); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder.rb:597
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:726
   def validate_variable(var); end
 end
 
@@ -3072,25 +3355,25 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:151
   def env; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:667
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:679
   def fill_ancestor_source(ancestor, name:, source:, &block); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:495
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:502
   def instance_ancestors(type_name, building_ancestors: T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:154
   def instance_ancestors_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:631
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:643
   def interface_ancestors(type_name, building_ancestors: T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:160
   def interface_ancestors_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:480
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:487
   def mixin_ancestors(entry, type_name, included_modules:, included_interfaces:, extended_modules:, prepended_modules:, extended_interfaces:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:356
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:363
   def mixin_ancestors0(decl, type_name, align_params:, included_modules:, included_interfaces:, extended_modules:, prepended_modules:, extended_interfaces:); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:198
@@ -3099,19 +3382,19 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:153
   def one_instance_ancestors_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:337
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:344
   def one_interface_ancestors(type_name); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:159
   def one_interface_ancestors_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:283
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:290
   def one_singleton_ancestors(type_name); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:156
   def one_singleton_ancestors_cache; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:576
+  # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:588
   def singleton_ancestors(type_name, building_ancestors: T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/ancestor_builder.rb:157
@@ -3189,48 +3472,287 @@ class RBS::DefinitionBuilder::AncestorBuilder::OneAncestors
   end
 end
 
+# A layer is the methods of a template, with the type arguments given to the module
+#
+# It builds the methods of a definition. A method depends on the methods of the definition that are defined
+# before the layer -- the method it overrides or the original method of an alias -- and the layer returns the
+# same method for the same ones. Definitions share the method objects in this way.
+#
+# pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:171
+class RBS::DefinitionBuilder::Layer
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:178
+  def initialize(template, subst); end
+
+  # Returns the method of the layer, `nil` if the layer doesn't have the method
+  #
+  # `stack` is the stack of the definition that has the layer at the `index`.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:190
+  def resolve(name, stack, index); end
+
+  # Returns the method defined by the entries before the `position`
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:205
+  def resolve_before(name, position, stack, index); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:176
+  def subst; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:175
+  def template; end
+
+  private
+
+  # Builds the method of the entry
+  #
+  # `layer_method` is the method defined with the name by an earlier entry of the layer.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:224
+  def build(entry, layer_method, stack, index); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:263
+  def construct(entry, existing_method, layer_method, original_method, stack); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:545
+  def entry_subst(entry); end
+
+  # Returns the method of the self types of a module
+  #
+  # The later self type has the precedence.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:563
+  def self_type_method(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:583
+  def special_accessibility(is_instance, method_name); end
+end
+
+# pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:172
+RBS::DefinitionBuilder::Layer::EMPTY_ANNOTATIONS = T.let(T.unsafe(nil), Array)
+
+# The layers of a definition, that give the methods of the definition
+#
+# A stack has the layers of the type and the modules mixed in it. The methods of the other ancestors are given
+# by the `parent`, that is the table of the methods of another definition -- the one of the super class.
+#
+# The layers and the parent are given while the definition is built, before a method is resolved.
+#
+# pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:600
+class RBS::DefinitionBuilder::LayerStack
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:607
+  def initialize(type_name:, self_type:); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:603
+  def layers; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:633
+  def method?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:622
+  def method_names; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:604
+  def parent; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:605
+  def parent_subst; end
+
+  # Returns the method defined before the layer of the `limit`
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:664
+  def resolve(name, limit); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:637
+  def resolve_method(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:641
+  def resolve_methods(methods); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:602
+  def self_type; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:617
+  def set_parent(table, subst = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:601
+  def type_name; end
+
+  # Raises an error if a method of the layers cannot be defined
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:683
+  def validate!; end
+
+  private
+
+  # The indexes of the layers that define a method
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:702
+  def index; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:723
+  def parent_method(name); end
+
+  # Substitutes the method types of a method of the parent
+  #
+  # Returns the same method if the method types are closed, to share the method with the parent.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:738
+  def substitute(method); end
+
+  class << self
+    # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:770
+    def closed_method_type?(method_type); end
+
+    # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:780
+    def closed_type?(type); end
+  end
+end
+
+# The methods one module gives to a definition -- the methods of a class, a module, the singleton class of
+# them, or an interface, with the methods of the interfaces mixed in it
+#
+# A template is independent from the definition that has the methods. It is shared by the definitions of the
+# module itself and of the classes and modules that inherit the module.
+#
+# pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:11
+class RBS::DefinitionBuilder::LayerTemplate
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:73
+  def initialize(type_name:, methods:, interfaces:, self_types: T.unsafe(nil), included_modules: T.unsafe(nil), prepended_modules: T.unsafe(nil), extended_modules: T.unsafe(nil), variables: T.unsafe(nil)); end
+
+  # The entries that are defined only if the definition has other methods, or cannot be defined
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:53
+  def checks; end
+
+  # The duplicated definition of a method among the interfaces
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:56
+  def duplicated_interface_method; end
+
+  # The methods in the order they are defined
+  #
+  # A name has two entries if the module overloads a method of an interface, or defines an alias with the name.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:44
+  def entries; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:65
+  def extended_modules; end
+
+  # The modules mixed in the module, with the substitutions of their type applications
+  #
+  # The methods of `included_modules` and `extended_modules` are defined before the methods of the template,
+  # and the ones of `prepended_modules` are defined after them.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:63
+  def included_modules; end
+
+  # The substitutions of the type applications of the interfaces, `nil` if an interface has no type argument
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:47
+  def interface_substs; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:64
+  def prepended_modules; end
+
+  # The definitions of the self types of a module, that have the original method of aliases
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:50
+  def self_types; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:38
+  def type_name; end
+
+  # The members that define the instance variables and class variables of the module
+  #
+  # A member is paired with the substitution that aligns the type parameters of the declaration it belongs to.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:71
+  def variables; end
+
+  private
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:153
+  def defined_before?(name, position); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:126
+  def insert(entry); end
+end
+
+# pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:12
+class RBS::DefinitionBuilder::LayerTemplate::Entry
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:28
+  def initialize(name:, definition:, defined_in:, implemented_in:, interface_index:, position:); end
+
+  # The names of the modules recorded in the type defs of the method
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:19
+  def defined_in; end
+
+  # The definition of the method in the module
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:16
+  def definition; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:20
+  def implemented_in; end
+
+  # The index of the interface in the template if the method is one of an interface mixed in the module
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:23
+  def interface_index; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:13
+  def name; end
+
+  # The index of the entry in the order the methods are defined
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:26
+  def position; end
+end
+
 # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:5
 class RBS::DefinitionBuilder::MethodBuilder
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:91
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:98
   def initialize(env:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:217
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:224
   def build_alias(methods, type, member:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:222
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:229
   def build_attribute(methods, type, member:, accessibility:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:99
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:106
   def build_instance(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:197
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:204
   def build_interface(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:256
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:263
   def build_method(methods, type, member:, accessibility:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:238
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:245
   def build_ruby_attribute(methods, type, member:, accessibility:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:164
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:171
   def build_singleton(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:267
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:274
   def each_rbs_member_with_accessibility(members, accessibility: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:86
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:93
   def env; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:87
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:94
   def instance_methods; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:89
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:96
   def interface_methods; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:88
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:95
   def singleton_methods; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:280
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:287
   def update(env:, except:); end
 end
 
@@ -3240,7 +3762,7 @@ class RBS::DefinitionBuilder::MethodBuilder::Methods
   def initialize(type:); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:49
-  def each; end
+  def each(&block); end
 
   # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:28
   def methods; end
@@ -3250,6 +3772,11 @@ class RBS::DefinitionBuilder::MethodBuilder::Methods
 
   # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:35
   def validate!; end
+
+  private
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:69
+  def each_alias_first(defn, done, visiting, &block); end
 end
 
 # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:7
@@ -3268,21 +3795,64 @@ class RBS::DefinitionBuilder::MethodBuilder::Methods::Definition < ::Struct
   end
 end
 
-# pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:63
-class RBS::DefinitionBuilder::MethodBuilder::Methods::Sorter
-  include ::TSort
+# The methods and variables given to the modules by their self types
+#
+# pkg:gem/rbs#lib/rbs/definition_builder.rb:25
+class RBS::DefinitionBuilder::SelfTypePrefix
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:30
+  def initialize(methods:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:68
-  def initialize(methods); end
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:28
+  def class_variables; end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:66
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:27
+  def instance_variables; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder.rb:26
   def methods; end
+end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:76
-  def tsort_each_child(defn); end
+# The methods of the singleton class of a class, where `.new` has the type of `#initialize`
+#
+# It replaces the `.new` method defined in `::Class` and the aliases of it with the methods that have the
+# method types of `#initialize` of the class.
+#
+# pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:796
+class RBS::DefinitionBuilder::SingletonMethods
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:797
+  def initialize(type_name:, type_params:, methods:, instance_methods:); end
 
-  # pkg:gem/rbs#lib/rbs/definition_builder/method_builder.rb:72
-  def tsort_each_node(&block); end
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:811
+  def method?(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:807
+  def method_names; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:815
+  def resolve_method(name); end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:826
+  def resolve_methods(methods); end
+
+  private
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:875
+  def build_new_methods; end
+
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:883
+  def build_typed_new(new_method, initialize); end
+
+  # Returns the pair of `.new` defined in `::Class` and the one with the types of `#initialize`
+  #
+  # Returns `nil` if `.new` is not replaced.
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:866
+  def new_methods; end
+
+  # Returns the method that replaces `method` -- `.new` or an alias of it -- or `method` itself
+  #
+  # pkg:gem/rbs#lib/rbs/definition_builder/method_layer.rb:843
+  def replace(name, method, new_method, typed_new); end
 end
 
 # pkg:gem/rbs#lib/rbs/errors.rb:21
@@ -3291,7 +3861,7 @@ class RBS::DefinitionError < ::RBS::BaseError; end
 # pkg:gem/rbs#lib/rbs/errors.rb:23
 module RBS::DetailedMessageable
   # pkg:gem/rbs#lib/rbs/errors.rb:24
-  def detailed_message(highlight: T.unsafe(nil), **_arg1); end
+  def detailed_message(highlight: T.unsafe(nil), **); end
 end
 
 # pkg:gem/rbs#lib/rbs/diff.rb:4
@@ -3326,70 +3896,70 @@ class RBS::Diff
   def each_diff_methods(kind, before_methods, after_methods); end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:419
+# pkg:gem/rbs#lib/rbs/errors.rb:421
 class RBS::DuplicatedDeclarationError < ::RBS::LoadingError
-  # pkg:gem/rbs#lib/rbs/errors.rb:423
+  # pkg:gem/rbs#lib/rbs/errors.rb:425
   def initialize(name, *decls); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:421
+  # pkg:gem/rbs#lib/rbs/errors.rb:423
   def decls; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:420
+  # pkg:gem/rbs#lib/rbs/errors.rb:422
   def name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:292
+# pkg:gem/rbs#lib/rbs/errors.rb:294
 class RBS::DuplicatedInterfaceMethodDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:299
+  # pkg:gem/rbs#lib/rbs/errors.rb:301
   def initialize(type:, method_name:, member:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:307
+  # pkg:gem/rbs#lib/rbs/errors.rb:309
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:297
+  # pkg:gem/rbs#lib/rbs/errors.rb:299
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:296
+  # pkg:gem/rbs#lib/rbs/errors.rb:298
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:311
+  # pkg:gem/rbs#lib/rbs/errors.rb:313
   def qualified_method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:295
+  # pkg:gem/rbs#lib/rbs/errors.rb:297
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:320
+  # pkg:gem/rbs#lib/rbs/errors.rb:322
   def type_name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:251
+# pkg:gem/rbs#lib/rbs/errors.rb:253
 class RBS::DuplicatedMethodDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:258
+  # pkg:gem/rbs#lib/rbs/errors.rb:260
   def initialize(type:, method_name:, members:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:283
+  # pkg:gem/rbs#lib/rbs/errors.rb:285
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:256
+  # pkg:gem/rbs#lib/rbs/errors.rb:258
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:255
+  # pkg:gem/rbs#lib/rbs/errors.rb:257
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:287
+  # pkg:gem/rbs#lib/rbs/errors.rb:289
   def other_locations; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:270
+  # pkg:gem/rbs#lib/rbs/errors.rb:272
   def qualified_method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:254
+  # pkg:gem/rbs#lib/rbs/errors.rb:256
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:279
+  # pkg:gem/rbs#lib/rbs/errors.rb:281
   def type_name; end
 end
 
@@ -3398,19 +3968,19 @@ class RBS::Environment
   # pkg:gem/rbs#lib/rbs/environment.rb:48
   def initialize; end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:988
+  # pkg:gem/rbs#lib/rbs/environment.rb:1015
   def absolute_type(resolver, map, type, context:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:983
+  # pkg:gem/rbs#lib/rbs/environment.rb:1010
   def absolute_type_name(resolver, map, type_name, context:); end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:455
   def add_source(source); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:568
+  # pkg:gem/rbs#lib/rbs/environment.rb:588
   def append_context(context, decl); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:999
+  # pkg:gem/rbs#lib/rbs/environment.rb:1026
   def buffers; end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:117
@@ -3458,7 +4028,7 @@ class RBS::Environment
   # pkg:gem/rbs#lib/rbs/environment.rb:374
   def insert_ruby_decl(decl, context:, namespace:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:994
+  # pkg:gem/rbs#lib/rbs/environment.rb:1021
   def inspect; end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:6
@@ -3515,31 +4085,34 @@ class RBS::Environment
   # pkg:gem/rbs#lib/rbs/environment.rb:223
   def normalized_type_name?(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:577
+  # pkg:gem/rbs#lib/rbs/environment.rb:573
+  def record_dependencies(dependencies, resolver, source, only); end
+
+  # pkg:gem/rbs#lib/rbs/environment.rb:597
   def resolve_declaration(resolver, map, decl, context:, prefix:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:869
+  # pkg:gem/rbs#lib/rbs/environment.rb:896
   def resolve_member(resolver, map, member, context:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:969
+  # pkg:gem/rbs#lib/rbs/environment.rb:996
   def resolve_method_type(resolver, map, type, context:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:713
+  # pkg:gem/rbs#lib/rbs/environment.rb:739
   def resolve_ruby_decl(resolver, decl, context:, prefix:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:790
+  # pkg:gem/rbs#lib/rbs/environment.rb:817
   def resolve_ruby_member(resolver, member, context:); end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:500
   def resolve_signature(resolver, table, dirs, decls, only: T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:522
-  def resolve_type_names(only: T.unsafe(nil)); end
+  def resolve_type_names(only: T.unsafe(nil), dependencies: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:977
+  # pkg:gem/rbs#lib/rbs/environment.rb:1004
   def resolve_type_params(resolver, map, params, context:); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:562
+  # pkg:gem/rbs#lib/rbs/environment.rb:582
   def resolver_context(*nesting); end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:12
@@ -3554,7 +4127,7 @@ class RBS::Environment
   # pkg:gem/rbs#lib/rbs/environment.rb:87
   def type_name?(name); end
 
-  # pkg:gem/rbs#lib/rbs/environment.rb:1003
+  # pkg:gem/rbs#lib/rbs/environment.rb:1030
   def unload(paths); end
 
   # pkg:gem/rbs#lib/rbs/environment.rb:494
@@ -3582,28 +4155,28 @@ class RBS::Environment::ClassEntry
   # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:15
   def <<(context_decl); end
 
-  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:68
+  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:75
   def align_params(decl); end
 
   # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:8
   def context_decls; end
 
-  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:21
+  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:22
   def each_decl(&block); end
 
-  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:31
+  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:32
   def empty?; end
 
   # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:6
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:35
+  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:36
   def primary_decl; end
 
-  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:47
+  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:48
   def type_params; end
 
-  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:52
+  # pkg:gem/rbs#lib/rbs/environment/class_entry.rb:53
   def validate_type_params; end
 end
 
@@ -3627,31 +4200,31 @@ class RBS::Environment::ModuleEntry
   # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:15
   def <<(context_decl); end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:62
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:66
   def align_params(decl); end
 
   # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:8
   def context_decls; end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:20
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:21
   def each_decl(&block); end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:30
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:31
   def empty?; end
 
   # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:6
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:34
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:35
   def primary_decl; end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:43
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:46
   def self_types; end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:38
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:41
   def type_params; end
 
-  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:74
+  # pkg:gem/rbs#lib/rbs/environment/module_entry.rb:78
   def validate_type_params; end
 end
 
@@ -3673,6 +4246,59 @@ end
 # pkg:gem/rbs#lib/rbs/environment.rb:39
 class RBS::Environment::TypeAliasEntry < ::RBS::Environment::SingleEntry; end
 
+# pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:5
+class RBS::Environment::TypeNameDependencies
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:33
+  def initialize; end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:103
+  def affected_paths(old_env, new_env, except:); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:127
+  def changed_type_names(old_env, new_env); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:93
+  def delete(path); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:98
+  def keep(paths); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:31
+  def namespaces; end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:62
+  def record(source, resolver, merge:); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:43
+  def resolver(env); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:29
+  def type_names; end
+
+  private
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:158
+  def add_changed_keys(old_decls, new_decls, names); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:38
+  def initialize_copy(other); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:150
+  def update(hash, path, value); end
+end
+
+# pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:6
+class RBS::Environment::TypeNameDependencies::Recorder
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:9
+  def initialize(resolver); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:18
+  def resolve(type_name, context:); end
+
+  # pkg:gem/rbs#lib/rbs/environment/type_name_dependencies.rb:7
+  def type_names; end
+end
+
 # pkg:gem/rbs#lib/rbs/environment/use_map.rb:5
 class RBS::Environment::UseMap
   # pkg:gem/rbs#lib/rbs/environment/use_map.rb:30
@@ -3681,10 +4307,10 @@ class RBS::Environment::UseMap
   # pkg:gem/rbs#lib/rbs/environment/use_map.rb:36
   def build_map(clause); end
 
-  # pkg:gem/rbs#lib/rbs/environment/use_map.rb:72
+  # pkg:gem/rbs#lib/rbs/environment/use_map.rb:73
   def resolve(type_name); end
 
-  # pkg:gem/rbs#lib/rbs/environment/use_map.rb:53
+  # pkg:gem/rbs#lib/rbs/environment/use_map.rb:54
   def resolve?(type_name); end
 
   # pkg:gem/rbs#lib/rbs/environment/use_map.rb:28
@@ -3710,13 +4336,13 @@ end
 class RBS::EnvironmentLoader
   include ::RBS::FileFinder
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:40
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:41
   def initialize(core_root: T.unsafe(nil), repository: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:48
-  def add(path: T.unsafe(nil), library: T.unsafe(nil), version: T.unsafe(nil), resolve_dependencies: T.unsafe(nil)); end
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:50
+  def add(path: T.unsafe(nil), library: T.unsafe(nil), version: T.unsafe(nil), resolve_dependencies: T.unsafe(nil), inline: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:74
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:78
   def add_collection(lockfile); end
 
   # pkg:gem/rbs#lib/rbs/environment_loader.rb:20
@@ -3725,34 +4351,40 @@ class RBS::EnvironmentLoader
   # pkg:gem/rbs#lib/rbs/environment_loader.rb:24
   def dirs; end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:125
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:133
   def each_dir; end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:148
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:175
+  def each_inline_source; end
+
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:156
   def each_signature; end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:98
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:102
   def has_library?(library:, version:); end
+
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:25
+  def inline_dirs; end
 
   # pkg:gem/rbs#lib/rbs/environment_loader.rb:23
   def libs; end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:106
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:110
   def load(env:); end
 
   # pkg:gem/rbs#lib/rbs/environment_loader.rb:21
   def repository; end
 
-  # pkg:gem/rbs#lib/rbs/environment_loader.rb:59
+  # pkg:gem/rbs#lib/rbs/environment_loader.rb:63
   def resolve_dependencies(library:, version:); end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/environment_loader.rb:28
+    # pkg:gem/rbs#lib/rbs/environment_loader.rb:29
     def gem_sig_path(name, version); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/environment_loader.rb:26
+# pkg:gem/rbs#lib/rbs/environment_loader.rb:27
 RBS::EnvironmentLoader::DEFAULT_CORE_ROOT = T.let(T.unsafe(nil), Pathname)
 
 # pkg:gem/rbs#lib/rbs/environment_loader.rb:17
@@ -3887,51 +4519,51 @@ end
 module RBS::FileFinder
   class << self
     # pkg:gem/rbs#lib/rbs/file_finder.rb:7
-    def each_file(path, skip_hidden:, immediate: T.unsafe(nil), &block); end
+    def each_file(path, skip_hidden:, immediate: T.unsafe(nil), extension: T.unsafe(nil), &block); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:407
+# pkg:gem/rbs#lib/rbs/errors.rb:409
 class RBS::GenericParameterMismatchError < ::RBS::LoadingError
-  # pkg:gem/rbs#lib/rbs/errors.rb:411
+  # pkg:gem/rbs#lib/rbs/errors.rb:413
   def initialize(name:, decl:, location: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:409
+  # pkg:gem/rbs#lib/rbs/errors.rb:411
   def decl; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:408
+  # pkg:gem/rbs#lib/rbs/errors.rb:410
   def name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:574
+# pkg:gem/rbs#lib/rbs/errors.rb:576
 class RBS::InconsistentClassModuleAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:579
+  # pkg:gem/rbs#lib/rbs/errors.rb:581
   def initialize(entry); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:577
+  # pkg:gem/rbs#lib/rbs/errors.rb:579
   def alias_entry; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:593
+  # pkg:gem/rbs#lib/rbs/errors.rb:595
   def location; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:187
+# pkg:gem/rbs#lib/rbs/errors.rb:182
 class RBS::InheritModuleError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:192
+  # pkg:gem/rbs#lib/rbs/errors.rb:187
   def initialize(super_decl); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:198
+  # pkg:gem/rbs#lib/rbs/errors.rb:193
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:190
+  # pkg:gem/rbs#lib/rbs/errors.rb:185
   def super_decl; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:202
+    # pkg:gem/rbs#lib/rbs/errors.rb:197
     def check!(super_decl, env:); end
   end
 end
@@ -4153,78 +4785,78 @@ class RBS::InlineParser::Result
   def type_fingerprint; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:341
+# pkg:gem/rbs#lib/rbs/errors.rb:343
 class RBS::InstanceVariableDuplicationError < ::RBS::VariableDuplicationError
-  # pkg:gem/rbs#lib/rbs/errors.rb:342
+  # pkg:gem/rbs#lib/rbs/errors.rb:344
   def kind; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:378
+# pkg:gem/rbs#lib/rbs/errors.rb:380
 class RBS::InvalidOverloadMethodError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:386
+  # pkg:gem/rbs#lib/rbs/errors.rb:388
   def initialize(type_name:, method_name:, kind:, members:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:383
+  # pkg:gem/rbs#lib/rbs/errors.rb:385
   def kind; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:402
+  # pkg:gem/rbs#lib/rbs/errors.rb:404
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:384
+  # pkg:gem/rbs#lib/rbs/errors.rb:386
   def members; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:382
+  # pkg:gem/rbs#lib/rbs/errors.rb:384
   def method_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:381
+  # pkg:gem/rbs#lib/rbs/errors.rb:383
   def type_name; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:67
+# pkg:gem/rbs#lib/rbs/errors.rb:62
 class RBS::InvalidTypeApplicationError < ::RBS::DefinitionError
-  # pkg:gem/rbs#lib/rbs/errors.rb:74
+  # pkg:gem/rbs#lib/rbs/errors.rb:69
   def initialize(type_name:, args:, params:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:69
+  # pkg:gem/rbs#lib/rbs/errors.rb:64
   def args; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:72
+  # pkg:gem/rbs#lib/rbs/errors.rb:67
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:70
+  # pkg:gem/rbs#lib/rbs/errors.rb:65
   def params; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:68
+  # pkg:gem/rbs#lib/rbs/errors.rb:63
   def type_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:71
+  # pkg:gem/rbs#lib/rbs/errors.rb:66
   def type_params; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:83
+    # pkg:gem/rbs#lib/rbs/errors.rb:78
     def check!(type_name:, args:, params:, location:); end
 
-    # pkg:gem/rbs#lib/rbs/errors.rb:92
+    # pkg:gem/rbs#lib/rbs/errors.rb:87
     def check2!(env:, type_name:, args:, location:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:432
+# pkg:gem/rbs#lib/rbs/errors.rb:434
 class RBS::InvalidVarianceAnnotationError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:439
+  # pkg:gem/rbs#lib/rbs/errors.rb:441
   def initialize(type_name:, param:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:437
+  # pkg:gem/rbs#lib/rbs/errors.rb:439
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:436
+  # pkg:gem/rbs#lib/rbs/errors.rb:438
   def param; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:435
+  # pkg:gem/rbs#lib/rbs/errors.rb:437
   def type_name; end
 end
 
@@ -4237,36 +4869,36 @@ class RBS::LoadingError < ::RBS::BaseError; end
 # JRuby loads this instead, before rbs/location_aux.rb layers the public API on
 # top, so RBS::Location behaves identically without the native extension.
 #
-# pkg:gem/rbs#lib/rbs.rb:82
+# pkg:gem/rbs#lib/rbs.rb:84
 class RBS::Location
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def initialize(_arg0, _arg1, _arg2); end
 
   # pkg:gem/rbs#lib/rbs/location_aux.rb:79
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def [](_arg0); end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _add_optional_child(_arg0, _arg1, _arg2); end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _add_optional_no_child(_arg0); end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _add_required_child(_arg0, _arg1, _arg2); end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _end_pos; end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _optional_keys; end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _required_keys; end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def _start_pos; end
 
   # pkg:gem/rbs#lib/rbs/location_aux.rb:110
@@ -4278,7 +4910,7 @@ class RBS::Location
   # pkg:gem/rbs#lib/rbs/location_aux.rb:27
   def aref(_arg0); end
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def buffer; end
 
   # pkg:gem/rbs#lib/rbs/location_aux.rb:118
@@ -4346,7 +4978,7 @@ class RBS::Location
 
   private
 
-  # pkg:gem/rbs#lib/rbs.rb:82
+  # pkg:gem/rbs#lib/rbs.rb:84
   def initialize_copy(_arg0); end
 
   class << self
@@ -4469,32 +5101,32 @@ class RBS::MethodType
   def with_nonreturn_void?; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:468
+# pkg:gem/rbs#lib/rbs/errors.rb:470
 class RBS::MixinClassError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:474
+  # pkg:gem/rbs#lib/rbs/errors.rb:476
   def initialize(type_name:, member:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:481
+  # pkg:gem/rbs#lib/rbs/errors.rb:483
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:472
+  # pkg:gem/rbs#lib/rbs/errors.rb:474
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:471
+  # pkg:gem/rbs#lib/rbs/errors.rb:473
   def type_name; end
 
   private
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:502
+  # pkg:gem/rbs#lib/rbs/errors.rb:504
   def member_name(member); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:513
+  # pkg:gem/rbs#lib/rbs/errors.rb:515
   def mixin_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:485
+    # pkg:gem/rbs#lib/rbs/errors.rb:487
     def check!(type_name:, env:, member:); end
   end
 end
@@ -4575,94 +5207,94 @@ end
 # pkg:gem/rbs#lib/rbs/namespace.rb:18
 module RBS::Namespace::INTERN_LEAF; end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:229
+# pkg:gem/rbs#lib/rbs/errors.rb:231
 class RBS::NoMixinFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:235
+  # pkg:gem/rbs#lib/rbs/errors.rb:237
   def initialize(type_name:, member:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:242
+  # pkg:gem/rbs#lib/rbs/errors.rb:244
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:233
+  # pkg:gem/rbs#lib/rbs/errors.rb:235
   def member; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:232
+  # pkg:gem/rbs#lib/rbs/errors.rb:234
   def type_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:246
+    # pkg:gem/rbs#lib/rbs/errors.rb:248
     def check!(type_name, env:, member:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:210
+# pkg:gem/rbs#lib/rbs/errors.rb:205
 class RBS::NoSelfTypeFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:216
+  # pkg:gem/rbs#lib/rbs/errors.rb:211
   def initialize(type_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:214
+  # pkg:gem/rbs#lib/rbs/errors.rb:209
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:213
+  # pkg:gem/rbs#lib/rbs/errors.rb:208
   def type_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:223
+    # pkg:gem/rbs#lib/rbs/errors.rb:218
     def check!(self_type, env:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:167
+# pkg:gem/rbs#lib/rbs/errors.rb:162
 class RBS::NoSuperclassFoundError < ::RBS::DefinitionError
-  # pkg:gem/rbs#lib/rbs/errors.rb:171
+  # pkg:gem/rbs#lib/rbs/errors.rb:166
   def initialize(type_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:169
+  # pkg:gem/rbs#lib/rbs/errors.rb:164
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:168
+  # pkg:gem/rbs#lib/rbs/errors.rb:163
   def type_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:178
+    # pkg:gem/rbs#lib/rbs/errors.rb:173
     def check!(type_name, env:, location:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:148
+# pkg:gem/rbs#lib/rbs/errors.rb:143
 class RBS::NoTypeFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:154
+  # pkg:gem/rbs#lib/rbs/errors.rb:149
   def initialize(type_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:152
+  # pkg:gem/rbs#lib/rbs/errors.rb:147
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:151
+  # pkg:gem/rbs#lib/rbs/errors.rb:146
   def type_name; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:161
+    # pkg:gem/rbs#lib/rbs/errors.rb:156
     def check!(type_name, env:, location:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:545
+# pkg:gem/rbs#lib/rbs/errors.rb:547
 class RBS::NonregularTypeAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:551
+  # pkg:gem/rbs#lib/rbs/errors.rb:553
   def initialize(diagnostic:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:548
+  # pkg:gem/rbs#lib/rbs/errors.rb:550
   def diagnostic; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:549
+  # pkg:gem/rbs#lib/rbs/errors.rb:551
   def location; end
 end
 
@@ -4673,37 +5305,37 @@ end
 # AST with RBS::WASM::Deserializer. rbs/parser_aux.rb layers the public
 # RBS::Parser API on top, exactly as it does for the C extension.
 #
-# pkg:gem/rbs#lib/rbs.rb:82
+# pkg:gem/rbs#lib/rbs.rb:84
 class RBS::Parser
   class << self
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _lex(_arg0, _arg1); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_inline_leading_annotation(_arg0, _arg1, _arg2, _arg3); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_inline_trailing_annotation(_arg0, _arg1, _arg2, _arg3); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_method_type(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_method_type_to_bytes(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_signature(_arg0, _arg1, _arg2, _arg3); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_signature_to_bytes(_arg0, _arg1, _arg2, _arg3); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_type(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5, _arg6, _arg7); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_type_params(_arg0, _arg1, _arg2, _arg3); end
 
-    # pkg:gem/rbs#lib/rbs.rb:82
+    # pkg:gem/rbs#lib/rbs.rb:84
     def _parse_type_to_bytes(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5, _arg6, _arg7); end
 
     # pkg:gem/rbs#lib/rbs/parser_aux.rb:79
@@ -4771,20 +5403,20 @@ class RBS::Parser::Token
   def value; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:51
+# pkg:gem/rbs#lib/rbs/errors.rb:46
 class RBS::ParsingError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:58
+  # pkg:gem/rbs#lib/rbs/errors.rb:53
   def initialize(location, error_message, token_type); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:55
+  # pkg:gem/rbs#lib/rbs/errors.rb:50
   def error_message; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:54
+  # pkg:gem/rbs#lib/rbs/errors.rb:49
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:56
+  # pkg:gem/rbs#lib/rbs/errors.rb:51
   def token_type; end
 end
 
@@ -5172,24 +5804,24 @@ class RBS::Prototype::Runtime
   def each_mixined_module_one(type_name, mod); end
 end
 
-# pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:213
+# pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:204
 class RBS::Prototype::Runtime::DataGenerator < ::RBS::Prototype::Runtime::ValueObjectBase
   private
 
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:228
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:219
   def add_decl_members(decl); end
 
   # def self.new: (untyped foo, untyped bar) -> instance
   #             | (foo: untyped, bar: untyped) -> instance
   #
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:236
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:227
   def build_s_new; end
 
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:224
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:215
   def build_super_class; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:214
+    # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:205
     def generatable?(target); end
   end
 end
@@ -5231,27 +5863,27 @@ end
 class RBS::Prototype::Runtime::StructGenerator < ::RBS::Prototype::Runtime::ValueObjectBase
   private
 
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:108
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:106
   def add_decl_members(decl); end
 
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:165
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:158
   def build_overload_for_keyword_arguments; end
 
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:151
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:144
   def build_overload_for_positional_arguments; end
 
   # def self.keyword_init?: () -> bool?
   #
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:180
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:173
   def build_s_keyword_init_p; end
 
   # def self.new: (?untyped foo, ?untyped bar) -> instance
   #             | (?foo: untyped, ?bar: untyped) -> instance
   #
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:117
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:115
   def build_s_new; end
 
-  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:104
+  # pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:102
   def build_super_class; end
 
   class << self
@@ -5259,9 +5891,6 @@ class RBS::Prototype::Runtime::StructGenerator < ::RBS::Prototype::Runtime::Valu
     def generatable?(target); end
   end
 end
-
-# pkg:gem/rbs#lib/rbs/prototype/runtime/value_object_generator.rb:102
-RBS::Prototype::Runtime::StructGenerator::CAN_CALL_KEYWORD_INIT_P = T.let(T.unsafe(nil), TrueClass)
 
 # pkg:gem/rbs#lib/rbs/prototype/runtime.rb:10
 class RBS::Prototype::Runtime::Todo
@@ -5310,116 +5939,54 @@ class RBS::Prototype::Runtime::ValueObjectBase
   def build_s_members; end
 end
 
-# pkg:gem/rbs#lib/rdoc_plugin/parser.rb:6
-module RBS::RDocPlugin; end
-
-# pkg:gem/rbs#lib/rdoc_plugin/parser.rb:7
-class RBS::RDocPlugin::Parser
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:11
-  def initialize(top_level, content); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:9
-  def content; end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:9
-  def content=(_arg0); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:99
-  def parse_attr_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:58
-  def parse_class_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:72
-  def parse_constant_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:130
-  def parse_extend_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:114
-  def parse_include_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:29
-  def parse_member(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:93
-  def parse_method_alias_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:78
-  def parse_method_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:65
-  def parse_module_decl(decl:, context:, outer_name: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:16
-  def scan; end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:9
-  def top_level; end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:9
-  def top_level=(_arg0); end
-
-  private
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:154
-  def comment_string(with_comment); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:148
-  def construct_comment(context:, comment:); end
-
-  # pkg:gem/rbs#lib/rdoc_plugin/parser.rb:159
-  def fully_qualified_name(outer_name:, decl:); end
-end
-
-# pkg:gem/rbs#lib/rbs/errors.rb:448
+# pkg:gem/rbs#lib/rbs/errors.rb:450
 class RBS::RecursiveAliasDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:454
+  # pkg:gem/rbs#lib/rbs/errors.rb:456
   def initialize(type:, defs:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:452
+  # pkg:gem/rbs#lib/rbs/errors.rb:454
   def defs; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:461
+  # pkg:gem/rbs#lib/rbs/errors.rb:463
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:451
+  # pkg:gem/rbs#lib/rbs/errors.rb:453
   def type; end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:110
+# pkg:gem/rbs#lib/rbs/errors.rb:105
 class RBS::RecursiveAncestorError < ::RBS::DefinitionError
-  # pkg:gem/rbs#lib/rbs/errors.rb:114
+  # pkg:gem/rbs#lib/rbs/errors.rb:109
   def initialize(ancestors:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:111
+  # pkg:gem/rbs#lib/rbs/errors.rb:106
   def ancestors; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:112
+  # pkg:gem/rbs#lib/rbs/errors.rb:107
   def location; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:134
+    # pkg:gem/rbs#lib/rbs/errors.rb:129
     def check!(self_ancestor, ancestors:, location:); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:527
+# pkg:gem/rbs#lib/rbs/errors.rb:529
 class RBS::RecursiveTypeAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:533
+  # pkg:gem/rbs#lib/rbs/errors.rb:535
   def initialize(alias_names:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:530
+  # pkg:gem/rbs#lib/rbs/errors.rb:532
   def alias_names; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:531
+  # pkg:gem/rbs#lib/rbs/errors.rb:533
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:540
+  # pkg:gem/rbs#lib/rbs/errors.rb:542
   def name; end
 end
 
@@ -5531,47 +6098,80 @@ module RBS::Resolver; end
 
 # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:5
 class RBS::Resolver::ConstantResolver
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:88
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:121
   def initialize(builder:); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:85
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:213
+  def base_constants; end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:118
   def builder; end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:86
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:119
   def child_constants_cache; end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:112
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:146
   def children(module_name); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:100
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:134
   def constants(context); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:178
-  def constants_from_ancestors(module_name, constants:); end
-
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:163
-  def constants_from_context(context, constants:); end
-
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:201
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:254
   def constants_itself(context, constants:); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:86
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:138
+  def context_constants(context); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:119
   def context_constants_cache; end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:138
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:222
+  def inherited_constants(module_name); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:119
+  def inherited_constants_cache; end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:197
+  def lexical_constants(context); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:172
   def load_child_constants(name); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:122
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:156
   def load_context_constants(context); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:95
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:129
   def resolve(name, context:); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:108
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:142
   def resolve_child(module_name, name); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:85
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:118
   def table; end
+end
+
+# pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:85
+class RBS::Resolver::ConstantResolver::ContextConstants
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:88
+  def initialize(own:, lexical:, inherited:, base:); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:95
+  def [](name); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:86
+  def base; end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:86
+  def inherited; end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:86
+  def lexical; end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:86
+  def own; end
+
+  # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:107
+  def to_h; end
 end
 
 # pkg:gem/rbs#lib/rbs/resolver/constant_resolver.rb:6
@@ -5606,8 +6206,8 @@ class RBS::Resolver::TypeNameResolver
   # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:10
   def initialize(all_names, aliases); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:80
-  def aliased_name?(type_name); end
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:110
+  def aliased_name?(type_name, names); end
 
   # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:8
   def aliases; end
@@ -5618,26 +6218,32 @@ class RBS::Resolver::TypeNameResolver
   # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:7
   def cache; end
 
-  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:74
-  def has_type_name?(full_name); end
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:102
+  def has_type_name?(full_name, names); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:119
-  def normalize_namespace(type_name, rhs, context, visited); end
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:151
+  def normalize_namespace(type_name, rhs, context, visited, names); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:37
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:45
   def resolve(type_name, context:); end
 
-  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:102
-  def resolve_head_namespace(head, context); end
-
-  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:60
-  def resolve_namespace(type_name, context:); end
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:61
+  def resolve0(type_name, context); end
 
   # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:134
-  def resolve_namespace0(type_name, context, visited); end
+  def resolve_head_namespace(head, context, names); end
 
   # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:86
-  def resolve_type_name(type_name, context); end
+  def resolve_namespace(type_name, context:); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:166
+  def resolve_namespace0(type_name, context, visited, names); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:118
+  def resolve_type_name(type_name, context, names); end
+
+  # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:53
+  def resolve_with_dependencies(type_name, context:); end
 
   # pkg:gem/rbs#lib/rbs/resolver/type_name_resolver.rb:32
   def try_cache(type_name, context); end
@@ -5668,12 +6274,12 @@ class RBS::Rewriter
   # pkg:gem/rbs#lib/rbs/rewriter.rb:14
   def rewrite(location, string); end
 
-  # pkg:gem/rbs#lib/rbs/rewriter.rb:51
+  # pkg:gem/rbs#lib/rbs/rewriter.rb:53
   def string; end
 
   private
 
-  # pkg:gem/rbs#lib/rbs/rewriter.rb:63
+  # pkg:gem/rbs#lib/rbs/rewriter.rb:65
   def format_comment(content, indent); end
 end
 
@@ -5727,22 +6333,28 @@ end
 
 # pkg:gem/rbs#lib/rbs/substitution.rb:4
 class RBS::Substitution
-  # pkg:gem/rbs#lib/rbs/substitution.rb:12
+  # pkg:gem/rbs#lib/rbs/substitution.rb:13
   def initialize; end
 
-  # pkg:gem/rbs#lib/rbs/substitution.rb:66
+  # pkg:gem/rbs#lib/rbs/substitution.rb:75
   def +(other); end
 
-  # pkg:gem/rbs#lib/rbs/substitution.rb:53
+  # pkg:gem/rbs#lib/rbs/substitution.rb:61
   def [](ty); end
 
-  # pkg:gem/rbs#lib/rbs/substitution.rb:16
+  # pkg:gem/rbs#lib/rbs/substitution.rb:17
   def add(from:, to:); end
 
-  # pkg:gem/rbs#lib/rbs/substitution.rb:37
+  # pkg:gem/rbs#lib/rbs/substitution.rb:39
   def apply(ty); end
 
-  # pkg:gem/rbs#lib/rbs/substitution.rb:8
+  # pkg:gem/rbs#lib/rbs/substitution.rb:7
+  def class_type; end
+
+  # pkg:gem/rbs#lib/rbs/substitution.rb:7
+  def class_type=(_arg0); end
+
+  # pkg:gem/rbs#lib/rbs/substitution.rb:9
   def empty?; end
 
   # pkg:gem/rbs#lib/rbs/substitution.rb:6
@@ -5754,12 +6366,12 @@ class RBS::Substitution
   # pkg:gem/rbs#lib/rbs/substitution.rb:5
   def mapping; end
 
-  # pkg:gem/rbs#lib/rbs/substitution.rb:55
+  # pkg:gem/rbs#lib/rbs/substitution.rb:63
   def without(*vars); end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/substitution.rb:20
-    def build(variables, types, instance_type: T.unsafe(nil), &block); end
+    # pkg:gem/rbs#lib/rbs/substitution.rb:21
+    def build(variables, types, instance_type: T.unsafe(nil), class_type: T.unsafe(nil), &block); end
   end
 end
 
@@ -5810,15 +6422,15 @@ class RBS::Subtractor
   def update_decl(decl, members:); end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:367
+# pkg:gem/rbs#lib/rbs/errors.rb:369
 class RBS::SuperclassMismatchError < ::RBS::DefinitionError
-  # pkg:gem/rbs#lib/rbs/errors.rb:371
+  # pkg:gem/rbs#lib/rbs/errors.rb:373
   def initialize(name:, entry:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:369
+  # pkg:gem/rbs#lib/rbs/errors.rb:371
   def entry; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:368
+  # pkg:gem/rbs#lib/rbs/errors.rb:370
   def name; end
 end
 
@@ -5998,21 +6610,21 @@ class RBS::TypeName
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:614
+# pkg:gem/rbs#lib/rbs/errors.rb:616
 class RBS::TypeParamDefaultReferenceError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:620
+  # pkg:gem/rbs#lib/rbs/errors.rb:622
   def initialize(type_param, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:618
+  # pkg:gem/rbs#lib/rbs/errors.rb:620
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:617
+  # pkg:gem/rbs#lib/rbs/errors.rb:619
   def type_param; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/errors.rb:626
+    # pkg:gem/rbs#lib/rbs/errors.rb:628
     def check!(type_params); end
   end
 end
@@ -6020,62 +6632,62 @@ end
 # pkg:gem/rbs#lib/rbs/types.rb:4
 module RBS::Types; end
 
-# pkg:gem/rbs#lib/rbs/types.rb:410
+# pkg:gem/rbs#lib/rbs/types.rb:414
 class RBS::Types::Alias
   include ::RBS::Types::Application
 
-  # pkg:gem/rbs#lib/rbs/types.rb:415
+  # pkg:gem/rbs#lib/rbs/types.rb:419
   def initialize(name:, args:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:411
+  # pkg:gem/rbs#lib/rbs/types.rb:415
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:439
+  # pkg:gem/rbs#lib/rbs/types.rb:443
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:431
+  # pkg:gem/rbs#lib/rbs/types.rb:435
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:425
+  # pkg:gem/rbs#lib/rbs/types.rb:429
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:421
+  # pkg:gem/rbs#lib/rbs/types.rb:425
   def to_json(state = T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:202
+# pkg:gem/rbs#lib/rbs/types.rb:206
 module RBS::Types::Application
-  # pkg:gem/rbs#lib/rbs/types.rb:206
+  # pkg:gem/rbs#lib/rbs/types.rb:210
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:204
+  # pkg:gem/rbs#lib/rbs/types.rb:208
   def args; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:232
+  # pkg:gem/rbs#lib/rbs/types.rb:236
   def each_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:210
+  # pkg:gem/rbs#lib/rbs/types.rb:214
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:216
+  # pkg:gem/rbs#lib/rbs/types.rb:220
   def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:244
+  # pkg:gem/rbs#lib/rbs/types.rb:248
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:240
+  # pkg:gem/rbs#lib/rbs/types.rb:244
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:212
+  # pkg:gem/rbs#lib/rbs/types.rb:216
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:203
+  # pkg:gem/rbs#lib/rbs/types.rb:207
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:224
+  # pkg:gem/rbs#lib/rbs/types.rb:228
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:248
+  # pkg:gem/rbs#lib/rbs/types.rb:252
   def with_nonreturn_void?; end
 end
 
@@ -6136,7 +6748,10 @@ class RBS::Types::Bases::Bool < ::RBS::Types::Bases::Base; end
 class RBS::Types::Bases::Bottom < ::RBS::Types::Bases::Base; end
 
 # pkg:gem/rbs#lib/rbs/types.rb:130
-class RBS::Types::Bases::Class < ::RBS::Types::Bases::Base; end
+class RBS::Types::Bases::Class < ::RBS::Types::Bases::Base
+  # pkg:gem/rbs#lib/rbs/types.rb:131
+  def sub(s); end
+end
 
 # pkg:gem/rbs#lib/rbs/types.rb:125
 class RBS::Types::Bases::Instance < ::RBS::Types::Bases::Base
@@ -6156,91 +6771,97 @@ class RBS::Types::Bases::Top < ::RBS::Types::Bases::Base; end
 # pkg:gem/rbs#lib/rbs/types.rb:108
 class RBS::Types::Bases::Void < ::RBS::Types::Bases::Base; end
 
-# pkg:gem/rbs#lib/rbs/types.rb:1390
+# pkg:gem/rbs#lib/rbs/types.rb:1394
 class RBS::Types::Block
-  # pkg:gem/rbs#lib/rbs/types.rb:1396
+  # pkg:gem/rbs#lib/rbs/types.rb:1400
   def initialize(type:, required:, location: T.unsafe(nil), self_type: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1403
+  # pkg:gem/rbs#lib/rbs/types.rb:1407
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1394
+  # pkg:gem/rbs#lib/rbs/types.rb:1414
+  def eql?(other); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1416
+  def hash; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1398
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1428
+  # pkg:gem/rbs#lib/rbs/types.rb:1438
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1392
+  # pkg:gem/rbs#lib/rbs/types.rb:1396
   def required; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1393
+  # pkg:gem/rbs#lib/rbs/types.rb:1397
   def self_type; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1418
+  # pkg:gem/rbs#lib/rbs/types.rb:1428
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1410
+  # pkg:gem/rbs#lib/rbs/types.rb:1420
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1391
+  # pkg:gem/rbs#lib/rbs/types.rb:1395
   def type; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:366
+# pkg:gem/rbs#lib/rbs/types.rb:370
 class RBS::Types::ClassInstance
   include ::RBS::Types::Application
 
-  # pkg:gem/rbs#lib/rbs/types.rb:371
+  # pkg:gem/rbs#lib/rbs/types.rb:375
   def initialize(name:, args:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:367
+  # pkg:gem/rbs#lib/rbs/types.rb:371
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:397
+  # pkg:gem/rbs#lib/rbs/types.rb:401
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:389
+  # pkg:gem/rbs#lib/rbs/types.rb:393
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:381
+  # pkg:gem/rbs#lib/rbs/types.rb:385
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:377
+  # pkg:gem/rbs#lib/rbs/types.rb:381
   def to_json(state = T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:260
+# pkg:gem/rbs#lib/rbs/types.rb:264
 class RBS::Types::ClassSingleton
   include ::RBS::Types::Application
 
-  # pkg:gem/rbs#lib/rbs/types.rb:265
+  # pkg:gem/rbs#lib/rbs/types.rb:269
   def initialize(name:, location:, args: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:271
+  # pkg:gem/rbs#lib/rbs/types.rb:275
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:275
+  # pkg:gem/rbs#lib/rbs/types.rb:279
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:277
+  # pkg:gem/rbs#lib/rbs/types.rb:281
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:261
+  # pkg:gem/rbs#lib/rbs/types.rb:265
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:309
+  # pkg:gem/rbs#lib/rbs/types.rb:313
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:301
+  # pkg:gem/rbs#lib/rbs/types.rb:305
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:281
+  # pkg:gem/rbs#lib/rbs/types.rb:285
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:289
+  # pkg:gem/rbs#lib/rbs/types.rb:293
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:293
+  # pkg:gem/rbs#lib/rbs/types.rb:297
   def to_s(level = T.unsafe(nil)); end
 end
 
@@ -6253,294 +6874,294 @@ module RBS::Types::EmptyEachType
   def map_type(&block); end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:915
+# pkg:gem/rbs#lib/rbs/types.rb:919
 class RBS::Types::Function
-  # pkg:gem/rbs#lib/rbs/types.rb:999
+  # pkg:gem/rbs#lib/rbs/types.rb:1003
   def initialize(required_positionals:, optional_positionals:, rest_positionals:, trailing_positionals:, required_keywords:, optional_keywords:, rest_keywords:, return_type:, forwarding: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1011
+  # pkg:gem/rbs#lib/rbs/types.rb:1015
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1085
+  # pkg:gem/rbs#lib/rbs/types.rb:1089
   def amap(array, &block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1234
+  # pkg:gem/rbs#lib/rbs/types.rb:1238
   def drop_head; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1251
+  # pkg:gem/rbs#lib/rbs/types.rb:1255
   def drop_tail; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1122
+  # pkg:gem/rbs#lib/rbs/types.rb:1126
   def each_param(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1107
+  # pkg:gem/rbs#lib/rbs/types.rb:1111
   def each_type; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1199
+  # pkg:gem/rbs#lib/rbs/types.rb:1203
   def empty?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1024
+  # pkg:gem/rbs#lib/rbs/types.rb:1028
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:996
+  # pkg:gem/rbs#lib/rbs/types.rb:1000
   def forwarding; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1226
+  # pkg:gem/rbs#lib/rbs/types.rb:1230
   def forwarding?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1039
+  # pkg:gem/rbs#lib/rbs/types.rb:1043
   def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1276
+  # pkg:gem/rbs#lib/rbs/types.rb:1280
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1264
+  # pkg:gem/rbs#lib/rbs/types.rb:1268
   def has_keyword?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1272
+  # pkg:gem/rbs#lib/rbs/types.rb:1276
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1026
+  # pkg:gem/rbs#lib/rbs/types.rb:1030
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1093
+  # pkg:gem/rbs#lib/rbs/types.rb:1097
   def hmapv(hash, &block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1067
+  # pkg:gem/rbs#lib/rbs/types.rb:1071
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1101
+  # pkg:gem/rbs#lib/rbs/types.rb:1105
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:994
+  # pkg:gem/rbs#lib/rbs/types.rb:998
   def optional_keywords; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:990
+  # pkg:gem/rbs#lib/rbs/types.rb:994
   def optional_positionals; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1210
+  # pkg:gem/rbs#lib/rbs/types.rb:1214
   def param_to_s; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:993
+  # pkg:gem/rbs#lib/rbs/types.rb:997
   def required_keywords; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:989
+  # pkg:gem/rbs#lib/rbs/types.rb:993
   def required_positionals; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:995
+  # pkg:gem/rbs#lib/rbs/types.rb:999
   def rest_keywords; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:991
+  # pkg:gem/rbs#lib/rbs/types.rb:995
   def rest_positionals; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1230
+  # pkg:gem/rbs#lib/rbs/types.rb:1234
   def return_to_s; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:997
+  # pkg:gem/rbs#lib/rbs/types.rb:1001
   def return_type; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1150
+  # pkg:gem/rbs#lib/rbs/types.rb:1154
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1136
+  # pkg:gem/rbs#lib/rbs/types.rb:1140
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:992
+  # pkg:gem/rbs#lib/rbs/types.rb:996
   def trailing_positionals; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1184
+  # pkg:gem/rbs#lib/rbs/types.rb:1188
   def update(required_positionals: T.unsafe(nil), optional_positionals: T.unsafe(nil), rest_positionals: T.unsafe(nil), trailing_positionals: T.unsafe(nil), required_keywords: T.unsafe(nil), optional_keywords: T.unsafe(nil), rest_keywords: T.unsafe(nil), forwarding: T.unsafe(nil), return_type: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1280
+  # pkg:gem/rbs#lib/rbs/types.rb:1284
   def with_nonreturn_void?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1170
+  # pkg:gem/rbs#lib/rbs/types.rb:1174
   def with_return_type(type); end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/types.rb:1156
+    # pkg:gem/rbs#lib/rbs/types.rb:1160
     def empty(return_type); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:962
+# pkg:gem/rbs#lib/rbs/types.rb:966
 class RBS::Types::Function::ForwardingParam
-  # pkg:gem/rbs#lib/rbs/types.rb:965
+  # pkg:gem/rbs#lib/rbs/types.rb:969
   def initialize(location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:969
+  # pkg:gem/rbs#lib/rbs/types.rb:973
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:973
+  # pkg:gem/rbs#lib/rbs/types.rb:977
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:975
+  # pkg:gem/rbs#lib/rbs/types.rb:979
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:963
+  # pkg:gem/rbs#lib/rbs/types.rb:967
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:979
+  # pkg:gem/rbs#lib/rbs/types.rb:983
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:984
+  # pkg:gem/rbs#lib/rbs/types.rb:988
   def to_s; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:916
+# pkg:gem/rbs#lib/rbs/types.rb:920
 class RBS::Types::Function::Param
-  # pkg:gem/rbs#lib/rbs/types.rb:921
+  # pkg:gem/rbs#lib/rbs/types.rb:925
   def initialize(type:, name:, location: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:927
+  # pkg:gem/rbs#lib/rbs/types.rb:931
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:931
+  # pkg:gem/rbs#lib/rbs/types.rb:935
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:933
+  # pkg:gem/rbs#lib/rbs/types.rb:937
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:919
+  # pkg:gem/rbs#lib/rbs/types.rb:923
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:937
+  # pkg:gem/rbs#lib/rbs/types.rb:941
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:918
+  # pkg:gem/rbs#lib/rbs/types.rb:922
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:945
+  # pkg:gem/rbs#lib/rbs/types.rb:949
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:949
+  # pkg:gem/rbs#lib/rbs/types.rb:953
   def to_s; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:917
+  # pkg:gem/rbs#lib/rbs/types.rb:921
   def type; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:322
+# pkg:gem/rbs#lib/rbs/types.rb:326
 class RBS::Types::Interface
   include ::RBS::Types::Application
 
-  # pkg:gem/rbs#lib/rbs/types.rb:327
+  # pkg:gem/rbs#lib/rbs/types.rb:331
   def initialize(name:, args:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:323
+  # pkg:gem/rbs#lib/rbs/types.rb:327
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:353
+  # pkg:gem/rbs#lib/rbs/types.rb:357
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:345
+  # pkg:gem/rbs#lib/rbs/types.rb:349
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:337
+  # pkg:gem/rbs#lib/rbs/types.rb:341
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:333
+  # pkg:gem/rbs#lib/rbs/types.rb:337
   def to_json(state = T.unsafe(nil)); end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:832
+# pkg:gem/rbs#lib/rbs/types.rb:836
 class RBS::Types::Intersection
-  # pkg:gem/rbs#lib/rbs/types.rb:836
+  # pkg:gem/rbs#lib/rbs/types.rb:840
   def initialize(types:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:841
+  # pkg:gem/rbs#lib/rbs/types.rb:845
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:879
+  # pkg:gem/rbs#lib/rbs/types.rb:883
   def each_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:845
+  # pkg:gem/rbs#lib/rbs/types.rb:849
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:851
+  # pkg:gem/rbs#lib/rbs/types.rb:855
   def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:906
+  # pkg:gem/rbs#lib/rbs/types.rb:910
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:902
+  # pkg:gem/rbs#lib/rbs/types.rb:906
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:847
+  # pkg:gem/rbs#lib/rbs/types.rb:851
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:834
+  # pkg:gem/rbs#lib/rbs/types.rb:838
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:887
+  # pkg:gem/rbs#lib/rbs/types.rb:891
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:895
+  # pkg:gem/rbs#lib/rbs/types.rb:899
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:863
+  # pkg:gem/rbs#lib/rbs/types.rb:867
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:859
+  # pkg:gem/rbs#lib/rbs/types.rb:863
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:870
+  # pkg:gem/rbs#lib/rbs/types.rb:874
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:833
+  # pkg:gem/rbs#lib/rbs/types.rb:837
   def types; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:910
+  # pkg:gem/rbs#lib/rbs/types.rb:914
   def with_nonreturn_void?; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:1572
+# pkg:gem/rbs#lib/rbs/types.rb:1582
 class RBS::Types::Literal
   include ::RBS::Types::NoFreeVariables
   include ::RBS::Types::NoSubst
   include ::RBS::Types::EmptyEachType
   include ::RBS::Types::NoTypeName
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1576
+  # pkg:gem/rbs#lib/rbs/types.rb:1586
   def initialize(literal:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1581
+  # pkg:gem/rbs#lib/rbs/types.rb:1591
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1585
+  # pkg:gem/rbs#lib/rbs/types.rb:1595
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1608
+  # pkg:gem/rbs#lib/rbs/types.rb:1618
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1604
+  # pkg:gem/rbs#lib/rbs/types.rb:1614
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1587
+  # pkg:gem/rbs#lib/rbs/types.rb:1597
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1573
+  # pkg:gem/rbs#lib/rbs/types.rb:1583
   def literal; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1574
+  # pkg:gem/rbs#lib/rbs/types.rb:1584
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1596
+  # pkg:gem/rbs#lib/rbs/types.rb:1606
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1600
+  # pkg:gem/rbs#lib/rbs/types.rb:1610
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1612
+  # pkg:gem/rbs#lib/rbs/types.rb:1622
   def with_nonreturn_void?; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/types.rb:1632
+    # pkg:gem/rbs#lib/rbs/types.rb:1642
     def unescape_string(string, is_double_quote); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:1616
+# pkg:gem/rbs#lib/rbs/types.rb:1626
 RBS::Types::Literal::TABLE = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/rbs#lib/rbs/types.rb:5
@@ -6558,422 +7179,422 @@ end
 # pkg:gem/rbs#lib/rbs/types.rb:17
 module RBS::Types::NoTypeName
   # pkg:gem/rbs#lib/rbs/types.rb:18
-  def map_type_name(&_arg0); end
+  def map_type_name(&); end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:655
+# pkg:gem/rbs#lib/rbs/types.rb:659
 class RBS::Types::Optional
-  # pkg:gem/rbs#lib/rbs/types.rb:659
+  # pkg:gem/rbs#lib/rbs/types.rb:663
   def initialize(type:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:664
+  # pkg:gem/rbs#lib/rbs/types.rb:668
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:702
+  # pkg:gem/rbs#lib/rbs/types.rb:706
   def each_type; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:668
+  # pkg:gem/rbs#lib/rbs/types.rb:672
   def eql?(other); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:674
-  def free_variables(set = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:732
-  def has_classish_type?; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:728
-  def has_self_type?; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:670
-  def hash; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:657
-  def location; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:717
-  def map_type(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:710
-  def map_type_name(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:682
-  def sub(s); end
 
   # pkg:gem/rbs#lib/rbs/types.rb:678
-  def to_json(state = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:688
-  def to_s(level = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:656
-  def type; end
+  def free_variables(set = T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/types.rb:736
-  def with_nonreturn_void?; end
-end
-
-# pkg:gem/rbs#lib/rbs/types.rb:1449
-class RBS::Types::Proc
-  # pkg:gem/rbs#lib/rbs/types.rb:1455
-  def initialize(location:, type:, block:, self_type: T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1462
-  def ==(other); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1451
-  def block; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1516
-  def each_type(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1466
-  def eql?(other); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1472
-  def free_variables(set = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1555
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1551
+  # pkg:gem/rbs#lib/rbs/types.rb:732
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1468
+  # pkg:gem/rbs#lib/rbs/types.rb:674
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1453
+  # pkg:gem/rbs#lib/rbs/types.rb:661
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1538
+  # pkg:gem/rbs#lib/rbs/types.rb:721
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1529
+  # pkg:gem/rbs#lib/rbs/types.rb:714
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1452
-  def self_type; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1489
+  # pkg:gem/rbs#lib/rbs/types.rb:686
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1479
+  # pkg:gem/rbs#lib/rbs/types.rb:682
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1500
+  # pkg:gem/rbs#lib/rbs/types.rb:692
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1450
+  # pkg:gem/rbs#lib/rbs/types.rb:660
   def type; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1559
+  # pkg:gem/rbs#lib/rbs/types.rb:740
   def with_nonreturn_void?; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:537
-class RBS::Types::Record
-  # pkg:gem/rbs#lib/rbs/types.rb:541
-  def initialize(location:, all_fields: T.unsafe(nil), fields: T.unsafe(nil)); end
+# pkg:gem/rbs#lib/rbs/types.rb:1459
+class RBS::Types::Proc
+  # pkg:gem/rbs#lib/rbs/types.rb:1465
+  def initialize(location:, type:, block:, self_type: T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:565
+  # pkg:gem/rbs#lib/rbs/types.rb:1472
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:538
-  def all_fields; end
+  # pkg:gem/rbs#lib/rbs/types.rb:1461
+  def block; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:615
+  # pkg:gem/rbs#lib/rbs/types.rb:1526
   def each_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:569
+  # pkg:gem/rbs#lib/rbs/types.rb:1476
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:538
-  def fields; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:575
+  # pkg:gem/rbs#lib/rbs/types.rb:1482
   def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:646
+  # pkg:gem/rbs#lib/rbs/types.rb:1565
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:642
+  # pkg:gem/rbs#lib/rbs/types.rb:1561
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:571
+  # pkg:gem/rbs#lib/rbs/types.rb:1478
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:539
+  # pkg:gem/rbs#lib/rbs/types.rb:1463
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:631
+  # pkg:gem/rbs#lib/rbs/types.rb:1548
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:624
+  # pkg:gem/rbs#lib/rbs/types.rb:1539
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:538
-  def optional_fields; end
+  # pkg:gem/rbs#lib/rbs/types.rb:1462
+  def self_type; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:590
+  # pkg:gem/rbs#lib/rbs/types.rb:1499
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:586
+  # pkg:gem/rbs#lib/rbs/types.rb:1489
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:599
+  # pkg:gem/rbs#lib/rbs/types.rb:1510
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:650
+  # pkg:gem/rbs#lib/rbs/types.rb:1460
+  def type; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1569
   def with_nonreturn_void?; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:1437
+# pkg:gem/rbs#lib/rbs/types.rb:541
+class RBS::Types::Record
+  # pkg:gem/rbs#lib/rbs/types.rb:545
+  def initialize(location:, all_fields: T.unsafe(nil), fields: T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:569
+  def ==(other); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:542
+  def all_fields; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:619
+  def each_type(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:573
+  def eql?(other); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:542
+  def fields; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:579
+  def free_variables(set = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:650
+  def has_classish_type?; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:646
+  def has_self_type?; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:575
+  def hash; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:543
+  def location; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:635
+  def map_type(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:628
+  def map_type_name(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:542
+  def optional_fields; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:594
+  def sub(s); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:590
+  def to_json(state = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:603
+  def to_s(level = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:654
+  def with_nonreturn_void?; end
+end
+
+# pkg:gem/rbs#lib/rbs/types.rb:1447
 module RBS::Types::SelfTypeBindingHelper
   private
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1440
+  # pkg:gem/rbs#lib/rbs/types.rb:1450
   def self_type_binding_to_s(t); end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/types.rb:1440
+    # pkg:gem/rbs#lib/rbs/types.rb:1450
     def self_type_binding_to_s(t); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:452
+# pkg:gem/rbs#lib/rbs/types.rb:456
 class RBS::Types::Tuple
-  # pkg:gem/rbs#lib/rbs/types.rb:456
+  # pkg:gem/rbs#lib/rbs/types.rb:460
   def initialize(types:, location:); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:461
-  def ==(other); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:498
-  def each_type(&block); end
 
   # pkg:gem/rbs#lib/rbs/types.rb:465
+  def ==(other); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:502
+  def each_type(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:469
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:471
+  # pkg:gem/rbs#lib/rbs/types.rb:475
   def free_variables(set = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:528
-  def has_classish_type?; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:524
-  def has_self_type?; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:467
-  def hash; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:454
-  def location; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:513
-  def map_type(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:506
-  def map_type_name(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:483
-  def sub(s); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:479
-  def to_json(state = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:490
-  def to_s(level = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:453
-  def types; end
 
   # pkg:gem/rbs#lib/rbs/types.rb:532
-  def with_nonreturn_void?; end
-end
-
-# pkg:gem/rbs#lib/rbs/types.rb:741
-class RBS::Types::Union
-  # pkg:gem/rbs#lib/rbs/types.rb:745
-  def initialize(types:, location:); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:750
-  def ==(other); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:796
-  def each_type(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:754
-  def eql?(other); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:760
-  def free_variables(set = T.unsafe(nil)); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:823
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:819
+  # pkg:gem/rbs#lib/rbs/types.rb:528
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:756
+  # pkg:gem/rbs#lib/rbs/types.rb:471
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:743
+  # pkg:gem/rbs#lib/rbs/types.rb:458
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:804
+  # pkg:gem/rbs#lib/rbs/types.rb:517
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:812
+  # pkg:gem/rbs#lib/rbs/types.rb:510
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:772
+  # pkg:gem/rbs#lib/rbs/types.rb:487
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:768
+  # pkg:gem/rbs#lib/rbs/types.rb:483
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:779
+  # pkg:gem/rbs#lib/rbs/types.rb:494
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:742
+  # pkg:gem/rbs#lib/rbs/types.rb:457
   def types; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:827
+  # pkg:gem/rbs#lib/rbs/types.rb:536
   def with_nonreturn_void?; end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:1293
-class RBS::Types::UntypedFunction
-  # pkg:gem/rbs#lib/rbs/types.rb:1296
-  def initialize(return_type:); end
+# pkg:gem/rbs#lib/rbs/types.rb:745
+class RBS::Types::Union
+  # pkg:gem/rbs#lib/rbs/types.rb:749
+  def initialize(types:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1378
+  # pkg:gem/rbs#lib/rbs/types.rb:754
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1326
-  def each_param(&block); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1318
+  # pkg:gem/rbs#lib/rbs/types.rb:800
   def each_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1354
-  def empty?; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1382
+  # pkg:gem/rbs#lib/rbs/types.rb:758
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1300
-  def free_variables(acc = T.unsafe(nil)); end
+  # pkg:gem/rbs#lib/rbs/types.rb:764
+  def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1362
+  # pkg:gem/rbs#lib/rbs/types.rb:827
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1358
+  # pkg:gem/rbs#lib/rbs/types.rb:823
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1384
+  # pkg:gem/rbs#lib/rbs/types.rb:760
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1304
+  # pkg:gem/rbs#lib/rbs/types.rb:747
+  def location; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:808
   def map_type(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1312
+  # pkg:gem/rbs#lib/rbs/types.rb:816
   def map_type_name(&block); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1370
-  def param_to_s; end
+  # pkg:gem/rbs#lib/rbs/types.rb:776
+  def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1374
-  def return_to_s; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1294
-  def return_type; end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1340
-  def sub(subst); end
-
-  # pkg:gem/rbs#lib/rbs/types.rb:1334
+  # pkg:gem/rbs#lib/rbs/types.rb:772
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1350
-  def update(return_type: T.unsafe(nil)); end
+  # pkg:gem/rbs#lib/rbs/types.rb:783
+  def to_s(level = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:746
+  def types; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:831
+  def with_nonreturn_void?; end
+end
+
+# pkg:gem/rbs#lib/rbs/types.rb:1297
+class RBS::Types::UntypedFunction
+  # pkg:gem/rbs#lib/rbs/types.rb:1300
+  def initialize(return_type:); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1382
+  def ==(other); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1330
+  def each_param(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1322
+  def each_type(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1358
+  def empty?; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1386
+  def eql?(other); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1304
+  def free_variables(acc = T.unsafe(nil)); end
 
   # pkg:gem/rbs#lib/rbs/types.rb:1366
+  def has_classish_type?; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1362
+  def has_self_type?; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1388
+  def hash; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1308
+  def map_type(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1316
+  def map_type_name(&block); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1374
+  def param_to_s; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1378
+  def return_to_s; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1298
+  def return_type; end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1344
+  def sub(subst); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1338
+  def to_json(state = T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1354
+  def update(return_type: T.unsafe(nil)); end
+
+  # pkg:gem/rbs#lib/rbs/types.rb:1370
   def with_nonreturn_void?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:1346
+  # pkg:gem/rbs#lib/rbs/types.rb:1350
   def with_return_type(ty); end
 end
 
-# pkg:gem/rbs#lib/rbs/types.rb:133
+# pkg:gem/rbs#lib/rbs/types.rb:137
 class RBS::Types::Variable
   include ::RBS::Types::NoTypeName
   include ::RBS::Types::EmptyEachType
 
-  # pkg:gem/rbs#lib/rbs/types.rb:139
+  # pkg:gem/rbs#lib/rbs/types.rb:143
   def initialize(name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:144
+  # pkg:gem/rbs#lib/rbs/types.rb:148
   def ==(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:148
+  # pkg:gem/rbs#lib/rbs/types.rb:152
   def eql?(other); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:154
+  # pkg:gem/rbs#lib/rbs/types.rb:158
   def free_variables(set = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:193
+  # pkg:gem/rbs#lib/rbs/types.rb:197
   def has_classish_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:189
+  # pkg:gem/rbs#lib/rbs/types.rb:193
   def has_self_type?; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:150
+  # pkg:gem/rbs#lib/rbs/types.rb:154
   def hash; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:135
+  # pkg:gem/rbs#lib/rbs/types.rb:139
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:134
+  # pkg:gem/rbs#lib/rbs/types.rb:138
   def name; end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:164
+  # pkg:gem/rbs#lib/rbs/types.rb:168
   def sub(s); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:160
+  # pkg:gem/rbs#lib/rbs/types.rb:164
   def to_json(state = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:183
+  # pkg:gem/rbs#lib/rbs/types.rb:187
   def to_s(level = T.unsafe(nil)); end
 
-  # pkg:gem/rbs#lib/rbs/types.rb:197
+  # pkg:gem/rbs#lib/rbs/types.rb:201
   def with_nonreturn_void?; end
 
   class << self
-    # pkg:gem/rbs#lib/rbs/types.rb:168
+    # pkg:gem/rbs#lib/rbs/types.rb:172
     def build(v); end
 
-    # pkg:gem/rbs#lib/rbs/types.rb:178
+    # pkg:gem/rbs#lib/rbs/types.rb:182
     def fresh(v = T.unsafe(nil)); end
   end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:349
+# pkg:gem/rbs#lib/rbs/errors.rb:351
 class RBS::UnknownMethodAliasError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:357
+  # pkg:gem/rbs#lib/rbs/errors.rb:359
   def initialize(type_name:, original_name:, aliased_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:354
+  # pkg:gem/rbs#lib/rbs/errors.rb:356
   def aliased_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:355
+  # pkg:gem/rbs#lib/rbs/errors.rb:357
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:353
+  # pkg:gem/rbs#lib/rbs/errors.rb:355
   def original_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:352
+  # pkg:gem/rbs#lib/rbs/errors.rb:354
   def type_name; end
 end
 
@@ -6997,10 +7618,10 @@ class RBS::Validator
   # pkg:gem/rbs#lib/rbs/validator.rb:6
   def resolver; end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:178
+  # pkg:gem/rbs#lib/rbs/validator.rb:185
   def type_alias_dependency; end
 
-  # pkg:gem/rbs#lib/rbs/validator.rb:182
+  # pkg:gem/rbs#lib/rbs/validator.rb:189
   def type_alias_regularity; end
 
   # pkg:gem/rbs#lib/rbs/validator.rb:158
@@ -7024,20 +7645,20 @@ class RBS::Validator
   def validate_variable(var); end
 end
 
-# pkg:gem/rbs#lib/rbs/errors.rb:325
+# pkg:gem/rbs#lib/rbs/errors.rb:327
 class RBS::VariableDuplicationError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:332
+  # pkg:gem/rbs#lib/rbs/errors.rb:334
   def initialize(type_name:, variable_name:, location:); end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:330
+  # pkg:gem/rbs#lib/rbs/errors.rb:332
   def location; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:328
+  # pkg:gem/rbs#lib/rbs/errors.rb:330
   def type_name; end
 
-  # pkg:gem/rbs#lib/rbs/errors.rb:329
+  # pkg:gem/rbs#lib/rbs/errors.rb:331
   def variable_name; end
 end
 
@@ -7127,7 +7748,7 @@ class RBS::Writer
   # pkg:gem/rbs#lib/rbs/writer.rb:8
   def initialize(out:); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:366
+  # pkg:gem/rbs#lib/rbs/writer.rb:370
   def attribute(kind, attr); end
 
   # pkg:gem/rbs#lib/rbs/writer.rb:42
@@ -7139,13 +7760,13 @@ class RBS::Writer
   # pkg:gem/rbs#lib/rbs/writer.rb:6
   def indentation; end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:293
+  # pkg:gem/rbs#lib/rbs/writer.rb:297
   def method_name(name); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:219
+  # pkg:gem/rbs#lib/rbs/writer.rb:223
   def name_and_args(name, args); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:207
+  # pkg:gem/rbs#lib/rbs/writer.rb:211
   def name_and_params(name, params); end
 
   # pkg:gem/rbs#lib/rbs/writer.rb:5
@@ -7160,10 +7781,10 @@ class RBS::Writer
   # pkg:gem/rbs#lib/rbs/writer.rb:14
   def preserve?; end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:396
+  # pkg:gem/rbs#lib/rbs/writer.rb:400
   def preserve_empty_line(prev, decl); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:229
+  # pkg:gem/rbs#lib/rbs/writer.rb:233
   def put_lines(lines, leading_spaces:); end
 
   # pkg:gem/rbs#lib/rbs/writer.rb:34
@@ -7181,21 +7802,15 @@ class RBS::Writer
   # pkg:gem/rbs#lib/rbs/writer.rb:119
   def write_decl(decl); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:314
+  # pkg:gem/rbs#lib/rbs/writer.rb:318
   def write_def(member); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:306
+  # pkg:gem/rbs#lib/rbs/writer.rb:310
   def write_loc_source(located); end
 
-  # pkg:gem/rbs#lib/rbs/writer.rb:239
+  # pkg:gem/rbs#lib/rbs/writer.rb:243
   def write_member(member); end
 
   # pkg:gem/rbs#lib/rbs/writer.rb:102
   def write_use_directive(dir); end
-end
-
-# pkg:gem/rbs#lib/rdoc/discover.rb:8
-class RDoc::Parser::RBS < ::RDoc::Parser
-  # pkg:gem/rbs#lib/rdoc/discover.rb:10
-  def scan; end
 end

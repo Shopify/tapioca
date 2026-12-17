@@ -175,7 +175,7 @@ class BigDecimal < ::Numeric
   #
   # Result has at least prec significant digits.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:262
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:275
   def sqrt(prec); end
 
   # pkg:gem/bigdecimal#lib/bigdecimal.rb:10
@@ -191,7 +191,7 @@ class BigDecimal < ::Numeric
   #     d = BigDecimal("3.14")
   #     d.to_d                       # => 0.314e1
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal/util.rb:110
+  # pkg:gem/bigdecimal#lib/bigdecimal/util.rb:104
   def to_d; end
 
   # call-seq:
@@ -221,7 +221,7 @@ class BigDecimal < ::Numeric
   def to_r; end
 
   # pkg:gem/bigdecimal#lib/bigdecimal.rb:10
-  def to_s(format = T.unsafe(nil)); end
+  def to_s(*_arg0); end
 
   # pkg:gem/bigdecimal#lib/bigdecimal.rb:10
   def truncate(*_arg0); end
@@ -260,7 +260,7 @@ end
 module BigDecimal::Internal
   class << self
     # Coerce x to BigDecimal with the specified precision.
-    # TODO: some methods (example: BigMath.exp) require more precision than specified to coerce.
+    # TODO: some methods (example: BigMath.log) require more precision than specified to coerce.
     #
     # pkg:gem/bigdecimal#lib/bigdecimal.rb:21
     def coerce_to_bigdecimal(x, prec, method_name); end
@@ -354,11 +354,11 @@ BigDecimal::VERSION = T.let(T.unsafe(nil), String)
 #   a = BigDecimal((PI(49)/2).to_s)
 #   puts sin(a,100) # => 0.9999999999...9999999986e0
 #
-# pkg:gem/bigdecimal#lib/bigdecimal.rb:288
+# pkg:gem/bigdecimal#lib/bigdecimal.rb:301
 module BigMath
   private
 
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:336
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
   def _exp_binary_splitting(x, prec); end
 
   # call-seq:
@@ -371,7 +371,7 @@ module BigMath
   #
   # If +decimal+ is NaN, returns NaN.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:376
   def exp(x, prec); end
 
   # call-seq:
@@ -386,7 +386,7 @@ module BigMath
   #
   # If +decimal+ is NaN, returns NaN.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:303
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:316
   def log(x, prec); end
 
   class << self
@@ -400,7 +400,7 @@ module BigMath
     #
     # If +decimal+ is NaN, returns NaN.
     #
-    # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
+    # pkg:gem/bigdecimal#lib/bigdecimal.rb:376
     def exp(x, prec); end
 
     # call-seq:
@@ -415,17 +415,17 @@ module BigMath
     #
     # If +decimal+ is NaN, returns NaN.
     #
-    # pkg:gem/bigdecimal#lib/bigdecimal.rb:303
+    # pkg:gem/bigdecimal#lib/bigdecimal.rb:316
     def log(x, prec); end
 
     private
 
-    # pkg:gem/bigdecimal#lib/bigdecimal.rb:336
+    # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
     def _exp_binary_splitting(x, prec); end
   end
 end
 
-# pkg:gem/bigdecimal#lib/bigdecimal/util.rb:141
+# pkg:gem/bigdecimal#lib/bigdecimal/util.rb:135
 class Complex < ::Numeric
   # call-seq:
   #     cmp.to_d             -> bigdecimal
@@ -449,11 +449,11 @@ class Complex < ::Numeric
   #
   # See also Kernel.BigDecimal.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal/util.rb:164
+  # pkg:gem/bigdecimal#lib/bigdecimal/util.rb:158
   def to_d(precision = T.unsafe(nil)); end
 end
 
-# pkg:gem/bigdecimal#lib/bigdecimal/util.rb:116
+# pkg:gem/bigdecimal#lib/bigdecimal/util.rb:110
 class Rational < ::Numeric
   # call-seq:
   #     rat.to_d(precision)  -> bigdecimal
@@ -473,6 +473,6 @@ class Rational < ::Numeric
   #
   # See also Kernel.BigDecimal.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal/util.rb:135
+  # pkg:gem/bigdecimal#lib/bigdecimal/util.rb:129
   def to_d(precision = T.unsafe(nil)); end
 end
