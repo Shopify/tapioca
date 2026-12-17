@@ -68,6 +68,13 @@
 #   - #concat should return the orig array
 #   - #push should accept multiple arguments and push them all at the same time
 #
+# Protocol Buffers - Google's data interchange format
+# Copyright 2026 Google Inc.  All rights reserved.
+#
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
+#
 # pkg:gem/google-protobuf#lib/google/protobuf/message_exts.rb:8
 module Google; end
 
@@ -136,7 +143,7 @@ class Google::Protobuf::AbstractMessage
   def method_missing(*_arg0); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
-  def to_h; end
+  def to_h(*_arg0); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
   def to_s; end
@@ -367,7 +374,21 @@ end
 Google::Protobuf::IMPLEMENTATION = T.let(T.unsafe(nil), Symbol)
 
 # pkg:gem/google-protobuf#lib/google/protobuf/internal/object_cache.rb:10
-module Google::Protobuf::Internal; end
+module Google::Protobuf::Internal
+  class << self
+    # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
+    def allocation_count_fail_on(_arg0); end
+
+    # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
+    def allocation_count_get; end
+
+    # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
+    def allocation_count_is_available; end
+
+    # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
+    def allocation_count_reset; end
+  end
+end
 
 # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
 class Google::Protobuf::Internal::Arena; end
@@ -749,7 +770,7 @@ class Google::Protobuf::RepeatedField
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:116
   def each_index(*args, &block); end
 
-  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:92
+  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:93
   def empty?; end
 
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
@@ -764,7 +785,7 @@ class Google::Protobuf::RepeatedField
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
   def find_index(*, **, &); end
 
-  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:58
+  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:59
   def first(n = T.unsafe(nil)); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
@@ -812,7 +833,7 @@ class Google::Protobuf::RepeatedField
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:151
   def keep_if(*args, &block); end
 
-  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:69
+  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:70
   def last(n = T.unsafe(nil)); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf_native.rb:13
@@ -830,7 +851,7 @@ class Google::Protobuf::RepeatedField
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
   def permutation(*, **, &); end
 
-  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:81
+  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:82
   def pop(n = T.unsafe(nil)); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
@@ -898,7 +919,7 @@ class Google::Protobuf::RepeatedField
 
   # array aliases into enumerable
   #
-  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:97
+  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:98
   def slice(*_arg0); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:104
@@ -937,8 +958,8 @@ class Google::Protobuf::RepeatedField
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:104
   def unshift(*args, &block); end
 
-  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:98
-  def values_at; end
+  # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
+  def values_at(*, **, &); end
 
   # pkg:gem/google-protobuf#lib/google/protobuf/repeated_field.rb:47
   def |(*, **, &); end
@@ -994,3 +1015,6 @@ end
 
 # pkg:gem/google-protobuf#lib/google/protobuf.rb:18
 class Google::Protobuf::TypeError < ::TypeError; end
+
+# pkg:gem/google-protobuf#lib/google/protobuf/version.rb:10
+Google::Protobuf::VERSION = T.let(T.unsafe(nil), String)

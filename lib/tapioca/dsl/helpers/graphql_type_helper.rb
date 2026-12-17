@@ -132,7 +132,7 @@ module Tapioca
 
         #: (GraphQL::Schema::Argument argument) -> bool
         def has_replaceable_default?(argument)
-          !!argument.replace_null_with_default? && !argument.default_value.nil?
+          !!(argument.replace_null_with_default? && !argument.default_value.nil?)
         end
 
         #: (T::Types::Base? return_type) -> bool

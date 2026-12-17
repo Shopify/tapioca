@@ -118,9 +118,9 @@ module Tapioca
 
       #: -> bool
       def zeitwerk_mode?
-        Rails.respond_to?(:autoloaders) &&
+        !!(Rails.respond_to?(:autoloaders) &&
           Rails.autoloaders.respond_to?(:zeitwerk_enabled?) &&
-          Rails.autoloaders.zeitwerk_enabled?
+          Rails.autoloaders.zeitwerk_enabled?)
       end
 
       #: { -> void } -> void

@@ -260,16 +260,16 @@ class Money
   end
 end
 
-# pkg:gem/shopify-money#lib/money/allocator.rb:7
+# pkg:gem/shopify-money#lib/money/allocator.rb:8
 class Money::Allocator < ::SimpleDelegator
-  # pkg:gem/shopify-money#lib/money/allocator.rb:8
+  # pkg:gem/shopify-money#lib/money/allocator.rb:9
   def initialize(money); end
 
   # @examples left over subunits distributed by nearest strategy
   #   Money.new(10.55, "USD").allocate([0.25, 0.5, 0.25], :nearest)
   #     #=> [#<Money value:2.64 currency:USD>, #<Money value:5.27 currency:USD>, #<Money value:2.64 currency:USD>]
   #
-  # pkg:gem/shopify-money#lib/money/allocator.rb:62
+  # pkg:gem/shopify-money#lib/money/allocator.rb:66
   def allocate(splits, strategy = T.unsafe(nil)); end
 
   # Allocates money between different parties up to the maximum amounts specified.
@@ -292,18 +292,24 @@ class Money::Allocator < ::SimpleDelegator
   #   Money.new(100).allocate_max_amounts([Money.new(5), Money.new(2)])
   #     #=> [Money.new(5), Money.new(2)]
   #
-  # pkg:gem/shopify-money#lib/money/allocator.rb:115
+  # pkg:gem/shopify-money#lib/money/allocator.rb:119
   def allocate_max_amounts(maximums); end
 
   private
 
-  # pkg:gem/shopify-money#lib/money/allocator.rb:174
+  # pkg:gem/shopify-money#lib/money/allocator.rb:178
   def all_rational?(splits); end
 
-  # pkg:gem/shopify-money#lib/money/allocator.rb:156
+  # pkg:gem/shopify-money#lib/money/allocator.rb:160
   def amounts_from_splits(allocations, splits, subunits_to_split = T.unsafe(nil)); end
 
-  # pkg:gem/shopify-money#lib/money/allocator.rb:145
+  # pkg:gem/shopify-money#lib/money/allocator.rb:230
+  def check_component_bound!(component); end
+
+  # pkg:gem/shopify-money#lib/money/allocator.rb:225
+  def check_rational_bounds!(rational); end
+
+  # pkg:gem/shopify-money#lib/money/allocator.rb:149
   def extract_currency(money_array); end
 
   # Given a list of decimal numbers, return a list ordered by which is nearest to the next whole number.
@@ -312,14 +318,23 @@ class Money::Allocator < ::SimpleDelegator
   # the next whole number. Similarly, given the input [9.1, 5.5, 3.9] the correct ranking is *still* 2, 1, 0. This
   # is because 3.9 is nearer to 4 than 9.1 is to 10.
   #
-  # pkg:gem/shopify-money#lib/money/allocator.rb:183
+  # pkg:gem/shopify-money#lib/money/allocator.rb:187
   def rank_by_nearest(amounts); end
 
-  # pkg:gem/shopify-money#lib/money/allocator.rb:187
+  # pkg:gem/shopify-money#lib/money/allocator.rb:191
   def rationalize(number); end
+
+  # pkg:gem/shopify-money#lib/money/allocator.rb:213
+  def rationalize_decimal(decimal); end
 end
 
-# pkg:gem/shopify-money#lib/money/allocator.rb:12
+# pkg:gem/shopify-money#lib/money/allocator.rb:15
+Money::Allocator::MAX_RATIONAL_COMPONENT = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/shopify-money#lib/money/allocator.rb:14
+Money::Allocator::MAX_WEIGHT_DIGITS = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/shopify-money#lib/money/allocator.rb:13
 Money::Allocator::ONE = T.let(T.unsafe(nil), BigDecimal)
 
 # pkg:gem/shopify-money#lib/money/config.rb:4
@@ -575,9 +590,9 @@ Money::Helpers::DECIMAL_ZERO = T.let(T.unsafe(nil), BigDecimal)
 # pkg:gem/shopify-money#lib/money/helpers.rb:10
 Money::Helpers::MAX_DECIMAL = T.let(T.unsafe(nil), Integer)
 
-# Largest supported BigDecimal#exponent (number of integer digits). Rejects
-# values like "1e1000000000" that are cheap to store but expand into huge
-# Integers or Strings in #subunits or #to_s.
+# Maximum supported absolute value of BigDecimal#exponent.
+# This limit rejects compact values such as "1e1000000000" and
+# "1e-1000000000" before division, #subunits, or #to_s expands them.
 #
 # pkg:gem/shopify-money#lib/money/helpers.rb:14
 Money::Helpers::MAX_INTEGER_DIGITS = T.let(T.unsafe(nil), Integer)

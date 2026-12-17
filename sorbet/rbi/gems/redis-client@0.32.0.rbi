@@ -16,133 +16,139 @@ end
 class RedisClient
   include ::RedisClient::Common
 
-  # pkg:gem/redis-client#lib/redis_client.rb:269
-  def initialize(config, **_arg1); end
+  # pkg:gem/redis-client#lib/redis_client.rb:271
+  def initialize(config, **); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:421
+  # pkg:gem/redis-client#lib/redis_client.rb:427
   def blocking_call(timeout, *command, **kwargs); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:441
+  # pkg:gem/redis-client#lib/redis_client.rb:447
   def blocking_call_v(timeout, command); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:361
+  # pkg:gem/redis-client#lib/redis_client.rb:367
   def call(*command, **kwargs); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:391
+  # pkg:gem/redis-client#lib/redis_client.rb:397
   def call_once(*command, **kwargs); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:406
+  # pkg:gem/redis-client#lib/redis_client.rb:412
   def call_once_v(command); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:376
+  # pkg:gem/redis-client#lib/redis_client.rb:382
   def call_v(command); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:501
+  # pkg:gem/redis-client#lib/redis_client.rb:507
   def close; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:497
+  # pkg:gem/redis-client#lib/redis_client.rb:503
   def connected?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:298
+  # pkg:gem/redis-client#lib/redis_client.rb:300
   def db; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:506
+  # pkg:gem/redis-client#lib/redis_client.rb:512
   def disable_reconnection(&block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:302
+  # pkg:gem/redis-client#lib/redis_client.rb:304
   def host; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:479
+  # pkg:gem/redis-client#lib/redis_client.rb:485
   def hscan(key, *args, **kwargs, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:286
+  # pkg:gem/redis-client#lib/redis_client.rb:288
   def id; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:294
+  # pkg:gem/redis-client#lib/redis_client.rb:296
   def idle_timeout; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:277
+  # pkg:gem/redis-client#lib/redis_client.rb:279
   def inspect; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:353
+  # pkg:gem/redis-client#lib/redis_client.rb:359
   def measure_round_trip_delay; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:528
+  # pkg:gem/redis-client#lib/redis_client.rb:534
   def multi(watch: T.unsafe(nil), &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:318
+  # pkg:gem/redis-client#lib/redis_client.rb:320
   def password; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:310
+  # pkg:gem/redis-client#lib/redis_client.rb:312
   def path; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:510
+  # pkg:gem/redis-client#lib/redis_client.rb:516
   def pipelined(exception: T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:306
+  # pkg:gem/redis-client#lib/redis_client.rb:308
   def port; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:347
+  # pkg:gem/redis-client#lib/redis_client.rb:353
   def pubsub; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:337
+  # pkg:gem/redis-client#lib/redis_client.rb:343
   def read_timeout=(timeout); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:461
+  # pkg:gem/redis-client#lib/redis_client.rb:467
   def scan(*args, **kwargs, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:282
+  # pkg:gem/redis-client#lib/redis_client.rb:284
   def server_url; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:322
+  # pkg:gem/redis-client#lib/redis_client.rb:324
   def size; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:470
+  # pkg:gem/redis-client#lib/redis_client.rb:476
   def sscan(key, *args, **kwargs, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:329
-  def then(_options = T.unsafe(nil)); end
+  # pkg:gem/redis-client#lib/redis_client.rb:335
+  def then(options = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:290
+  # pkg:gem/redis-client#lib/redis_client.rb:292
   def timeout; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:331
+  # pkg:gem/redis-client#lib/redis_client.rb:337
   def timeout=(timeout); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:314
+  # pkg:gem/redis-client#lib/redis_client.rb:316
   def username; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:326
-  def with(_options = T.unsafe(nil)); end
+  # pkg:gem/redis-client#lib/redis_client.rb:328
+  def with(options = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:342
+  # pkg:gem/redis-client#lib/redis_client.rb:348
   def write_timeout=(timeout); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:488
+  # pkg:gem/redis-client#lib/redis_client.rb:494
   def zscan(key, *args, **kwargs, &block); end
 
   private
 
-  # pkg:gem/redis-client#lib/redis_client.rb:735
+  # pkg:gem/redis-client#lib/redis_client.rb:741
   def build_transaction; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:846
+  # pkg:gem/redis-client#lib/redis_client.rb:867
   def connect; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:769
+  # pkg:gem/redis-client#lib/redis_client.rb:775
   def ensure_connected(retryable: T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:828
+  # pkg:gem/redis-client#lib/redis_client.rb:834
   def raw_connection; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:743
+  # pkg:gem/redis-client#lib/redis_client.rb:860
+  def retry_before_deadline?(tries); end
+
+  # pkg:gem/redis-client#lib/redis_client.rb:749
   def scan_list(cursor_index, command, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:753
+  # pkg:gem/redis-client#lib/redis_client.rb:759
   def scan_pairs(cursor_index, command); end
 
+  # pkg:gem/redis-client#lib/redis_client.rb:852
+  def with_deadline_at(deadline); end
+
   class << self
-    # pkg:gem/redis-client#lib/redis_client.rb:240
+    # pkg:gem/redis-client#lib/redis_client.rb:242
     def config(**kwargs); end
 
     # pkg:gem/redis-client#lib/redis_client.rb:33
@@ -154,7 +160,7 @@ class RedisClient
     # pkg:gem/redis-client#lib/redis_client.rb:22
     def driver(name); end
 
-    # pkg:gem/redis-client#lib/redis_client.rb:254
+    # pkg:gem/redis-client#lib/redis_client.rb:256
     def new(arg = T.unsafe(nil), **kwargs); end
 
     # pkg:gem/redis-client#lib/redis_client.rb:49
@@ -163,21 +169,21 @@ class RedisClient
     # pkg:gem/redis-client#lib/redis_client.rb:53
     def now_ms; end
 
-    # pkg:gem/redis-client#lib/redis_client.rb:262
+    # pkg:gem/redis-client#lib/redis_client.rb:264
     def register(middleware); end
 
     # pkg:gem/redis-client#lib/redis_client.rb:18
     def register_driver(name, &block); end
 
-    # pkg:gem/redis-client#lib/redis_client.rb:248
+    # pkg:gem/redis-client#lib/redis_client.rb:250
     def ring(*clients, **options); end
 
-    # pkg:gem/redis-client#lib/redis_client.rb:244
+    # pkg:gem/redis-client#lib/redis_client.rb:246
     def sentinel(**kwargs); end
   end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:215
+# pkg:gem/redis-client#lib/redis_client.rb:217
 class RedisClient::AuthenticationError < ::RedisClient::CommandError; end
 
 # pkg:gem/redis-client#lib/redis_client/middlewares.rb:4
@@ -198,10 +204,10 @@ class RedisClient::BasicMiddleware
   def connect(_config); end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:168
+# pkg:gem/redis-client#lib/redis_client.rb:170
 class RedisClient::CannotConnectError < ::RedisClient::ConnectionError; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:175
+# pkg:gem/redis-client#lib/redis_client.rb:177
 class RedisClient::CheckoutTimeoutError < ::RedisClient::TimeoutError; end
 
 # pkg:gem/redis-client#lib/redis_client/circuit_breaker.rb:4
@@ -226,10 +232,10 @@ class RedisClient::CircuitBreaker
 
   private
 
-  # pkg:gem/redis-client#lib/redis_client/circuit_breaker.rb:80
+  # pkg:gem/redis-client#lib/redis_client/circuit_breaker.rb:82
   def record_error; end
 
-  # pkg:gem/redis-client#lib/redis_client/circuit_breaker.rb:95
+  # pkg:gem/redis-client#lib/redis_client/circuit_breaker.rb:97
   def record_success; end
 
   # pkg:gem/redis-client#lib/redis_client/circuit_breaker.rb:65
@@ -257,21 +263,26 @@ module RedisClient::CommandBuilder
 
   # pkg:gem/redis-client#lib/redis_client/command_builder.rb:8
   def generate(args, kwargs = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/redis-client#lib/redis_client/command_builder.rb:55
+  def flatten_args(args); end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:194
+# pkg:gem/redis-client#lib/redis_client.rb:196
 class RedisClient::CommandError < ::RedisClient::Error
   include ::RedisClient::HasCommand
   include ::RedisClient::HasCode
   include ::RedisClient::Final
 
   class << self
-    # pkg:gem/redis-client#lib/redis_client.rb:200
+    # pkg:gem/redis-client#lib/redis_client.rb:202
     def parse(error_message); end
   end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:229
+# pkg:gem/redis-client#lib/redis_client.rb:231
 RedisClient::CommandError::ERRORS = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/redis-client#lib/redis_client.rb:63
@@ -291,13 +302,13 @@ module RedisClient::Common
   # pkg:gem/redis-client#lib/redis_client.rb:64
   def id; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:88
+  # pkg:gem/redis-client#lib/redis_client.rb:89
   def node_for(_key); end
 
   # pkg:gem/redis-client#lib/redis_client.rb:64
   def nodes; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:92
+  # pkg:gem/redis-client#lib/redis_client.rb:93
   def nodes_for(*keys); end
 
   # pkg:gem/redis-client#lib/redis_client.rb:65
@@ -306,7 +317,7 @@ module RedisClient::Common
   # pkg:gem/redis-client#lib/redis_client.rb:65
   def read_timeout=(_arg0); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:84
+  # pkg:gem/redis-client#lib/redis_client.rb:85
   def timeout=(timeout); end
 
   # pkg:gem/redis-client#lib/redis_client.rb:65
@@ -453,7 +464,7 @@ RedisClient::Config::DEFAULT_TIMEOUT = T.let(T.unsafe(nil), Float)
 # pkg:gem/redis-client#lib/redis_client/config.rb:11
 RedisClient::Config::DEFAULT_USERNAME = T.let(T.unsafe(nil), String)
 
-# pkg:gem/redis-client#lib/redis_client.rb:167
+# pkg:gem/redis-client#lib/redis_client.rb:169
 class RedisClient::ConnectionError < ::RedisClient::Error; end
 
 # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:4
@@ -461,11 +472,23 @@ module RedisClient::ConnectionMixin
   # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:8
   def initialize(config); end
 
-  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:34
-  def call(command, timeout); end
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:105
+  def abandon_pending_reads; end
 
-  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:49
-  def call_pipelined(commands, timeouts, exception: T.unsafe(nil)); end
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:34
+  def call(command, timeout, deadline = T.unsafe(nil)); end
+
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:53
+  def call_pipelined(commands, timeouts, deadline = T.unsafe(nil), exception: T.unsafe(nil)); end
+
+  # A blocking command that may outlast the deadline is refused rather than
+  # aborted mid-flight, as the server could still consume data (e.g. BLPOP).
+  #
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:111
+  def check_blocking_deadline!(timeout, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:126
+  def check_deadline!(deadline); end
 
   # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:20
   def close; end
@@ -473,17 +496,20 @@ module RedisClient::ConnectionMixin
   # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:6
   def config; end
 
-  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:102
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:158
   def connection_error(message); end
 
-  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:87
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:143
   def connection_timeout(timeout); end
 
-  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:96
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:136
+  def deadline_timeout(timeout, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:152
   def protocol_error(message); end
 
   # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:15
-  def reconnect; end
+  def reconnect(deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:5
   def retry_attempt; end
@@ -494,6 +520,9 @@ module RedisClient::ConnectionMixin
   # pkg:gem/redis-client#lib/redis_client/connection_mixin.rb:25
   def revalidate; end
 end
+
+# pkg:gem/redis-client#lib/redis_client.rb:167
+class RedisClient::DeadlineExceededError < ::RedisClient::Error; end
 
 # pkg:gem/redis-client#lib/redis_client/decorator.rb:4
 module RedisClient::Decorator
@@ -511,7 +540,7 @@ class RedisClient::Decorator::Client
   def initialize(_client); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:59
-  def close(*args, **_arg1, &block); end
+  def close(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:68
   def config; end
@@ -523,7 +552,7 @@ class RedisClient::Decorator::Client
   def connect_timeout=(value); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:59
-  def hscan(*args, **_arg1, &block); end
+  def hscan(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:68
   def id; end
@@ -544,19 +573,19 @@ class RedisClient::Decorator::Client
   def read_timeout=(value); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:59
-  def scan(*args, **_arg1, &block); end
+  def scan(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:68
   def size; end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:59
-  def sscan(*args, **_arg1, &block); end
+  def sscan(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:76
   def timeout=(value); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:45
-  def with(*args, **_arg1); end
+  def with(*args, **); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:68
   def write_timeout; end
@@ -565,7 +594,7 @@ class RedisClient::Decorator::Client
   def write_timeout=(value); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:59
-  def zscan(*args, **_arg1, &block); end
+  def zscan(*args, **, &block); end
 end
 
 # pkg:gem/redis-client#lib/redis_client/decorator.rb:18
@@ -574,22 +603,22 @@ module RedisClient::Decorator::CommandsMixin
   def initialize(client); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:24
-  def blocking_call(*args, **_arg1, &block); end
+  def blocking_call(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:24
-  def blocking_call_v(*args, **_arg1, &block); end
+  def blocking_call_v(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:24
-  def call(*args, **_arg1, &block); end
+  def call(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:24
-  def call_once(*args, **_arg1, &block); end
+  def call_once(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:24
-  def call_once_v(*args, **_arg1, &block); end
+  def call_once_v(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/decorator.rb:24
-  def call_v(*args, **_arg1, &block); end
+  def call_v(*args, **, &block); end
 end
 
 # pkg:gem/redis-client#lib/redis_client/decorator.rb:33
@@ -597,72 +626,72 @@ class RedisClient::Decorator::Pipeline
   include ::RedisClient::Decorator::CommandsMixin
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:147
+# pkg:gem/redis-client#lib/redis_client.rb:148
 class RedisClient::Error < ::StandardError
   include ::RedisClient::HasConfig
   include ::RedisClient::Retriable
 
-  # pkg:gem/redis-client#lib/redis_client.rb:159
+  # pkg:gem/redis-client#lib/redis_client.rb:160
   def _set_next_error(error); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:151
+  # pkg:gem/redis-client#lib/redis_client.rb:152
   def next_error; end
 
   class << self
-    # pkg:gem/redis-client#lib/redis_client.rb:153
+    # pkg:gem/redis-client#lib/redis_client.rb:154
     def with_config(message, config = T.unsafe(nil)); end
   end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:170
+# pkg:gem/redis-client#lib/redis_client.rb:172
 class RedisClient::FailoverError < ::RedisClient::ConnectionError; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:130
+# pkg:gem/redis-client#lib/redis_client.rb:131
 module RedisClient::Final
-  # pkg:gem/redis-client#lib/redis_client.rb:131
+  # pkg:gem/redis-client#lib/redis_client.rb:132
   def _set_retry_attempt(_retry_attempt); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:142
+  # pkg:gem/redis-client#lib/redis_client.rb:143
   def final?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:138
+  # pkg:gem/redis-client#lib/redis_client.rb:139
   def retriable?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:134
+  # pkg:gem/redis-client#lib/redis_client.rb:135
   def retry_attempt; end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:185
+# pkg:gem/redis-client#lib/redis_client.rb:187
 module RedisClient::HasCode
-  # pkg:gem/redis-client#lib/redis_client.rb:188
+  # pkg:gem/redis-client#lib/redis_client.rb:190
   def initialize(message = T.unsafe(nil), code = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:186
+  # pkg:gem/redis-client#lib/redis_client.rb:188
   def code; end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:177
+# pkg:gem/redis-client#lib/redis_client.rb:179
 module RedisClient::HasCommand
-  # pkg:gem/redis-client#lib/redis_client.rb:180
+  # pkg:gem/redis-client#lib/redis_client.rb:182
   def _set_command(command); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:178
+  # pkg:gem/redis-client#lib/redis_client.rb:180
   def command; end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:98
+# pkg:gem/redis-client#lib/redis_client.rb:99
 module RedisClient::HasConfig
-  # pkg:gem/redis-client#lib/redis_client.rb:101
+  # pkg:gem/redis-client#lib/redis_client.rb:102
   def _set_config(config); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:99
+  # pkg:gem/redis-client#lib/redis_client.rb:100
   def config; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:105
+  # pkg:gem/redis-client#lib/redis_client.rb:106
   def message; end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:225
+# pkg:gem/redis-client#lib/redis_client.rb:227
 class RedisClient::MasterDownError < ::RedisClient::ConnectionError
   include ::RedisClient::HasCommand
   include ::RedisClient::HasCode
@@ -671,49 +700,49 @@ end
 # pkg:gem/redis-client#lib/redis_client/middlewares.rb:21
 class RedisClient::Middlewares < ::RedisClient::BasicMiddleware; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:609
+# pkg:gem/redis-client#lib/redis_client.rb:615
 class RedisClient::Multi
-  # pkg:gem/redis-client#lib/redis_client.rb:610
+  # pkg:gem/redis-client#lib/redis_client.rb:616
   def initialize(command_builder); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:652
+  # pkg:gem/redis-client#lib/redis_client.rb:658
   def _blocks; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:672
+  # pkg:gem/redis-client#lib/redis_client.rb:678
   def _coerce!(results); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:648
+  # pkg:gem/redis-client#lib/redis_client.rb:654
   def _commands; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:660
+  # pkg:gem/redis-client#lib/redis_client.rb:666
   def _empty?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:668
+  # pkg:gem/redis-client#lib/redis_client.rb:674
   def _retryable?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:656
+  # pkg:gem/redis-client#lib/redis_client.rb:662
   def _size; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:664
+  # pkg:gem/redis-client#lib/redis_client.rb:670
   def _timeouts; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:618
+  # pkg:gem/redis-client#lib/redis_client.rb:624
   def call(*command, **kwargs, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:632
+  # pkg:gem/redis-client#lib/redis_client.rb:638
   def call_once(*command, **kwargs, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:640
+  # pkg:gem/redis-client#lib/redis_client.rb:646
   def call_once_v(command, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:625
+  # pkg:gem/redis-client#lib/redis_client.rb:631
   def call_v(command, &block); end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:219
+# pkg:gem/redis-client#lib/redis_client.rb:221
 class RedisClient::NoScriptError < ::RedisClient::CommandError; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:218
+# pkg:gem/redis-client#lib/redis_client.rb:220
 class RedisClient::OutOfMemoryError < ::RedisClient::CommandError; end
 
 # pkg:gem/redis-client#lib/redis_client/pid_cache.rb:4
@@ -733,27 +762,27 @@ module RedisClient::PIDCache::CoreExt
   def _fork; end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:216
+# pkg:gem/redis-client#lib/redis_client.rb:218
 class RedisClient::PermissionError < ::RedisClient::CommandError; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:688
+# pkg:gem/redis-client#lib/redis_client.rb:694
 class RedisClient::Pipeline < ::RedisClient::Multi
-  # pkg:gem/redis-client#lib/redis_client.rb:689
+  # pkg:gem/redis-client#lib/redis_client.rb:695
   def initialize(_command_builder); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:720
+  # pkg:gem/redis-client#lib/redis_client.rb:726
   def _coerce!(results); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:716
+  # pkg:gem/redis-client#lib/redis_client.rb:722
   def _empty?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:712
+  # pkg:gem/redis-client#lib/redis_client.rb:718
   def _timeouts; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:694
+  # pkg:gem/redis-client#lib/redis_client.rb:700
   def blocking_call(timeout, *command, **kwargs, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:703
+  # pkg:gem/redis-client#lib/redis_client.rb:709
   def blocking_call_v(timeout, command, &block); end
 end
 
@@ -761,95 +790,98 @@ end
 class RedisClient::Pooled
   include ::RedisClient::Common
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:11
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:12
   def initialize(config, id: T.unsafe(nil), connect_timeout: T.unsafe(nil), read_timeout: T.unsafe(nil), write_timeout: T.unsafe(nil), **kwargs); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def blocking_call(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def blocking_call(*args, **, &block); end
+
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def blocking_call_v(*args, **, &block); end
+
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def call(*args, **, &block); end
+
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def call_once(*args, **, &block); end
+
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def call_once_v(*args, **, &block); end
+
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def call_v(*args, **, &block); end
 
   # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def blocking_call_v(*args, **_arg1, &block); end
-
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def call(*args, **_arg1, &block); end
-
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def call_once(*args, **_arg1, &block); end
-
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def call_once_v(*args, **_arg1, &block); end
-
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def call_v(*args, **_arg1, &block); end
-
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:37
   def close; end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:64
-  def hscan(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:82
+  def hscan(*args, **, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def multi(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def multi(*args, **, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def pipelined(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def pipelined(*args, **, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:55
-  def pubsub(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:73
+  def pubsub(*args, **, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:64
-  def scan(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:82
+  def scan(*args, **, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:48
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:66
   def size; end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:64
-  def sscan(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:82
+  def sscan(*args, **, &block); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:35
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:53
   def then(options = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:25
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:26
   def with(options = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:64
-  def zscan(*args, **_arg1, &block); end
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:82
+  def zscan(*args, **, &block); end
 
   private
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:82
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:100
   def new_pool; end
 
-  # pkg:gem/redis-client#lib/redis_client/pooled.rb:78
+  # pkg:gem/redis-client#lib/redis_client/pooled.rb:96
   def pool; end
 end
 
 # pkg:gem/redis-client#lib/redis_client/pooled.rb:7
 RedisClient::Pooled::EMPTY_HASH = T.let(T.unsafe(nil), Hash)
 
-# pkg:gem/redis-client#lib/redis_client.rb:164
+# pkg:gem/redis-client#lib/redis_client/pooled.rb:8
+RedisClient::Pooled::POOL_DEFAULT_TIMEOUT = T.let(T.unsafe(nil), Integer)
+
+# pkg:gem/redis-client#lib/redis_client.rb:165
 class RedisClient::ProtocolError < ::RedisClient::Error; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:572
+# pkg:gem/redis-client#lib/redis_client.rb:578
 class RedisClient::PubSub
-  # pkg:gem/redis-client#lib/redis_client.rb:573
+  # pkg:gem/redis-client#lib/redis_client.rb:579
   def initialize(raw_connection, command_builder); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:578
+  # pkg:gem/redis-client#lib/redis_client.rb:584
   def call(*command, **kwargs); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:583
+  # pkg:gem/redis-client#lib/redis_client.rb:589
   def call_v(command); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:588
+  # pkg:gem/redis-client#lib/redis_client.rb:594
   def close; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:594
+  # pkg:gem/redis-client#lib/redis_client.rb:600
   def next_event(timeout = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/redis-client#lib/redis_client.rb:606
+  # pkg:gem/redis-client#lib/redis_client.rb:612
   def raw_connection; end
 end
 
@@ -857,150 +889,156 @@ end
 module RedisClient::RESP3
   private
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:36
+  # Ruby 3.4+
+  #
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:25
   def dump(command, buffer = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:57
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:87
   def dump_any(object, buffer); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:68
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:98
   def dump_array(array, buffer); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:84
-  def dump_hash(hash, buffer); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:67
+  def dump_flattened(command, buffer); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:93
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:107
   def dump_numeric(numeric, buffer); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:76
-  def dump_set(set, buffer); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:97
+  # Ruby 3.4+
+  #
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:112
   def dump_string(string, buffer); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:103
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:125
   def dump_symbol(symbol, buffer); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:49
-  def load(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:79
+  def load(io, deadline = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:53
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:83
   def new_buffer; end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:112
-  def parse(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:134
+  def parse(io, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:166
-  def parse_array(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:190
+  def parse_array(io, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:218
-  def parse_blob(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:231
+  def parse_big_integer(io, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:155
-  def parse_boolean(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:253
+  def parse_blob(io, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:200
-  def parse_double(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:179
+  def parse_boolean(io, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:151
-  def parse_error(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:235
+  def parse_double(io, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:196
-  def parse_integer(io); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:174
-  def parse_map(io); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:213
-  def parse_null(io); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:182
-  def parse_push(io); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:186
-  def parse_sequence(io, size); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:170
-  def parse_set(io); end
-
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:145
-  def parse_string(io); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:175
+  def parse_error(io, deadline); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:227
-  def parse_verbatim_string(io); end
+  def parse_integer(io, deadline); end
+
+  # Ruby 3.4+
+  #
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:199
+  def parse_map(io, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:248
+  def parse_null(io, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:217
+  def parse_sequence(io, size, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:194
+  def parse_set(io, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:169
+  def parse_string(io, deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:262
+  def parse_verbatim_string(io, deadline); end
 
   class << self
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:36
+    # Ruby 3.4+
+    #
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:25
     def dump(command, buffer = T.unsafe(nil)); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:57
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:87
     def dump_any(object, buffer); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:68
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:98
     def dump_array(array, buffer); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:84
-    def dump_hash(hash, buffer); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:67
+    def dump_flattened(command, buffer); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:93
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:107
     def dump_numeric(numeric, buffer); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:76
-    def dump_set(set, buffer); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:97
+    # Ruby 3.4+
+    #
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:112
     def dump_string(string, buffer); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:103
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:125
     def dump_symbol(symbol, buffer); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:49
-    def load(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:79
+    def load(io, deadline = T.unsafe(nil)); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:53
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:83
     def new_buffer; end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:112
-    def parse(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:134
+    def parse(io, deadline); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:166
-    def parse_array(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:190
+    def parse_array(io, deadline); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:218
-    def parse_blob(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:231
+    def parse_big_integer(io, deadline); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:155
-    def parse_boolean(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:253
+    def parse_blob(io, deadline); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:200
-    def parse_double(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:179
+    def parse_boolean(io, deadline); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:151
-    def parse_error(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:235
+    def parse_double(io, deadline); end
 
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:196
-    def parse_integer(io); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:174
-    def parse_map(io); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:213
-    def parse_null(io); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:182
-    def parse_push(io); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:186
-    def parse_sequence(io, size); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:170
-    def parse_set(io); end
-
-    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:145
-    def parse_string(io); end
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:175
+    def parse_error(io, deadline); end
 
     # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:227
-    def parse_verbatim_string(io); end
+    def parse_integer(io, deadline); end
+
+    # Ruby 3.4+
+    #
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:199
+    def parse_map(io, deadline); end
+
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:248
+    def parse_null(io, deadline); end
+
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:217
+    def parse_sequence(io, size, deadline); end
+
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:194
+    def parse_set(io, deadline); end
+
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:169
+    def parse_string(io, deadline); end
+
+    # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:262
+    def parse_verbatim_string(io, deadline); end
   end
 end
 
@@ -1016,11 +1054,11 @@ RedisClient::RESP3::EOL_SIZE = T.let(T.unsafe(nil), Integer)
 # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:7
 class RedisClient::RESP3::Error < ::RedisClient::Error; end
 
-# pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:34
-RedisClient::RESP3::INTEGER_RANGE = T.let(T.unsafe(nil), Range)
+# pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:21
+RedisClient::RESP3::INTEGER_LINES = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:19
-RedisClient::RESP3::PARSER_TYPES = T.let(T.unsafe(nil), Hash)
+RedisClient::RESP3::INTEGER_RANGE = T.let(T.unsafe(nil), Range)
 
 # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:9
 class RedisClient::RESP3::SyntaxError < ::RedisClient::RESP3::Error; end
@@ -1028,27 +1066,27 @@ class RedisClient::RESP3::SyntaxError < ::RedisClient::RESP3::Error; end
 # pkg:gem/redis-client#lib/redis_client/ruby_connection/resp3.rb:8
 class RedisClient::RESP3::UnknownType < ::RedisClient::RESP3::Error; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:221
+# pkg:gem/redis-client#lib/redis_client.rb:223
 class RedisClient::ReadOnlyError < ::RedisClient::ConnectionError
   include ::RedisClient::HasCommand
   include ::RedisClient::HasCode
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:173
+# pkg:gem/redis-client#lib/redis_client.rb:175
 class RedisClient::ReadTimeoutError < ::RedisClient::TimeoutError; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:112
+# pkg:gem/redis-client#lib/redis_client.rb:113
 module RedisClient::Retriable
-  # pkg:gem/redis-client#lib/redis_client.rb:113
+  # pkg:gem/redis-client#lib/redis_client.rb:114
   def _set_retry_attempt(retry_attempt); end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:125
+  # pkg:gem/redis-client#lib/redis_client.rb:126
   def final?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:121
+  # pkg:gem/redis-client#lib/redis_client.rb:122
   def retriable?; end
 
-  # pkg:gem/redis-client#lib/redis_client.rb:117
+  # pkg:gem/redis-client#lib/redis_client.rb:118
   def retry_attempt; end
 end
 
@@ -1056,45 +1094,48 @@ end
 class RedisClient::RubyConnection
   include ::RedisClient::ConnectionMixin
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:43
-  def initialize(config, connect_timeout:, read_timeout:, write_timeout:); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:37
+  def initialize(config, connect_timeout:, read_timeout:, write_timeout:, deadline: T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:55
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:49
   def close; end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:51
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:45
   def connected?; end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:107
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:105
   def measure_round_trip_delay; end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:95
-  def read(timeout = T.unsafe(nil)); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:89
+  def read(timeout = T.unsafe(nil), deadline = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:60
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:54
   def read_timeout=(timeout); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:70
-  def write(command); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:64
+  def write(command, deadline = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:83
-  def write_multi(commands); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:77
+  def write_multi(commands, deadline = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:65
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:59
   def write_timeout=(timeout); end
 
   private
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:115
-  def connect; end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:113
+  def connect(deadline = T.unsafe(nil)); end
 
   # Linux
   # macOS
   # unknown POSIX
   # unknown
   #
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:179
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:186
   def enable_socket_keep_alive(socket); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:166
+  def ssl_connect_timed_out!(deadline); end
 
   class << self
     # pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:14
@@ -1116,17 +1157,20 @@ class RedisClient::RubyConnection::BufferedIO
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:97
   def eof?; end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:150
-  def getbyte; end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:158
+  def getbyte(deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:26
-  def gets_chomp; end
+  def gets_chomp(deadline = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:159
-  def gets_integer; end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:167
+  def gets_integer(deadline = T.unsafe(nil)); end
+
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:190
+  def gets_signed_integer(deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:37
-  def read_chomp(bytes); end
+  def read_chomp(bytes, deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:11
   def read_timeout; end
@@ -1135,13 +1179,13 @@ class RedisClient::RubyConnection::BufferedIO
   def read_timeout=(_arg0); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:121
-  def skip(offset); end
+  def skip(offset, deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:101
   def with_timeout(new_timeout); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:127
-  def write(string); end
+  def write(string, deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:11
   def write_timeout; end
@@ -1151,14 +1195,23 @@ class RedisClient::RubyConnection::BufferedIO
 
   private
 
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:283
+  def check_deadline!(deadline); end
+
+  # When the wait is shortened to the deadline, an early wakeup (seen on JRuby and
+  # TruffleRuby) must wait again rather than raise a regular timeout.
+  #
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:276
+  def clamp(timeout, deadline); end
+
   # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:44
-  def ensure_line; end
+  def ensure_line(deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:184
-  def ensure_remaining(bytes); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:201
+  def ensure_remaining(bytes, deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:191
-  def fill_buffer(strict, size = T.unsafe(nil)); end
+  # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:208
+  def fill_buffer(strict, size, deadline); end
 end
 
 # Ruby 3.2+
@@ -1172,20 +1225,20 @@ RedisClient::RubyConnection::BufferedIO::EOL = T.let(T.unsafe(nil), String)
 # pkg:gem/redis-client#lib/redis_client/ruby_connection/buffered_io.rb:9
 RedisClient::RubyConnection::BufferedIO::EOL_SIZE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:164
+# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:171
 RedisClient::RubyConnection::KEEP_ALIVE_INTERVAL = T.let(T.unsafe(nil), Integer)
 
 # Longer than hiredis defaults
 #
-# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:166
+# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:173
 RedisClient::RubyConnection::KEEP_ALIVE_PROBES = T.let(T.unsafe(nil), Integer)
 
 # Same as hiredis defaults
 #
-# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:165
+# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:172
 RedisClient::RubyConnection::KEEP_ALIVE_TTL = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:41
+# pkg:gem/redis-client#lib/redis_client/ruby_connection.rb:35
 RedisClient::RubyConnection::SUPPORTS_RESOLV_TIMEOUT = T.let(T.unsafe(nil), TrueClass)
 
 # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:4
@@ -1196,7 +1249,7 @@ class RedisClient::SentinelConfig
   def initialize(sentinels:, sentinel_password: T.unsafe(nil), sentinel_username: T.unsafe(nil), role: T.unsafe(nil), name: T.unsafe(nil), url: T.unsafe(nil), **client_config); end
 
   # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:118
-  def check_role!(role); end
+  def check_role!(role, deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:97
   def host; end
@@ -1212,6 +1265,9 @@ class RedisClient::SentinelConfig
 
   # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:87
   def reset; end
+
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:142
+  def resolve(deadline = T.unsafe(nil)); end
 
   # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:136
   def resolved?; end
@@ -1230,25 +1286,28 @@ class RedisClient::SentinelConfig
 
   private
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:155
-  def config; end
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:160
+  def config(deadline = T.unsafe(nil)); end
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:202
-  def each_sentinel; end
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:214
+  def each_sentinel(deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:228
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:170
+  def pause_before_deadline(deadline); end
+
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:247
   def refresh_sentinels(sentinel_client); end
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:165
-  def resolve_master; end
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:177
+  def resolve_master(deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:184
-  def resolve_replica; end
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:196
+  def resolve_replica(deadline); end
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:180
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:192
   def sentinel_client(sentinel_config); end
 
-  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:144
+  # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:149
   def sentinels_to_configs(sentinels); end
 end
 
@@ -1258,7 +1317,7 @@ RedisClient::SentinelConfig::DEFAULT_RECONNECT_ATTEMPTS = T.let(T.unsafe(nil), I
 # pkg:gem/redis-client#lib/redis_client/sentinel_config.rb:7
 RedisClient::SentinelConfig::SENTINEL_DELAY = T.let(T.unsafe(nil), Float)
 
-# pkg:gem/redis-client#lib/redis_client.rb:172
+# pkg:gem/redis-client#lib/redis_client.rb:174
 class RedisClient::TimeoutError < ::RedisClient::ConnectionError; end
 
 # pkg:gem/redis-client#lib/redis_client/url_config.rb:6
@@ -1266,22 +1325,22 @@ class RedisClient::URLConfig
   # pkg:gem/redis-client#lib/redis_client/url_config.rb:9
   def initialize(url); end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:30
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:35
   def db; end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:56
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:61
   def host; end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:48
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:53
   def password; end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:62
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:67
   def path; end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:68
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:73
   def port; end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:26
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:31
   def ssl?; end
 
   # pkg:gem/redis-client#lib/redis_client/url_config.rb:7
@@ -1290,18 +1349,23 @@ class RedisClient::URLConfig
   # pkg:gem/redis-client#lib/redis_client/url_config.rb:7
   def url; end
 
-  # pkg:gem/redis-client#lib/redis_client/url_config.rb:44
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:49
   def username; end
+
+  private
+
+  # pkg:gem/redis-client#lib/redis_client/url_config.rb:81
+  def parse_url(url); end
 end
 
-# pkg:gem/redis-client#lib/redis_client.rb:165
+# pkg:gem/redis-client#lib/redis_client.rb:166
 class RedisClient::UnsupportedServer < ::RedisClient::Error; end
 
 # pkg:gem/redis-client#lib/redis_client/version.rb:4
 RedisClient::VERSION = T.let(T.unsafe(nil), String)
 
-# pkg:gem/redis-client#lib/redis_client.rb:174
+# pkg:gem/redis-client#lib/redis_client.rb:176
 class RedisClient::WriteTimeoutError < ::RedisClient::TimeoutError; end
 
-# pkg:gem/redis-client#lib/redis_client.rb:217
+# pkg:gem/redis-client#lib/redis_client.rb:219
 class RedisClient::WrongTypeError < ::RedisClient::CommandError; end
