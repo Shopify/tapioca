@@ -136,10 +136,10 @@ GEM
       bigdecimal
       rexml
     crass (1.0.8)
-    dalli (5.5.0)
+    dalli (5.5.1)
       logger
     date (3.6.0)
-    debug (1.11.2)
+    debug (1.12.0)
       irb (~> 1.10)
       reline (>= 0.3.8)
     deep_merge (1.2.2)
@@ -160,19 +160,19 @@ GEM
       activemodel
     globalid (1.4.0)
       activesupport (>= 6.1)
-    google-protobuf (4.37.0)
+    google-protobuf (4.37.1)
       rake (~> 13.3)
-    google-protobuf (4.37.0-aarch64-linux-gnu)
+    google-protobuf (4.37.1-aarch64-linux-gnu)
       rake (~> 13.3)
-    google-protobuf (4.37.0-aarch64-linux-musl)
+    google-protobuf (4.37.1-aarch64-linux-musl)
       rake (~> 13.3)
-    google-protobuf (4.37.0-arm64-darwin)
+    google-protobuf (4.37.1-arm64-darwin)
       rake (~> 13.3)
-    google-protobuf (4.37.0-x86_64-darwin)
+    google-protobuf (4.37.1-x86_64-darwin)
       rake (~> 13.3)
-    google-protobuf (4.37.0-x86_64-linux-gnu)
+    google-protobuf (4.37.1-x86_64-linux-gnu)
       rake (~> 13.3)
-    google-protobuf (4.37.0-x86_64-linux-musl)
+    google-protobuf (4.37.1-x86_64-linux-musl)
       rake (~> 13.3)
     graphql (2.6.16)
       base64
@@ -191,7 +191,7 @@ GEM
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (3.3.0)
+    json (3.3.1)
     kramdown (2.6.1)
       rexml (>= 3.4.4)
     kredis (1.8.0)
@@ -373,15 +373,15 @@ GEM
       rack (>= 3.2.0)
       redis-client (>= 0.29.0)
     smart_properties (1.17.0)
-    sorbet (0.6.13758)
-      sorbet-static (= 0.6.13758)
-    sorbet-runtime (0.6.13758)
-    sorbet-static (0.6.13758-aarch64-linux)
-    sorbet-static (0.6.13758-universal-darwin)
-    sorbet-static (0.6.13758-x86_64-linux)
-    sorbet-static-and-runtime (0.6.13758)
-      sorbet (= 0.6.13758)
-      sorbet-runtime (= 0.6.13758)
+    sorbet (0.6.13793)
+      sorbet-static (= 0.6.13793)
+    sorbet-runtime (0.6.13793)
+    sorbet-static (0.6.13793-aarch64-linux)
+    sorbet-static (0.6.13793-universal-darwin)
+    sorbet-static (0.6.13793-x86_64-linux)
+    sorbet-static-and-runtime (0.6.13793)
+      sorbet (= 0.6.13793)
+      sorbet-runtime (= 0.6.13793)
     spoom (1.8.14)
       erubi (>= 1.10.0)
       prism (>= 0.28.0)
@@ -514,9 +514,9 @@ CHECKSUMS
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   crack (1.0.1) sha256=ff4a10390cd31d66440b7524eb1841874db86201d5b70032028553130b6d4c7e
   crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
-  dalli (5.5.0) sha256=ef8767ef27e9e2883086b95b8794ddc129be182615103ed21b61f4964bffab7e
+  dalli (5.5.1) sha256=d682b1494e8ccb88a8f55dbb759c75de38743640b34efc0e91a5d2c0f9ee89ba
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
-  debug (1.11.2) sha256=8f124b8f1811a1f02b28087fea6febd663176311ff378e148fbdffbcf001b894
+  debug (1.12.0) sha256=5d59f4a5469958b112acf597219fad6ea9cf9283ed478723bd481369c8ee90ca
   deep_merge (1.2.2) sha256=83ced3a3d7f95f67de958d2ce41b1874e83c8d94fe2ddbff50c8b4b82323563a
   drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
@@ -527,20 +527,20 @@ CHECKSUMS
   fiber-storage (1.0.1) sha256=f48e5b6d8b0be96dac486332b55cee82240057065dc761c1ea692b2e719240e1
   frozen_record (0.27.4) sha256=c6f6a3b64d11046bc6143d174ebf53777b3194b0caff4e3ab653c947de1b8d57
   globalid (1.4.0) sha256=037f12fbf1d9d7a014d501c2d5c77356fd4ddd96d7a7991d6700bba96706f427
-  google-protobuf (4.37.0) sha256=405b47025fdb1cd733a5d9fe5e44d8221efa8ee0b3fc58830c4239bff63a6834
-  google-protobuf (4.37.0-aarch64-linux-gnu) sha256=0fc9705adb08d90784c202c4d85c7cdba196342d62634012f1515a83e4449689
-  google-protobuf (4.37.0-aarch64-linux-musl) sha256=cb42c50f6e0637ac76e3d31a37eb138c8dc9a11a29476b3ab40fbefb5b6c6952
-  google-protobuf (4.37.0-arm64-darwin) sha256=3bc38a326e9cf10aaf9dec6088cda6bfd5e59d9b8a1b5c4c2999965752710a46
-  google-protobuf (4.37.0-x86_64-darwin) sha256=f28f393da0c042b397964989308e231f34df7e4a0247b7ebce37256fe85fa71a
-  google-protobuf (4.37.0-x86_64-linux-gnu) sha256=53aeb6985838d39d7ef07afe046adac0b8d7f140b66db829c1a93583b2432596
-  google-protobuf (4.37.0-x86_64-linux-musl) sha256=b49ed73ade5587bffebca4ec9de9b14363ed0d867157559123794a269f381e2d
+  google-protobuf (4.37.1) sha256=51d3eb0a10ca20ce61eb2eaafcf6a0c8c506e0ae6952dc81bf7ba9ff9532f48a
+  google-protobuf (4.37.1-aarch64-linux-gnu) sha256=ad28eda4f9c6003536961cdcc36142e8256a8cd5f278133249c40b920ca3b967
+  google-protobuf (4.37.1-aarch64-linux-musl) sha256=c453e2fe14d559e6fdc80898f9f1e3e0087fd53879b1eafb020a1af37639e891
+  google-protobuf (4.37.1-arm64-darwin) sha256=b207b982ccd6faadf6b9b06273b71e0eefac67532f744c9596a66cf2b2488c5c
+  google-protobuf (4.37.1-x86_64-darwin) sha256=d2bfc180494ff4a0243533359176c775c2ecf91332bc3dfe6c371a2131b26c18
+  google-protobuf (4.37.1-x86_64-linux-gnu) sha256=dbfec358670257ab0aa7f4455404e88b5253d592af8c84b8243161d7d420c1ea
+  google-protobuf (4.37.1-x86_64-linux-musl) sha256=4d4aecac0da770ca5ac7dbd8732c64d7dc2d1d9a1a4f811e4f22bb7b1794cafb
   graphql (2.6.16) sha256=585d81937b3946a5da212d486de277eea48c4954ac29d3fbfa33581ee722c246
   hashdiff (1.3.0) sha256=0b6724b8f3fef3961acc09489b175698ce0b7fd22c9cc5aa559d280cc6b65649
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
   identity_cache (1.6.5) sha256=cbac45390561ce59f399ae671019f350bb1e7090ae7ded4bbe5249de6691da2b
   io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
-  json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
+  json (3.3.1) sha256=004ae4a1c1b110632839e176f9307b9fba95852ec92b27fbfe897e09db94ba04
   json_api_client (1.23.0)
   kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
   kredis (1.8.0) sha256=34b72a0bc242d7aaea98e82b6a5a8c293a27e1b26f2c729a8d4e1e1409886150
@@ -615,12 +615,12 @@ CHECKSUMS
   shopify-money (4.3.0) sha256=a8c359e20024ae5b9fb13a15937c13775d5dd4f0afad7355272f51c08bf70873
   sidekiq (8.1.8) sha256=27cde03db00d3b683b75225733a37f9b6537ef8067e7b377e216e553d21f9104
   smart_properties (1.17.0) sha256=f9323f8122e932341756ddec8e0ac9ec6e238408a7661508be99439ca6d6384b
-  sorbet (0.6.13758) sha256=875593647615e85b520fd0838a546e436b6c2007a4d7586dfd0caf1805dc9a7b
-  sorbet-runtime (0.6.13758) sha256=5938790410de98aabefa8d3fc95e5dfe6bf3e113877ff80e8c1eacf323b76010
-  sorbet-static (0.6.13758-aarch64-linux) sha256=00687faffa6c2674d6892cb31de27a5f9e91936f29240dc65c3db06471d895d2
-  sorbet-static (0.6.13758-universal-darwin) sha256=6d9b5ab5211ea6d24d2a3af1868afa076d2da8926b6bc01b13bca5cf8cd12c39
-  sorbet-static (0.6.13758-x86_64-linux) sha256=1b6233b9d3f7c35044e50236b1e7b18f649a8f2c6b745c513b875ef086877a53
-  sorbet-static-and-runtime (0.6.13758) sha256=865e24ea3957118d2f4138cdbc8c077317e588e53147beafa445a163101f1b30
+  sorbet (0.6.13793) sha256=a6675d32fc5dce618ffbc119d534dcbe148f6cf80e4409d84651a63d131b8ca5
+  sorbet-runtime (0.6.13793) sha256=efdb12ca6e2d832b57ba0ae0282ace43639a3436dbb039e21ecc4428284a2853
+  sorbet-static (0.6.13793-aarch64-linux) sha256=115957ab9fcc414465c2546a7c80b4a35c636cf5801f7d5c0f4ac34a952f12a2
+  sorbet-static (0.6.13793-universal-darwin) sha256=a49fbd72931c232534e08e352cef89c986f494614b9b87f7c6c2a4acf8302430
+  sorbet-static (0.6.13793-x86_64-linux) sha256=3fe57c82033ece0912deedb8061e68cd7c96859eebfa5d92bc88085037c27b6d
+  sorbet-static-and-runtime (0.6.13793) sha256=b5b2d7b3378fd421debc91909d49616539c2020413086c07504741c42b3cf0e1
   spoom (1.8.14) sha256=7527a38ec7ea908f1bf98ec261130084d68e17c086775ddd17976f44db2d0953
   sprockets (4.4.1) sha256=fbd665edad0916de5c7abefef0fc616866a60c5e48ce2846f39ac3fc5df9e184
   sqlite3 (2.9.6) sha256=956fe606956420d04ac7157d3ace620c8caba2135b2e05c76e483493da24d08e
