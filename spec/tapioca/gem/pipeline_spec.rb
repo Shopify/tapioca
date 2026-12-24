@@ -3145,6 +3145,51 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
       assert_equal(output, compile)
     end
 
+    it "does not include a concern into one of its own dependencies" do
+      add_ruby_file("helpers.rb", <<~RUBY)
+        require "active_support"
+        require "active_support/concern"
+
+        module UrlHelper
+          extend ActiveSupport::Concern
+
+          included do |base|
+            base.include(NavigationHelper)
+          end
+        end
+
+        module FormTagHelper
+          extend ActiveSupport::Concern
+          include UrlHelper
+        end
+
+        module NavigationHelper
+          extend ActiveSupport::Concern
+          include UrlHelper
+          include FormTagHelper
+        end
+      RUBY
+
+      output = template(<<~RBI)
+        module FormTagHelper
+          extend ::ActiveSupport::Concern
+          include ::UrlHelper
+        end
+
+        module NavigationHelper
+          extend ::ActiveSupport::Concern
+          include ::UrlHelper
+          include ::FormTagHelper
+        end
+
+        module UrlHelper
+          extend ::ActiveSupport::Concern
+        end
+      RBI
+
+      assert_equal(output, compile)
+    end
+
     it "properly treats pre-Rails 6.1 ActiveSupport::Deprecation::DeprecatedConstantProxy instances" do
       add_ruby_file("active_support/deprecation/deprecation_proxy.rb", <<~RUBY)
         module ActiveSupport
