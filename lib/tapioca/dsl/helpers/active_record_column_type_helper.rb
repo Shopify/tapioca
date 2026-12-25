@@ -95,9 +95,10 @@ module Tapioca
           column_type = @constant.attribute_types[column_name]
           getter_type = type_for_activerecord_value(column_type, column_nullability: !!column&.null)
           setter_type =
-            case column_type
-            when ActiveRecord::Enum::EnumType
+            if ActiveRecord::Enum::EnumType === column_type
               enum_setter_type(column_type)
+            elsif scalar_time_zone_converter?(column_type)
+              "T.any(::Time, ::ActiveSupport::TimeWithZone)"
             else
               getter_type
             end
@@ -108,6 +109,34 @@ module Tapioca
             getter_type = as_nilable_type(getter_type) unless not_nilable_serialized_column?(column_type)
             [getter_type, as_nilable_type(setter_type)]
           end
+        end
+
+        #: (untyped column_type) -> bool
+        def scalar_time_zone_converter?(column_type)
+          converter = unwrap_normalized_type(column_type)
+          return false unless ActiveRecord::AttributeMethods::TimeZoneConversion::TimeZoneConverter === converter
+
+          # Rails also wraps non-scalar types, such as PostgreSQL timestamp ranges.
+          base_type = unwrap_normalized_type(converter.__getobj__)
+          ActiveRecord::Type::DateTime === base_type || ActiveRecord::Type::Time === base_type
+        end
+
+        #: (untyped column_type) -> untyped
+        def unwrap_normalized_type(column_type)
+          column_type = column_type.cast_type while normalized_value_type?(column_type)
+          column_type
+        end
+
+        #: (untyped column_type) -> bool
+        def normalized_value_type?(column_type)
+          if defined?(ActiveRecord::Normalization::NormalizedValueType) &&
+              ActiveRecord::Normalization::NormalizedValueType === column_type
+            return true
+          end
+
+          return false unless defined?(ActiveModel::Attributes::Normalization::NormalizedValueType)
+
+          ActiveModel::Attributes::Normalization::NormalizedValueType === column_type
         end
 
         #: (untyped column_type, column_nullability: bool) -> String
@@ -148,12 +177,7 @@ module Tapioca
             "::String"
           when ActiveRecord::Type::Serialized
             serialized_column_type(column_type)
-          when ->(type) {
-                 (defined?(ActiveRecord::Normalization::NormalizedValueType) &&
-                   ActiveRecord::Normalization::NormalizedValueType === type) ||
-                   (defined?(ActiveModel::Attributes::Normalization::NormalizedValueType) &&
-                     ActiveModel::Attributes::Normalization::NormalizedValueType === type)
-               }
+          when ->(type) { normalized_value_type?(type) }
             type_for_activerecord_value(column_type.cast_type, column_nullability:)
           when ->(type) {
                  defined?(ActiveRecord::ConnectionAdapters::PostgreSQL::OID::Uuid) &&

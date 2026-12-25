@@ -675,23 +675,54 @@ module Tapioca
 
                 output = rbi_for(:Post)
 
-                expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
-                  def timestamp_column=(value); end
-                RBI
-                assert_includes(output, expected)
+                setter_type = "T.nilable(T.any(::Time, ::ActiveSupport::TimeWithZone))"
+                %w[timestamp_column datetime_column time_column].each do |column|
+                  expected = indented(<<~RBI, 4)
+                    sig { returns(T.nilable(::ActiveSupport::TimeWithZone)) }
+                    def #{column}; end
 
-                expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
-                  def datetime_column=(value); end
-                RBI
-                assert_includes(output, expected)
+                    sig { params(value: #{setter_type}).returns(#{setter_type}) }
+                    def #{column}=(value); end
+                  RBI
+                  assert_includes(output, expected)
+                end
+              end
 
-                expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
-                  def time_column=(value); end
-                RBI
-                assert_includes(output, expected)
+              it "preserves timezone-aware PostgreSQL range signatures" do
+                add_ruby_file("schema.rb", <<~RUBY)
+                  ActiveRecord::Migration.suppress_messages do
+                    ActiveRecord::Schema.define do
+                      create_table :posts
+                    end
+                  end
+                RUBY
+
+                add_ruby_file("post.rb", <<~RUBY)
+                  require "active_record/connection_adapters/postgresql/oid/range"
+
+                  class Post < ActiveRecord::Base
+                    self.time_zone_aware_attributes = true
+                    self.time_zone_aware_types += [:tsrange, :tstzrange]
+
+                    range_type = ActiveRecord::ConnectionAdapters::PostgreSQL::OID::Range
+                    datetime_type = ActiveRecord::Type::DateTime.new
+                    attribute :tsrange_column, range_type.new(datetime_type, :tsrange)
+                    attribute :tstzrange_column, range_type.new(datetime_type, :tstzrange)
+                    normalizes :tstzrange_column, with: ->(value) { value }
+                  end
+                RUBY
+
+                output = rbi_for(:Post)
+                %w[tsrange_column tstzrange_column].each do |column|
+                  expected = indented(<<~RBI, 4)
+                    sig { returns(::ActiveSupport::TimeWithZone) }
+                    def #{column}; end
+
+                    sig { params(value: ::ActiveSupport::TimeWithZone).returns(::ActiveSupport::TimeWithZone) }
+                    def #{column}=(value); end
+                  RBI
+                  assert_includes(output, expected)
+                end
               end
 
               it "generates methods for alias_attributes" do
@@ -964,10 +995,13 @@ module Tapioca
 
               it "discovers cast type for normalized attributes" do
                 add_ruby_file("schema.rb", <<~RUBY)
+                  ActiveRecord::Base.time_zone_aware_attributes = true
                   ActiveRecord::Migration.suppress_messages do
                     ActiveRecord::Schema.define do
                       create_table :posts do |t|
                         t.string :title
+                        t.datetime :published_at
+                        t.integer :recorded_at
                       end
                     end
                   end
@@ -975,9 +1009,24 @@ module Tapioca
 
                 add_ruby_file("post.rb", <<~RUBY)
                   class Post < ActiveRecord::Base
+                    class ZonedEpochType < ActiveRecord::Type::Value
+                      extend(T::Sig)
+
+                      sig { params(value: T.nilable(Integer)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
+                      def deserialize(value)
+                        ActiveSupport::TimeZone["UTC"].at(value) unless value.nil?
+                      end
+                    end
+
+                    attribute :recorded_at, ZonedEpochType.new
+
                     normalizes :title, with: ->(title) { title.titleize }
+                    normalizes :published_at, with: ->(value) { value }
+                    normalizes :recorded_at, with: ->(value) { value }
                   end
                 RUBY
+
+                output = rbi_for(:Post)
 
                 expected = indented(<<~RBI, 4)
                   sig { returns(T.nilable(::String)) }
@@ -990,7 +1039,26 @@ module Tapioca
                   def title?; end
                 RBI
 
-                assert_includes(rbi_for(:Post), expected)
+                assert_includes(output, expected)
+
+                setter_type = "T.nilable(T.any(::Time, ::ActiveSupport::TimeWithZone))"
+                expected = indented(<<~RBI, 4)
+                  sig { returns(T.nilable(::ActiveSupport::TimeWithZone)) }
+                  def published_at; end
+
+                  sig { params(value: #{setter_type}).returns(#{setter_type}) }
+                  def published_at=(value); end
+                RBI
+                assert_includes(output, expected)
+
+                expected = indented(<<~RBI, 4)
+                  sig { returns(T.nilable(::ActiveSupport::TimeWithZone)) }
+                  def recorded_at; end
+
+                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
+                  def recorded_at=(value); end
+                RBI
+                assert_includes(output, expected)
               end
 
               it "discovers custom type from signature on deserialize method" do
