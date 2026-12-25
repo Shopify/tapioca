@@ -61,8 +61,11 @@ class Post
     sig { returns(T.nilable(::ActiveSupport::TimeWithZone)) }
     def created_at; end
 
-    sig { params(value: ::ActiveSupport::TimeWithZone).returns(::ActiveSupport::TimeWithZone) }
-    def created_at=; end
+    sig do
+      params(value: T.any(::Time, ::ActiveSupport::TimeWithZone))
+        .returns(T.any(::Time, ::ActiveSupport::TimeWithZone))
+    end
+    def created_at=(value); end
 
     sig { returns(T::Boolean) }
     def created_at?; end
@@ -88,8 +91,11 @@ class Post
     sig { returns(T.nilable(::ActiveSupport::TimeWithZone)) }
     def updated_at; end
 
-    sig { params(value: ::ActiveSupport::TimeWithZone).returns(::ActiveSupport::TimeWithZone) }
-    def updated_at=; end
+    sig do
+      params(value: T.any(::Time, ::ActiveSupport::TimeWithZone))
+        .returns(T.any(::Time, ::ActiveSupport::TimeWithZone))
+    end
+    def updated_at=(value); end
 
     sig { returns(T::Boolean) }
     def updated_at?; end
