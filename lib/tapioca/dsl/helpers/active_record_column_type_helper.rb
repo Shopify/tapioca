@@ -98,6 +98,8 @@ module Tapioca
             case column_type
             when ActiveRecord::Enum::EnumType
               enum_setter_type(column_type)
+            when ->(type) { time_type?(type) }
+              "T.any(::Time, ::ActiveSupport::TimeWithZone)"
             else
               getter_type
             end
@@ -108,6 +110,31 @@ module Tapioca
             getter_type = as_nilable_type(getter_type) unless not_nilable_serialized_column?(column_type)
             [getter_type, as_nilable_type(setter_type)]
           end
+        end
+
+        # Whether the column holds a single time value. Rails accepts both `Time` and `ActiveSupport::TimeWithZone` when
+        # assigning to such columns, regardless of `time_zone_aware_attributes`.
+        #: (untyped column_type) -> bool
+        def time_type?(column_type)
+          case column_type
+          when ActiveRecord::Type::DateTime, ActiveRecord::Type::Time
+            true
+          when ActiveRecord::AttributeMethods::TimeZoneConversion::TimeZoneConverter
+            # The converter can also wrap non-scalar types, such as PostgreSQL ranges
+            time_type?(T.unsafe(column_type).__getobj__)
+          when ->(type) { normalized_value_type?(type) }
+            time_type?(column_type.cast_type)
+          else
+            false
+          end
+        end
+
+        #: (untyped column_type) -> bool
+        def normalized_value_type?(column_type)
+          !!((defined?(ActiveRecord::Normalization::NormalizedValueType) &&
+            ActiveRecord::Normalization::NormalizedValueType === column_type) ||
+            (defined?(ActiveModel::Attributes::Normalization::NormalizedValueType) &&
+              ActiveModel::Attributes::Normalization::NormalizedValueType === column_type))
         end
 
         #: (untyped column_type, column_nullability: bool) -> String
@@ -148,12 +175,7 @@ module Tapioca
             "::String"
           when ActiveRecord::Type::Serialized
             serialized_column_type(column_type)
-          when ->(type) {
-                 (defined?(ActiveRecord::Normalization::NormalizedValueType) &&
-                   ActiveRecord::Normalization::NormalizedValueType === type) ||
-                   (defined?(ActiveModel::Attributes::Normalization::NormalizedValueType) &&
-                     ActiveModel::Attributes::Normalization::NormalizedValueType === type)
-               }
+          when ->(type) { normalized_value_type?(type) }
             type_for_activerecord_value(column_type.cast_type, column_nullability:)
           when ->(type) {
                  defined?(ActiveRecord::ConnectionAdapters::PostgreSQL::OID::Uuid) &&

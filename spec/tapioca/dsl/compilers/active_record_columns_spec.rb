@@ -489,7 +489,7 @@ module Tapioca
                 assert_includes(output, expected)
 
                 expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::Time)).returns(T.nilable(::Time)) }
+                  sig { params(value: T.nilable(T.any(::Time, ::ActiveSupport::TimeWithZone))).returns(T.nilable(T.any(::Time, ::ActiveSupport::TimeWithZone))) }
                   def datetime_column=(value); end
                 RBI
                 assert_includes(output, expected)
@@ -654,44 +654,93 @@ module Tapioca
                 assert_includes(output, expected)
               end
 
-              it "generates proper types for time_zone_aware_attributes" do
+              it "accepts Time and TimeWithZone in time setters regardless of time_zone_aware_attributes" do
                 add_ruby_file("schema.rb", <<~RUBY)
-                  ActiveRecord::Base.time_zone_aware_attributes = true
                   ActiveRecord::Migration.suppress_messages do
                     ActiveRecord::Schema.define do
-                      create_table :posts do |t|
-                        t.timestamp :timestamp_column
-                        t.datetime :datetime_column
-                        t.time :time_column
+                      [:aware_posts, :unaware_posts].each do |table|
+                        create_table table do |t|
+                          t.timestamp :timestamp_column
+                          t.datetime :datetime_column
+                          t.time :time_column
+                          t.datetime :normalized_column
+                          t.datetime :required_column, null: false
+                        end
                       end
                     end
                   end
                 RUBY
 
                 add_ruby_file("post.rb", <<~RUBY)
+                  class AwarePost < ActiveRecord::Base
+                    self.time_zone_aware_attributes = true
+                    normalizes :normalized_column, with: ->(value) { value }
+                  end
+
+                  class UnawarePost < ActiveRecord::Base
+                    self.time_zone_aware_attributes = false
+                    normalizes :normalized_column, with: ->(value) { value }
+                  end
+                RUBY
+
+                setter_type = "T.any(::Time, ::ActiveSupport::TimeWithZone)"
+
+                { AwarePost: "::ActiveSupport::TimeWithZone", UnawarePost: "::Time" }.each do |model, getter_type|
+                  output = rbi_for(model)
+
+                  ["timestamp_column", "datetime_column", "time_column", "normalized_column"].each do |column|
+                    expected = indented(<<~RBI, 4)
+                      sig { returns(T.nilable(#{getter_type})) }
+                      def #{column}; end
+
+                      sig { params(value: T.nilable(#{setter_type})).returns(T.nilable(#{setter_type})) }
+                      def #{column}=(value); end
+                    RBI
+                    assert_includes(output, expected)
+                  end
+
+                  expected = indented(<<~RBI, 4)
+                    sig { returns(#{getter_type}) }
+                    def required_column; end
+
+                    sig { params(value: #{setter_type}).returns(#{setter_type}) }
+                    def required_column=(value); end
+                  RBI
+                  assert_includes(output, expected)
+                end
+              end
+
+              it "does not change the setter type of PostgreSQL time ranges" do
+                add_ruby_file("schema.rb", <<~RUBY)
+                  ActiveRecord::Migration.suppress_messages do
+                    ActiveRecord::Schema.define do
+                      create_table :posts
+                    end
+                  end
+                RUBY
+
+                add_ruby_file("post.rb", <<~RUBY)
+                  require "active_record/connection_adapters/postgresql/oid/range"
+
                   class Post < ActiveRecord::Base
+                    self.time_zone_aware_attributes = true
+                    self.time_zone_aware_types += [:tstzrange]
+
+                    range_type = ActiveRecord::ConnectionAdapters::PostgreSQL::OID::Range
+                    attribute :aware_range, range_type.new(ActiveRecord::Type::DateTime.new, :tstzrange)
+                    attribute :unaware_range, range_type.new(ActiveRecord::Type::DateTime.new, :tsrange)
                   end
                 RUBY
 
                 output = rbi_for(:Post)
 
-                expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
-                  def timestamp_column=(value); end
-                RBI
-                assert_includes(output, expected)
-
-                expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
-                  def datetime_column=(value); end
-                RBI
-                assert_includes(output, expected)
-
-                expected = indented(<<~RBI, 4)
-                  sig { params(value: T.nilable(::ActiveSupport::TimeWithZone)).returns(T.nilable(::ActiveSupport::TimeWithZone)) }
-                  def time_column=(value); end
-                RBI
-                assert_includes(output, expected)
+                { aware_range: "::ActiveSupport::TimeWithZone", unaware_range: "T::Range[::Time]" }.each do |column, type|
+                  expected = indented(<<~RBI, 4)
+                    sig { params(value: #{type}).returns(#{type}) }
+                    def #{column}=(value); end
+                  RBI
+                  assert_includes(output, expected)
+                end
               end
 
               it "generates methods for alias_attributes" do
