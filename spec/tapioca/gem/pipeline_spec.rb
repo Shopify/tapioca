@@ -1678,9 +1678,18 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
         end
 
         module M3; end
-        class S1 < ::Struct; end
+
+        class S1 < ::Struct
+          extend T::Generic
+
+          Elem = type_member
+        end
 
         class S2 < ::Struct
+          extend T::Generic
+
+          Elem = type_member
+
           def foo; end
           def foo=(_); end
 
@@ -1694,6 +1703,10 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
         end
 
         class S3 < ::Struct
+          extend T::Generic
+
+          Elem = type_member
+
           def foo; end
           def foo=(_); end
 
@@ -1706,7 +1719,11 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
           end
         end
 
-        class S4 < ::Struct; end
+        class S4 < ::Struct
+          extend T::Generic
+
+          Elem = type_member
+        end
       RBI
 
       assert_equal(output, compile)
@@ -4112,6 +4129,56 @@ class Tapioca::Gem::PipelineSpec < Minitest::HooksSpec
           class << self
             def inherited(s); end
           end
+        end
+      RBI
+
+      assert_equal(output, compile)
+    end
+
+    it "redeclares inherited type members in subclasses" do
+      add_ruby_file("generic_subclass.rb", <<~RUBY)
+        class Foo < Struct.new(:foo)
+        end
+
+        class GenericParent
+          extend T::Generic
+
+          Elem = type_member
+        end
+
+        class GenericChild < GenericParent
+        end
+
+        class GenericFixedChild < GenericParent
+          extend T::Generic
+
+          Elem = type_member { { fixed: String } }
+        end
+      RUBY
+
+      output = template(<<~RBI)
+        class Foo < ::Struct
+          extend T::Generic
+
+          Elem = type_member
+        end
+
+        class GenericChild < ::GenericParent
+          extend T::Generic
+
+          Elem = type_member
+        end
+
+        class GenericFixedChild < ::GenericParent
+          extend T::Generic
+
+          Elem = type_member { { fixed: String } }
+        end
+
+        class GenericParent
+          extend T::Generic
+
+          Elem = type_member
         end
       RBI
 
