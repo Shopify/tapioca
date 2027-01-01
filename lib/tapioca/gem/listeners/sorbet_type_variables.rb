@@ -24,9 +24,8 @@ module Tapioca
 
         #: (RBI::Tree tree, Module[top] constant) -> void
         def compile_type_variable_declarations(tree, constant)
-          # Try to find the type variables defined on this constant, bail if we can't
-          type_variables = Runtime::GenericTypeRegistry.lookup_type_variables(constant)
-          return unless type_variables
+          type_variables = type_variables_for(constant)
+          return if type_variables.empty? && !struct_subclass?(constant)
 
           # Map each type variable to its string representation.
           #
@@ -40,9 +39,64 @@ module Tapioca
             tree << node
           end
 
+          # `Struct` declares `Elem` only in Sorbet's core RBI, so it never
+          # reaches the registry at runtime. Sorbet still requires subclasses
+          # to redeclare it, so emit it here unless already declared above.
+          if struct_subclass?(constant) &&
+              type_variable_declarations.none? { |node| node.is_a?(RBI::TypeMember) && node.name == "Elem" }
+            tree << RBI::TypeMember.new("Elem", "type_member")
+            type_variable_declarations << tree.nodes.last
+          end
+
           return if type_variable_declarations.empty?
 
           tree << RBI::Extend.new("T::Generic")
+        end
+
+        # Sorbet requires type members to be redeclared in subclasses, so
+        # merge in the ones registered on superclasses. A declaration closer
+        # to `constant` wins over an inherited one with the same name.
+        #: (Module[top] constant) -> Array[Tapioca::TypeVariableModule]
+        def type_variables_for(constant)
+          chain = [constant]
+          if constant.is_a?(Class)
+            superclass = constant.superclass
+            while superclass
+              chain << superclass
+              superclass = superclass.superclass
+            end
+          end
+
+          merged = {} #: Hash[String?, Tapioca::TypeVariableModule]
+          chain.reverse_each do |ancestor|
+            type_variables = Runtime::GenericTypeRegistry.lookup_type_variables(ancestor)
+            next unless type_variables
+
+            type_variables.each do |type_variable|
+              if ancestor.equal?(constant)
+                merged[type_variable.name] = type_variable
+              elsif type_variable.type == Tapioca::TypeVariableModule::Type::Member
+                merged[type_variable.name] = type_variable
+              end
+            end
+          end
+
+          merged.values
+        end
+
+        #: (Module[top] constant) -> bool
+        def struct_subclass?(constant)
+          return false unless constant.is_a?(Class)
+          return false if constant.equal?(Struct)
+
+          superclass = constant.superclass
+          while superclass
+            return true if superclass.equal?(Struct)
+
+            superclass = superclass.superclass
+          end
+
+          false
         end
 
         #: (Tapioca::TypeVariableModule type_variable) -> RBI::Node?
